@@ -24,4 +24,5 @@ Pour reprendre les champs dans l’éditeur hors ligne, importez le HTML actuel 
 
 - `python technique/verifier_fiche.py` vérifie les dépendances statiques.
 - Tester la fiche et le lecteur par leurs anciennes URL, puis les mains, le ramassage, les sons et le retour du mini-jeu. La récompense se déclenche dès 35 pièces.
+- Avec Playwright pour Python et Chromium installés, `python technique/tests/test_fortune.py` vérifie le départ au premier geste, le chrono et le retour à la roue dans une iframe de 320 px.
 - Vérifier le redimensionnement de l’iframe sur ordinateur et mobile.
