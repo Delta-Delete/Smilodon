@@ -1,0 +1,427 @@
+{
+  "version": "1.0",
+  "date_verification": "2026-12-04",
+  "scope": "Dùralas — Vahresh, référentiel ciblé public et décisions de travail",
+  "sources": [
+    {
+      "id": "R01",
+      "theme": "Race",
+      "status": "canon",
+      "title": "Thérianthropes : description détaillée",
+      "url": "https://www.lemondededuralas.org/t179-description-detaillee-des-loups-garous-therianthropes",
+      "notes": "Longévité moyenne : mâles 90 ans, femelles 100. Enfance 0–12, adolescence 12–18, jeune adulte 18–35, adulte 35–70, vieillesse dès 70. Gestation 6–8 mois. Formes bipède et quadrupède; infection par morsure ou héritage; pleine lune réactive le virus, entraînement possible. Félins susceptibles de porter le virus. Rakshassas à Wystéria, Löwens à Harena.",
+      "limits": "Aucune règle spécifique de vieillissement, infection embryonnaire animale, ou nouvelle lune pour le Smilodon. Carnage mécanique non vérifié."
+    },
+    {
+      "id": "R02",
+      "theme": "Race",
+      "status": "canon",
+      "title": "Rôle vacant : Thérianthrope Smilodon",
+      "url": "https://www.lemondededuralas.org/t1381-liste-des-roles-vacants-rp",
+      "notes": "Rôle annoncé x1; disparition continentale des Smilodons et existence supposée d’un individu. Stature comparée à celle d’un Löwen et carrure à celle d’un Rakshassa.",
+      "limits": "Comparaison physique, pas filiation. Ni âge ni origine personnelle imposés par ce passage. Disponibilité effective à confirmer."
+    },
+    {
+      "id": "R03",
+      "theme": "Race",
+      "status": "canon",
+      "title": "Hybridations",
+      "url": "https://www.lemondededuralas.org/t2415-les-hybridations",
+      "notes": "Transmission héréditaire de la thérianthropie dans les unions humanoïdes décrites.",
+      "limits": "Ne démontre pas la transmission intra-utérine à un fœtus animal."
+    },
+    {
+      "id": "R04",
+      "theme": "Race",
+      "status": "canon",
+      "title": "Description générale des races",
+      "url": "https://www.lemondededuralas.org/t7-descriptions-et-explications-des-differentes-races",
+      "notes": "Présentation générale de la maladie et des transformations.",
+      "limits": "Compléter avec R01 et R02."
+    },
+    {
+      "id": "B01",
+      "theme": "Wystéria",
+      "status": "canon",
+      "title": "Bestiaire : Smilodon",
+      "url": "https://www.lemondededuralas.org/t556-bestiaire-de-duralas",
+      "notes": "Félin archaïque encore présent sur Wystéria; solitaire, chasseur, rapide; présence sur la plage.",
+      "limits": "Solitaire ne veut pas dire sans soins maternels, mais famille durable ou vie en groupe non établie; longévité inconnue."
+    },
+    {
+      "id": "I01",
+      "theme": "Ishtar",
+      "status": "canon",
+      "title": "Description officielle d’Ishtar",
+      "url": "https://www.lemondededuralas.org/t470-description-des-lieux-et-monstres-presents",
+      "notes": "Port commerçant, liaison privilégiée avec Wystéria; dangers nocturnes et banditisme.",
+      "limits": ""
+    },
+    {
+      "id": "I02",
+      "theme": "Ishtar",
+      "status": "RP",
+      "title": "Vapeurs d’alcools et souvenirs embrumés",
+      "url": "https://www.lemondededuralas.org/t6313-vapeurs-d-alcools-et-souvenirs-embrumes-pw-jack-moinow",
+      "notes": "Précédent RP de jeunesse dans les rues d’Ishtar, Gealbhan et Rosy.",
+      "limits": "Ne prouve pas l’existence d’une institution ou la fréquence démographique des enfants des rues."
+    },
+    {
+      "id": "I03",
+      "theme": "Ishtar",
+      "status": "RP",
+      "title": "Wystéria, nous voilà !",
+      "url": "https://www.lemondededuralas.org/t5854-wysteria-nous-voila-mais-pas-tout-de-suite-pw-lariela-carmina-ashaisha-cyrustermine",
+      "notes": "Voyage maritime au départ d’Ishtar pour Wystéria.",
+      "limits": "Durée exacte de traversée et trajet inverse de Vahresh non fixés."
+    },
+    {
+      "id": "I04",
+      "theme": "Ishtar",
+      "status": "RP",
+      "title": "Combat au Dépotoir",
+      "url": "https://www.lemondededuralas.org/t6448-combat-jack-contre-gig-gal-et-constantin",
+      "notes": "Arène ishtarienne où Jack est connu depuis des années.",
+      "limits": "Date de fondation inconnue; existence en 781 non attestée."
+    },
+    {
+      "id": "I05",
+      "theme": "Ishtar",
+      "status": "RP",
+      "title": "Brochette de mouettes et pétards mouillés",
+      "url": "https://www.lemondededuralas.org/t7231-brochette-de-mouettes-et-petards-mouilles-pw-jack-termine",
+      "notes": "Le Dépotoir est qualifié d’arène clandestine; incendie et réparations évoqués. Navire avec cargaison marquée de Wystéria.",
+      "limits": "Datation des événements du récit à préciser avant intégration."
+    },
+    {
+      "id": "I06",
+      "theme": "Ishtar",
+      "status": "RP",
+      "title": "Duel au Dépotoir",
+      "url": "https://www.lemondededuralas.org/t6920-duel-holith-vs-kyrn-vjaal-et-vladimir-caladan",
+      "notes": "Autre exemple de combat dans cette arène.",
+      "limits": "Ne confirme pas des gradins nobles, un mécénat ou une présence ancienne."
+    },
+    {
+      "id": "I07",
+      "theme": "Ishtar",
+      "status": "index",
+      "title": "Index RP Ishtar",
+      "url": "https://www.lemondededuralas.org/f93-ishtar",
+      "notes": "Accès aux fils et au Grand tournoi du Dépotoir.",
+      "limits": ""
+    },
+    {
+      "id": "I08",
+      "theme": "Ishtar",
+      "status": "index",
+      "title": "Port d’Ishtar",
+      "url": "https://www.lemondededuralas.org/f209-port-d-ishtar-zone-communautaire",
+      "notes": "Zone RP du port.",
+      "limits": ""
+    },
+    {
+      "id": "I09",
+      "theme": "Ishtar",
+      "status": "index",
+      "title": "Carrefour commercial",
+      "url": "https://www.lemondededuralas.org/f91-alentours-du-village-carrefour-commercial",
+      "notes": "Zone RP des environs.",
+      "limits": ""
+    },
+    {
+      "id": "S01",
+      "theme": "Swen’jah",
+      "status": "canon",
+      "title": "Bestiaire : pillards Swen’jah",
+      "url": "https://www.lemondededuralas.org/t556-bestiaire-de-duralas",
+      "notes": "Peuple humain originaire probablement du sud; raids autour de Tzengah, résistance de Kothemba. Hiérarchie : pillards, cavaliers, seigneurs de guerre; éléphants de guerre. Cruauté et conquête centrales.",
+      "limits": "Le caractère exclusivement humain ne suffit pas à démontrer une doctrine raciale absolue. Chercher attestations précises."
+    },
+    {
+      "id": "S02",
+      "theme": "Swen’jah",
+      "status": "RP",
+      "title": "Le lion ne s’associe pas avec le cafard",
+      "url": "https://www.lemondededuralas.org/t2552-le-lion-ne-s-associe-pas-avec-le-cafard-pw-garzvorgh-hevoria-juken-maw",
+      "notes": "Raids, villages vidés et captifs réduits en esclavage; mission de Neïwa.",
+      "limits": ""
+    },
+    {
+      "id": "S03",
+      "theme": "Swen’jah",
+      "status": "canon",
+      "title": "Case de la cheffe de Kothemba",
+      "url": "https://www.lemondededuralas.org/t2336-panneau-des-missionscase-de-la-cheffe-du-village",
+      "notes": "Neïwa et missions autour du village; échanges en swen’jah.",
+      "limits": "Date d’accession de Neïwa non connue."
+    },
+    {
+      "id": "S04",
+      "theme": "Swen’jah",
+      "status": "RP",
+      "title": "Exactions d’Exalté",
+      "url": "https://www.lemondededuralas.org/t3704-exactions-d-exalte-pw-doebroksh-ehaweetermine",
+      "notes": "Attaques de caravanes et villages par les Swen’jah.",
+      "limits": ""
+    },
+    {
+      "id": "S05",
+      "theme": "Swen’jah",
+      "status": "RP",
+      "title": "Quelle est votre défense ?",
+      "url": "https://www.lemondededuralas.org/t6715-quelle-est-votre-defense-pw-gig-gal-castielle-et-singalia",
+      "notes": "Contexte de Tzengah et de Kothemba; monture de guerre héritée du père d’un Swen’jah.",
+      "limits": "Piste de continuité générationnelle, pas datation précise."
+    },
+    {
+      "id": "L01",
+      "theme": "Langues",
+      "status": "canon",
+      "title": "Langues dùralassiennes",
+      "url": "https://www.lemondededuralas.org/t4428-les-langues-duralassiennes",
+      "notes": "Dùralassien commun; Wystéri insulaire; Swen’jah apparenté à l’Harenien, parlé dans la savane et sud-est d’Harena.",
+      "limits": "Lexiques complets non consultés; aucun sens canonique établi pour Vahresh."
+    },
+    {
+      "id": "L02",
+      "theme": "Langues",
+      "status": "RP",
+      "title": "Journal d’Eyara Kilab",
+      "url": "https://www.lemondededuralas.org/t4892-journal-d-une-renarde-arlequine",
+      "notes": "Exemple lexical : Ashlak, osselet en swen’jah selon le récit.",
+      "limits": "Attestation RP, à ne pas traiter comme dictionnaire officiel."
+    },
+    {
+      "id": "H01",
+      "theme": "Histoire",
+      "status": "canon",
+      "title": "Temporalité",
+      "url": "https://www.lemondededuralas.org/t4849-la-temporalite-duralassienne",
+      "notes": "2013 IRL = 800 du Ve Âge; 2026 = 813. Un an IRL correspond à un an RP pour la chronologie globale.",
+      "limits": ""
+    },
+    {
+      "id": "H02",
+      "theme": "Histoire",
+      "status": "canon",
+      "title": "Contexte de Dùralas",
+      "url": "https://www.lemondededuralas.org/t1139-contexte-de-duralas",
+      "notes": "Histoire des Âges, Roi-Sorcier et asservissement de Tzengah; 801 Fragor, 802 Umbra, 803 Nadsûhydr et rassemblement à Ishtar, 805 offensive skarnienne dont oasis, 806 trois Fragments.",
+      "limits": "Participation de Vahresh et effets précis sur ses affaires non établis; ne pas présumer que tout le continent était paisible avant 801."
+    },
+    {
+      "id": "H03",
+      "theme": "Histoire",
+      "status": "canon",
+      "title": "Troisième anniversaire : la bataille",
+      "url": "https://www.lemondededuralas.org/t1804-troisieme-duranniversairela-bataille",
+      "notes": "Événement lié à Nadsûhydr; source d’ambiance et de contexte pour Ishtar en 803.",
+      "limits": ""
+    },
+    {
+      "id": "F01",
+      "theme": "Fortune",
+      "status": "canon",
+      "title": "Monde des Esprits",
+      "url": "https://www.lemondededuralas.org/t3851-officielde-l-autre-cote-du-voile-le-monde-des-esprits",
+      "notes": "Dame Fortune associée au hasard et à la providence; culte parmi des populations précaires. Description présentée dans un exposé érudit in-universe.",
+      "limits": "Certaines explications sur sa nature et ses pouvoirs sont des théories in-universe; pas de lien personnel imposé."
+    },
+    {
+      "id": "F02",
+      "theme": "Fortune",
+      "status": "RP",
+      "title": "Création de guilde",
+      "url": "https://www.lemondededuralas.org/t878-creation-de-guilde",
+      "notes": "Mention des Amants de Dame Fortune.",
+      "limits": "Activité actuelle et adhésion de Vahresh non établies."
+    },
+    {
+      "id": "P01",
+      "theme": "Progression",
+      "status": "canon",
+      "title": "Factions et noblesse",
+      "url": "https://www.lemondededuralas.org/t1649-le-systeme-politique-de-duralas-1-3-les-factions",
+      "notes": "Règles des factions et accès aux titres et domaines.",
+      "limits": "Vérifier conditions exactes au moment de progression; aucun titre acquis au départ."
+    },
+    {
+      "id": "P02",
+      "theme": "Progression",
+      "status": "canon",
+      "title": "Guildes",
+      "url": "https://www.lemondededuralas.org/t1679-le-systeme-politique-de-duralas-2-3-les-guildes",
+      "notes": "Règles et organisations.",
+      "limits": ""
+    },
+    {
+      "id": "P03",
+      "theme": "Progression",
+      "status": "canon",
+      "title": "Réputation",
+      "url": "https://www.lemondededuralas.org/t2602-le-systeme-politique-de-duralas-3-3-la-reputation",
+      "notes": "Règles de réputation et clans.",
+      "limits": ""
+    },
+    {
+      "id": "P04",
+      "theme": "Progression",
+      "status": "index",
+      "title": "Chartes",
+      "url": "https://www.lemondededuralas.org/f177-chartes-duralassiennes",
+      "notes": "Index des règles de création, RP, combats, équipement et politique.",
+      "limits": ""
+    },
+    {
+      "id": "A01",
+      "theme": "Précédents",
+      "status": "archive",
+      "title": "Venera Sethbraham",
+      "url": "https://www.lemondededuralas.org/t719-s-il-ne-reste-que-la-douleur-nous-la-garderons-pour-en-faire-une-arme",
+      "notes": "Ancienne fiche citée dans nos recherches comme précédent de longévité inhabituelle (254 ans).",
+      "limits": "Fiche ancienne; détails de longévité et validation à recontrôler avant de l’invoquer auprès du staff; aucune règle générale n’en découle."
+    }
+  ],
+  "character": [
+    {
+      "id": "V01",
+      "status": "retenu",
+      "detail": "Nom de travail : Vahresh. Personnage Smilodon; ambition, raffinement, extravagance, calcul, commerce. Titres de la chanson : objectifs futurs, non acquis."
+    },
+    {
+      "id": "V02",
+      "status": "à valider staff",
+      "detail": "Origine animale : fœtus Smilodon contaminé in utero; apparition de caractéristiques humanoïdes. Parents biologiques non humanoïdes; mécanisme exact et transmission inconnus."
+    },
+    {
+      "id": "V03",
+      "status": "à valider staff",
+      "detail": "Trois formes : animal quadrupède, humain, anthropomorphe bipède (apparence identitaire). Pleine lune favorise l’animal; nouvelle lune favorise l’humain. Cycle plutôt que lumière locale. Maîtrise progressive; perte de contrôle possible, contraintes mécaniques conservées."
+    },
+    {
+      "id": "V04",
+      "status": "retenu",
+      "detail": "Vahresh ne se définit pas par une race ni une dualité; son corps constitue sa normalité. Unicité valorisée, sans quête nécessaire de ses origines."
+    },
+    {
+      "id": "V05",
+      "status": "retenu",
+      "detail": "Vie sauvage à Wystéria, séparation lors d’une nouvelle lune; embarqué comme simple garçon dans les cales; fuite à Ishtar sous forme animale, empreintes dans le sable."
+    },
+    {
+      "id": "V06",
+      "status": "retenu",
+      "detail": "Une à deux semaines maximum de survie cachée; observation et imitation, adoption de forme humaine pour se fondre dans les rues. Apprentissage linguistique et social sur plusieurs années."
+    },
+    {
+      "id": "V07",
+      "status": "retenu",
+      "detail": "Enfant des rues puis arénaire par contrainte et nécessité. Dépotoir privilégié, sous réserve d’ancienneté. Parrainé ou acheté par un noble; regarde les riches dans les gradins, découvre leur pouvoir et leurs manières. Apprend à maîtriser la thérianthropie par les combats; privilégie forme humaine en ville."
+    },
+    {
+      "id": "V08",
+      "status": "retenu",
+      "detail": "Capture ultérieure par les Swen’jah. Cache d’abord sa nature, révélée à la pleine lune; exploité pour sa force, adopte durablement la forme anthropomorphe. Capture et lien Kothemba/résistance non fixés."
+    },
+    {
+      "id": "V09",
+      "status": "fixé",
+      "detail": "La présentation s’arrête pendant son esclavage chez les Swen’jah. Début RP encore esclave. Affranchissement, fortune, esclavagisme, titres et dynastie relèvent du futur RP."
+    },
+    {
+      "id": "V10",
+      "status": "provisoire",
+      "detail": "55 ans en 813; naissance vers 758; 14 ans de vie sauvage, 9 ans dans les rues, 24 ans d’arène (dont 801–805), 8 ans d’esclavage Swen’jah. Le passage par les arènes et l’âge sont à ajuster si nécessaire. Six ans sauvages jugés insuffisants par l’utilisateur."
+    },
+    {
+      "id": "V11",
+      "status": "ouvert",
+      "detail": "Âge apparent, vieillissement, maturation, longévité maximale, date de naissance exacte, attribution du nom, patron, navire, circonstances capture, maître Swen’jah, place de la cheffe, langue et religion, effet des Calamités."
+    },
+    {
+      "id": "V12",
+      "status": "à écarter",
+      "detail": "Ne pas réintroduire l’éducation Swen’jah dès la petite enfance, ni un Vahresh déjà libre, riche ou duc au début du RP."
+    }
+  ],
+  "timeline_provisional": [
+    {
+      "from": 758,
+      "to": 772,
+      "stage": "Vie sauvage Wystéria"
+    },
+    {
+      "from": 772,
+      "to": 781,
+      "stage": "Enfant des rues à Ishtar"
+    },
+    {
+      "from": 781,
+      "to": 801,
+      "stage": "Arènes et mécène"
+    },
+    {
+      "from": 801,
+      "to": 805,
+      "stage": "Calamités, encore arénaire selon hypothèse"
+    },
+    {
+      "from": 805,
+      "to": 813,
+      "stage": "Esclavage chez les Swen’jah"
+    }
+  ],
+  "research_backlog": [
+    {
+      "id": "T01",
+      "priority": "Prioritaire",
+      "task": "Vérifier l’ancienneté in-universe du Dépotoir; s’il est trop récent, employer une arène clandestine antérieure et garder le Dépotoir pour une période attestée."
+    },
+    {
+      "id": "T02",
+      "priority": "Prioritaire",
+      "task": "Soumettre au staff origine animale embryonnaire, trois formes, nouvelle lune, Carnage et rythme de maturation; ne pas attribuer de bonus mécanique."
+    },
+    {
+      "id": "T03",
+      "priority": "Prioritaire",
+      "task": "Fixer âge d’arrivée à Ishtar et apparence de garçon : tenir compte du développement animal inhabituellement long, bestiaire solitaire et séparation maternelle."
+    },
+    {
+      "id": "T04",
+      "priority": "Élevée",
+      "task": "Chercher anciens RP Ishtar, mécénat, arènes clandestines, gradins, nobles locaux et statut des combattants; distinguer patronage et propriété."
+    },
+    {
+      "id": "T05",
+      "priority": "Élevée",
+      "task": "Approfondir histoire de Kothemba et ancienneté Neïwa, résistants, routes caravanières, raids, ethnocentrisme Swen’jah et hiérarchie. Créer PNJ original si nécessaire."
+    },
+    {
+      "id": "T06",
+      "priority": "Élevée",
+      "task": "Vérifier conséquences concrètes de la bataille de 803 à Ishtar et invasion de 805 pour déterminer le départ ou la capture sans inventer des événements globaux."
+    },
+    {
+      "id": "T07",
+      "priority": "Moyenne",
+      "task": "Obtenir lexiques Swen’jah/Harenien autorisés, vérifier nom et expressions; ne pas inventer de traduction canonique."
+    },
+    {
+      "id": "T08",
+      "priority": "Moyenne",
+      "task": "Vérifier règles de création, équipement, statut esclave, classes, métiers, noblesse, arènes, guildes, conditions d’accès; préparer progression RP sans pré-accomplissements."
+    },
+    {
+      "id": "T09",
+      "priority": "Moyenne",
+      "task": "Vérifier précédents d’âge atypique (Venera, Amaryelle, Ragnör) et actualité des règles si longévité hors norme envisagée."
+    },
+    {
+      "id": "T10",
+      "priority": "Moyenne",
+      "task": "Distinguer ce que le narrateur sait, ce que Vahresh a vécu et ce qu’il ignore (infection, origine exacte, souvenirs, âge)."
+    }
+  ]
+}
