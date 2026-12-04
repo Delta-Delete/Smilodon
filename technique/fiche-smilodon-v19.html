@@ -288,6 +288,14 @@ body{margin:0;padding:8px 12px 48px;background:transparent;}
 .smf .fg-entry{position:absolute;inset:50% auto auto 50%;z-index:4;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;cursor:pointer}
 .smf .fg-entry:hover,.smf .fg-entry:focus-visible{outline:0;border-color:#d5a76289;box-shadow:0 0 15px #d5a76230}
 .smf .fg{--fg-gold:#e5c181;--fg-soft:#bda78d;position:relative;margin:20px 0 24px;padding:clamp(12px,3vw,26px);border:1px solid #8a653d;background:radial-gradient(ellipse at 86% 28%,#382327 0%,#21171d 41%,#181217 100%);box-shadow:inset 0 0 0 4px #271c1e;color:#eadfcf;scroll-margin-top:12px}
+@keyframes fg-wheel-glint{
+  0%,100%{opacity:0;transform:scale(.7)}
+  45%{opacity:.85;transform:scale(1)}
+}
+.smf .fg-entry.fg-glint::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid #e8c783;box-shadow:0 0 9px #edc57577;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .smf .fg-entry.fg-glint::after{animation:fg-wheel-glint 1.3s ease-in-out both}
+}
 .smf .fg-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .smf .fg-kicker{display:block;color:#bda478;font:10px/1.35 Georgia,serif;letter-spacing:.24em;text-transform:uppercase}
 .smf .fg-title{margin:5px 0 0;color:var(--fg-gold);font:normal clamp(22px,5vw,36px)/1.12 Georgia,serif}
@@ -296,7 +304,7 @@ body{margin:0;padding:8px 12px 48px;background:transparent;}
 .smf .fg-button:focus-visible,.smf .fg-field:focus-visible{outline:2px solid #edcb8c;outline-offset:3px}
 .smf .fg-hud{display:flex;gap:20px;align-items:baseline;margin:15px 0 9px;padding:8px 1px;border-block:1px solid #835a413f;font:13px/1.2 Georgia,serif;color:var(--fg-soft)}
 .smf .fg-hud strong{color:#f3d9a1;font:normal 20px/1 Georgia,serif;font-variant-numeric:tabular-nums;margin-left:4px}
-.smf .fg-field{position:relative;overflow:hidden;isolation:isolate;width:100%;height:clamp(320px,58vh,530px);touch-action:none;cursor:ew-resize;border:1px solid #946f4a69;background:radial-gradient(ellipse at 80% 6%,#6a392a45,transparent 58%),linear-gradient(180deg,#2c1e24,#171218 75%,#21171a);box-sizing:border-box}
+.smf .fg-field{position:relative;overflow:hidden;isolation:isolate;width:100%;height:clamp(265px,calc(var(--fg-viewport,100vh)*.58),530px);touch-action:none;cursor:ew-resize;border:1px solid #946f4a69;background:radial-gradient(ellipse at 80% 6%,#6a392a45,transparent 58%),linear-gradient(180deg,#2c1e24,#171218 75%,#21171a);box-sizing:border-box}
 .smf .fg-field:before{content:"";position:absolute;z-index:-1;inset:7px;border:1px solid #8b69482c;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,#7d593019,transparent 50%)}
 .smf .fg-field canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .smf .fg-giver{position:absolute;top:-9px;right:-5px;width:min(230px,49%);height:auto;z-index:1;pointer-events:none}
@@ -375,6 +383,17 @@ body{margin:0;padding:8px 12px 48px;background:transparent;}
 .smf .fg-result-quote{margin-bottom:6px;color:#f0d1a2}
 .smf .fg-results-score{margin:5px 0 8px;line-height:1.04;font-size:clamp(25px,6vw,34px);font-variant-numeric:tabular-nums}
 .smf .fg-result-tally{margin:0 0 12px;font:12px/1.35 Georgia,serif;color:#e5c7ae}
+.smf .fg-best{margin:0 0 10px;color:#edcc8f;font:14px/1.35 Georgia,serif}
+.smf .fg .fg-start-cue{inset:44% 5% auto;text-wrap:balance}
+.smf .fg-legend .smf-music-dock:not([hidden]){position:static;height:44px;margin-left:auto}
+.smf .fg-legend .smf-music-dock .smf-music{position:static;width:44px}
+.smf .fg-legend .smf-music-dock .smf-wheel{width:44px;height:44px;flex-basis:44px}
+.smf .fg-legend .smf-music-dock .smf-music-info{display:none}
+@media(max-width:420px){
+ .smf .fg .fg-instrument{grid-template-columns:1fr;gap:3px;align-content:center}
+ .smf .fg-field{height:clamp(230px,calc(var(--fg-viewport,100vh)*.50),460px)}
+ .smf .fg .fg-start-cue{inset:32% 5% auto}
+}
 .smf .fg-results-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
 .smf .fg-results-actions .fg-button{padding:7px 12px}
 @media(max-width:480px){
@@ -777,17 +796,18 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
       <button type="button" class="fg-button fg-exit">Revenir au récit</button></div>
       <div class="fg-hud"><div class="fg-instrument"><span class="fg-stat-label">Butin</span><strong class="fg-stat-large fg-score">0</strong><span class="fg-score-sub">Pièces d’or</span></div>
       <div class="fg-instrument"><span class="fg-stat-label">Temps restant</span><strong class="fg-stat-large fg-time">30 s</strong><span class="fg-time-meter" aria-hidden="true"><i></i></span></div></div>
-      <div class="fg-field" tabindex="0" role="region" aria-label="Terrain de jeu de Dame Fortune" aria-describedby="fg-help">
+      <div class="fg-field" tabindex="0" role="region" aria-label="Terrain de jeu de Dame Fortune" aria-describedby="fg-start fg-help">
         <img class="fg-giver" alt="" aria-hidden="true">
         <span class="fg-paw" aria-hidden="true"><img alt=""></span>
         <span class="fg-hands-mark" aria-hidden="true"></span>
         <canvas aria-hidden="true"></canvas>
-        <span class="fg-start-cue" aria-hidden="true">À toi de saisir l’or.</span>
+        <span class="fg-start-cue" id="fg-start">Déplace la patte pour commencer.</span>
         <img class="fg-paw-front smf-front-finger" alt="" aria-hidden="true">
         <div class="fg-results" hidden><div class="fg-results-inner">
-          <p class="fg-result-quote"><span class="fg-ending-low">Il faut savoir saisir sa chance quand elle se présente...</span><span class="fg-ending-high" hidden>Il semblerait que je ne sois pas le seul à avoir les faveurs de <span class="smf-hint fg-secret"><button type="button" class="smf-word fg-secret-trigger" aria-describedby="fg-secret-note">Fortune</button><span class="smf-tip smf-tip-dark" role="tooltip" id="fg-secret-note"><span class="smf-tip-body">Ne fouillez pas trop loin, certains secrets n'ont pas de prix...</span><span class="smf-tip-foot" aria-hidden="true"></span></span></span>...</span></p>
+          <p class="fg-result-quote"><span class="fg-ending-low">Il faut savoir saisir sa chance quand elle se présente...</span><span class="fg-ending-near" hidden>Encore un peu, et je croirai que tu triches…</span><span class="fg-ending-high" hidden>Il semblerait que je ne sois pas le seul à avoir les faveurs de <span class="smf-hint fg-secret"><button type="button" class="smf-word fg-secret-trigger" aria-describedby="fg-secret-note">Fortune</button><span class="smf-tip smf-tip-dark" role="tooltip" id="fg-secret-note"><span class="smf-tip-body">Ne fouillez pas trop loin, certains secrets n'ont pas de prix...</span><span class="smf-tip-foot" aria-hidden="true"></span></span></span>...</span></p>
           <div class="fg-results-score" role="status"></div>
           <p class="fg-result-tally"></p>
+          <p class="fg-best"></p>
           <div class="fg-results-actions"><button type="button" class="fg-button fg-replay">Rejouer</button><button type="button" class="fg-button fg-results-exit">Revenir au récit</button></div>
         </div></div>
       </div>
@@ -798,12 +818,49 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
   story.before(seam);
   seam.append(story, game);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width:1040px)');
+  const dock = story.closest('.smf').querySelector('.smf-music-dock');
+  const dockMarker = document.createComment('lecteur de la fiche');
+  dock?.before(dockMarker);
   let shifting = false;
+  let readingTop = 0;
+  let embeddedViewport = null;
 
+  // An auto-sized iframe includes the entire sheet. Only its intersection with
+  // the host viewport represents what the reader can actually see.
+  function visiblePage() {
+    return new Promise(resolve => {
+      const observer = new IntersectionObserver(([entry]) => {
+        observer.disconnect();
+        resolve(entry.intersectionRect);
+      });
+      observer.observe(document.documentElement);
+    });
+  }
+
+  function placeDock(inGame) {
+    if (!dock) return;
+    const compactGame = inGame && compact.matches;
+    const parent = compactGame ? game.querySelector('.fg-legend') : dockMarker.parentNode;
+    if (dock.parentNode === parent) return;
+    const before = compactGame ? null : dockMarker.nextSibling;
+    if (parent.moveBefore) parent.moveBefore(dock, before);
+    else parent.insertBefore(dock, before);
+  }
+  compact.addEventListener('change', () => placeDock(!game.hidden));
 
   const get = selector => game.querySelector(selector);
   const field = get('.fg-field'), canvas = get('canvas'), ctx = canvas.getContext('2d');
   if (!ctx) { open.remove(); game.remove(); return; }
+  if ('IntersectionObserver' in window) {
+    const hint = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      open.classList.add('fg-glint');
+      hint.disconnect();
+      setTimeout(() => open.classList.remove('fg-glint'), 1400);
+    }, {threshold:.6});
+    hint.observe(open);
+  }
   const paw = get('.fg-paw'), front = get('.fg-paw-front'), giver = get('.fg-giver');
   giver.src = fortune.src;
   get('.fg-paw img').src = pawImage.src;
@@ -814,6 +871,7 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
   const tally = get('.fg-result-tally');
   let caughtGold=0, caughtTraps=0;
   const endingLow = get('.fg-ending-low');
+  const endingNear = get('.fg-ending-near');
   const endingHigh = get('.fg-ending-high');
   const secret = get('.fg-secret'), secretTrigger = get('.fg-secret-trigger');
   secretTrigger.addEventListener('click', () => {
@@ -834,8 +892,17 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
   const keys = new Set();
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   let width = 0, height = 0, hands = 0, x = .5, target = .5, foot = 0, palmY = 0;
-  let playing = false, previous = null, frame = 0, elapsed = 0, untilNext = 0;
-  let score = 0, shownTime = null, dropped = 0, coins = [], flash = null;
+  let state = 'closed', previous = null, frame = 0, elapsed = 0, nextDrop = 0;
+  let score = 0, shownTime = null, coins = [], flash = null;
+  let phase = 0, seriesIndex = 0, seriesStart = 0, direction = 1, pattern = [];
+  let best = 0;
+  const bestKey = 'smilodon.fortune.best.v1';
+  const poses = [1, 4, 8].map(n => new URL('frame_0' + n + '.png', fortune.src).href);
+  // Offsets are measured across the reachable span, from the start of each series.
+  const patterns = [
+    [[0,false], [.16,false], [.32,false], [.32,true]],
+    [[0,false], [.14,false], [.14,true], [.36,false]]
+  ];
   let touch = null;
 
   function layout() {
@@ -859,15 +926,46 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
     paw.style.left = css;
     front.style.left = css;
   }
-  function drop() {
-    const i = dropped++;
-    const trap = i > 1 && Math.random() < .27;
-    const giverWidth = giver.getBoundingClientRect().width;
-    const giverHeight = giver.getBoundingClientRect().height;
-    coins.push({trap,x0:1-.71*giverWidth/width, x1:.085+.83*Math.random(),
-       originY:Math.max(31, giverHeight*.68-9), dx:0, y:0, age:0,
-       speed: (height*.44+Math.random()*height*.15)*(1+.4*elapsed/LENGTH),
-       angle: Math.random()*6.28, tested:false});
+  function spawn(lane, trap, tutorial = false) {
+    const flight = tutorial ? .48 : [1.32, 1.1, .9][phase];
+    coins.push({lane, trap, tutorial, flight, age:0, angle:Math.random()*Math.PI*2});
+  }
+  function positionCoin(coin) {
+    const landing = foot + (width - 2*foot)*coin.lane;
+    const startX = coin.tutorial ? width/2 : width - giver.offsetWidth*.71;
+    const startY = coin.tutorial ? palmY-60 : Math.max(31, giver.offsetHeight*.68-9);
+    const steer = clamp(coin.age/.44,0,1);
+    const blend = steer*steer*(3-2*steer);
+    coin.dx = startX + (landing-startX)*blend;
+    coin.y = startY + (palmY-startY)*coin.age/coin.flight;
+  }
+  function scheduleDrops() {
+    const nextPhase = elapsed >= 22 ? 2 : elapsed >= 8 ? 1 : 0;
+    if (phase !== nextPhase) {
+      phase = nextPhase;
+      seriesIndex = 0;
+      nextDrop = elapsed + (phase === 2 ? .55 : .32);
+    }
+    const beforeFinale = elapsed >= 21.55 && elapsed < 22.35;
+    const pose = beforeFinale ? poses[2] : phase === 1 ? poses[1] : poses[0];
+    if (giver.src !== pose) giver.src = pose;
+    if (elapsed < nextDrop || elapsed >= LENGTH-1 || beforeFinale) return;
+    if (phase === 0) {
+      spawn(.12+.76*Math.random(), false);
+      nextDrop += .76;
+      return;
+    }
+    if (seriesIndex === 0) {
+      direction = Math.random() < .5 ? -1 : 1;
+      seriesStart = .06 + .50*Math.random();
+      pattern = patterns[Math.floor(Math.random()*patterns.length)];
+    }
+    const [offset,trap] = pattern[seriesIndex];
+    const lane = seriesStart + offset;
+    spawn(direction > 0 ? lane : 1-lane, trap);
+    seriesIndex = (seriesIndex+1) % pattern.length;
+    nextDrop += phase === 1 ? .40 : .30;
+    if (!seriesIndex) nextDrop += phase === 1 ? .45 : .24;
   }
   function coinArt(coin) {
     const spin = .63 + .37 * Math.abs(Math.cos(coin.angle + coin.age*4.4));
@@ -900,74 +998,105 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
       game.classList.toggle('is-urgent', left<=8);
     }
     meter.style.transform='scaleX('+clamp(1-elapsed/LENGTH,0,1).toFixed(3)+')';
-    cue.style.opacity=String(clamp((.88-elapsed)*5,0,1));
+  }
+  function drawCatch() {
+    if (!flash || elapsed-flash.t >= .4) return;
+    const t=(elapsed-flash.t)/.4;
+    ctx.save();
+    ctx.globalAlpha=1-t;ctx.font='bold 22px Georgia';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const palm = x*width;
+    const rise = reduceMotion.matches ? 0 : t*12;
+    if (flash.trap) {
+      ctx.fillStyle='#542333';ctx.strokeStyle='#ffb4bc';ctx.lineWidth=2;
+      ctx.beginPath();ctx.ellipse(palm,palmY,13,7,0,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.moveTo(palm-4,palmY-3);ctx.lineTo(palm+4,palmY+3);
+      ctx.moveTo(palm+4,palmY-3);ctx.lineTo(palm-4,palmY+3);ctx.stroke();
+    } else {
+      const glow=ctx.createRadialGradient(palm,palmY,1,palm,palmY,23);
+      glow.addColorStop(0,'#fff0ab');glow.addColorStop(1,'#e6a54400');
+      ctx.fillStyle=glow;ctx.fillRect(palm-23,palmY-23,46,46);
+      ctx.fillStyle='#ffe19b';ctx.beginPath();ctx.ellipse(palm,palmY,9,4,-.14,0,Math.PI*2);ctx.fill();
+    }
+    ctx.fillStyle=flash.trap?'#ffb4bc':'#ffe6a1';
+    ctx.fillText(flash.trap?'−2':'+1', palm, palmY-22-rise);
+    ctx.restore();
+  }
+  function finishRound() {
+    state='finished';frame=0;
+    const near = score >= FORTUNE_THRESHOLD-3 && score < FORTUNE_THRESHOLD;
+    endingLow.hidden=near || score>=FORTUNE_THRESHOLD;
+    endingNear.hidden=!near;
+    endingHigh.hidden=score<FORTUNE_THRESHOLD;
+    secret.classList.remove('fg-secret-open');
+    results.hidden=false;
+    finalScore.textContent=score+' '+(score===1?'pièce d’or':'pièces d’or');
+    tally.textContent=caughtGold+' '+(caughtGold===1?'pièce attrapée':'pièces attrapées')+' · '+caughtTraps+' '+(caughtTraps===1?'piège touché':'pièges touchés');
+    best = Math.max(best, score);
+    try {
+      const saved = Number(localStorage.getItem(bestKey));
+      if (Number.isSafeInteger(saved)) best = Math.max(best, saved);
+      localStorage.setItem(bestKey, String(best));
+    } catch { /* The in-memory record still works when the forum blocks storage. */ }
+    get('.fg-best').textContent = 'Meilleur butin · ' + best + (best === 1 ? ' pièce' : ' pièces');
+    replay.focus({preventScroll:true});
   }
   function animate(now) {
-    if (!playing) return;
+    if (state !== 'playing') return;
     const dt = previous===null ? 0 : clamp((now-previous)/1000,0,.06);
     previous=now;elapsed+=dt;
     layout();
     positionPaw(dt);
     ctx.clearRect(0,0,width,height);
-    untilNext-=dt;
-    if (untilNext<=0 && elapsed<LENGTH-1.6) {
-      drop();
-      untilNext=.44-.17*elapsed/LENGTH+Math.random()*.10;
-    }
+    scheduleDrops();
     coins=coins.filter(coin=>{
-      const oldY=coin.y;
+      const wasAbove = coin.age < coin.flight;
       coin.age+=dt;
-      const steer=clamp(coin.age/.44,0,1);
-      const blend=steer*steer*(3-2*steer);
-      coin.dx=(coin.x0+(coin.x1-coin.x0)*blend)*width;
-      coin.y=coin.originY+coin.speed*coin.age;
-      if (!coin.tested && oldY < palmY && coin.y>=palmY) {
-        coin.tested=true;
-        if(Math.abs(coin.dx-x*width)<=Math.max(20,hands*.235)){
-          if(coin.trap) caughtTraps++;else caughtGold++;
-          score=Math.max(0,score+(coin.trap?-2:1));
-          scoreText.textContent=score;
-          flash={t:elapsed, trap:coin.trap};
-          return false;
-        }
+      positionCoin(coin);
+      const overPalm = Math.abs(coin.dx - x*width) <= Math.max(20, hands*.235);
+      if (wasAbove && coin.age >= coin.flight && overPalm) {
+        if (coin.trap) caughtTraps++;
+        else caughtGold++;
+        score = Math.max(0, score + (coin.trap ? -2 : 1));
+        scoreText.textContent = score;
+        flash = {t:elapsed, trap:coin.trap};
+        return false;
       }
       if(coin.y>height+22) return false;
       coinArt(coin);return true;
     });
-    if (flash && elapsed-flash.t<.40) {
-      const t=(elapsed-flash.t)/.4;
-      ctx.save();
-      ctx.globalAlpha=1-t;ctx.fillStyle=flash.trap?'#ff9da7':'#ffe6a1';ctx.font='bold 22px Georgia';
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      if (!reduceMotion.matches) {
-        ctx.beginPath();ctx.ellipse(x*width,palmY,8+t*28,3+t*10,0,0,Math.PI*2);
-        ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1.3;ctx.stroke();
-      }
-      ctx.fillText(flash.trap?'−2':'+1', x*width, palmY-25-t*16);
-      ctx.restore();
-    }
+    drawCatch();
     labelTime();
-    if(elapsed>=LENGTH){
-      playing=false;frame=0;
-      endingLow.hidden=score>=FORTUNE_THRESHOLD;
-      endingHigh.hidden=score<FORTUNE_THRESHOLD;
-      secret.classList.remove('fg-secret-open');
-      results.hidden=false;
-      finalScore.textContent=score+' '+(score===1?'pièce d’or':'pièces d’or');
-      tally.textContent=caughtGold+' '+(caughtGold===1?'pièce attrapée':'pièces attrapées')+' · '+caughtTraps+' '+(caughtTraps===1?'piège touché':'pièges touchés');
-      replay.focus({preventScroll:true});
+    if (elapsed >= LENGTH) {
+      finishRound();
       return;
     }
     frame=requestAnimationFrame(animate);
   }
-  function startRound() {
+  function drawReady() {
+    if (state !== 'ready') return;
+    layout();
+    ctx.clearRect(0,0,width,height);
+    positionCoin(coins[0]);
+    coinArt(coins[0]);
+  }
+  new ResizeObserver(drawReady).observe(field);
+  function prepareRound() {
     cancelAnimationFrame(frame);
-    previous=null;elapsed=0;score=0;caughtGold=0;caughtTraps=0;shownTime=null;untilNext=.35;
-    dropped=0;coins=[];flash=null;x=.5;target=.5;touch=null;keys.clear();
+    previous=null;elapsed=0;score=0;caughtGold=0;caughtTraps=0;shownTime=null;nextDrop=.76;
+    phase=0;seriesIndex=0;coins=[];flash=null;touch=null;keys.clear();
+    resetPointer();
     results.hidden=true;scoreText.textContent='0';labelTime();
     secret.classList.remove('fg-secret-open');
-    playing=true;
+    giver.src=poses[0];
+    state='ready';cue.hidden=false;
+    spawn(.5,false,true);
+    drawReady();
     field.focus({preventScroll:true});
+  }
+  function beginRound() {
+    if (state !== 'ready') return;
+    state='playing';cue.hidden=true;
     frame=requestAnimationFrame(animate);
   }
   function resetPointer() {
@@ -1011,20 +1140,57 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
     }
     return [{el,animations}];
   }
+  async function restoreEmbeddedReading() {
+    // Let the host grow the iframe back to the height of the manuscript
+    // before native scrolling distributes the offset across the nested frames.
+    const deadline = performance.now() + 700;
+    while (document.documentElement.scrollHeight > innerHeight * 1.1 && performance.now() < deadline) {
+      await new Promise(requestAnimationFrame);
+    }
+    // The wrapper publishes its height to the host on a separate frame.
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const marker = document.createElement('span');
+    const offset = open.getBoundingClientRect().top - seam.getBoundingClientRect().top - readingTop;
+    Object.assign(marker.style,{position:'absolute',top:offset+'px',height:'1px',width:'1px'});
+    seam.append(marker);
+    marker.scrollIntoView({block:'start', behavior:'instant'});
+    requestAnimationFrame(() => marker.remove());
+  }
   async function swap(entering) {
     if(shifting) return;
     if(entering===!game.hidden) return;
-    if(entering) resetPointer();
+    if (entering) {
+      readingTop = open.getBoundingClientRect().top - (embeddedViewport?.top || 0);
+      resetPointer();
+      placeDock(true);
+    }
     const from=entering?story:game, to=entering?game:story;
-    const apply=()=>{
+    const apply=async ()=>{
       from.hidden=true;to.hidden=false;
       from.inert=to.inert=false;
-      if(entering) startRound();
-      else open.focus({preventScroll:true});
+      if (entering) {
+        prepareRound();
+        if (embeddedViewport) game.scrollIntoView({block:'start', behavior:'instant'});
+      } else {
+        placeDock(false);
+        open.focus({preventScroll:true});
+        if (embeddedViewport) {
+          shifting = true;
+          await restoreEmbeddedReading();
+          shifting = false;
+          game.style.removeProperty('--fg-viewport');
+          embeddedViewport = null;
+        } else {
+          window.scrollBy({top:open.getBoundingClientRect().top-readingTop, behavior:'instant'});
+        }
+      }
     };
+    // Scroll this document only, keeping the forum page at its reading position.
+    if (entering && !embeddedViewport) window.scrollBy({top:seam.getBoundingClientRect().top-12,
+      behavior:reduceMotion.matches ? 'instant' : 'smooth'});
     if(reduceMotion.matches || typeof seam.animate!=='function'){
-      if(entering) seam.scrollIntoView({block:'start'});
-      apply();return;
+      await apply();return;
     }
 
     shifting=true;
@@ -1046,7 +1212,6 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
       to.animate([{opacity:0},{opacity:0,offset:.53},{opacity:1,offset:1}],{duration,fill:'both'}),
       seam.animate([{height:height+'px',offset:0},{height:height+'px',offset:.11,easing:'cubic-bezier(.36,.03,.20,1)'},{height:destHeight+'px',offset:1}],{duration,fill:'both'})
     ];
-    if(entering) seam.scrollIntoView({block:'start',behavior:'smooth'});
     try { await Promise.all([...layers,...ghosts.flatMap(g=>g.animations)].map(a=>a.finished)); }
     catch (_) { /* A cancelled visual transition still reveals the destination. */ }
     finally {
@@ -1056,33 +1221,57 @@ function tick(now){if(stage.hidden||stage.parentElement.classList.contains("is-s
       seam.classList.remove('is-shifting');
       seam.style.removeProperty('height');
       shifting=false;
-      apply();
+      await apply();
     }
   }
-  function enter() { void swap(true); }
+  async function enter() {
+    if (shifting || !game.hidden) return;
+    if (window !== window.top && 'IntersectionObserver' in window) {
+      shifting = true;
+      const visible = await visiblePage();
+      shifting = false;
+      if (visible.height > 0 && innerHeight > visible.height + 8 &&
+          document.documentElement.scrollHeight < innerHeight * 1.1) {
+        embeddedViewport = visible;
+        game.style.setProperty('--fg-viewport', visible.height+'px');
+      }
+    }
+    void swap(true);
+  }
   function exit() {
     if (shifting || game.hidden) return;
-    cancelAnimationFrame(frame);frame=0;playing=false;touch=null;keys.clear();coins=[];
+    cancelAnimationFrame(frame);frame=0;state='closed';touch=null;keys.clear();coins=[];
     void swap(false);
   }
   function aim(e){const r=field.getBoundingClientRect();target=clamp((e.clientX-r.left)/r.width,0,1);}
   field.addEventListener('pointerdown',e=>{
-    if (!playing) return;
+    if (e.button !== 0 || !e.isPrimary || (state !== 'ready' && state !== 'playing')) return;
+    beginRound();
     aim(e);field.focus({preventScroll:true});
     if (e.pointerType!=='mouse'){touch=e.pointerId;field.setPointerCapture(e.pointerId);}
   });
-  field.addEventListener('pointermove',e=>{if(playing && (e.pointerType==='mouse' || touch===e.pointerId))aim(e);});
+  field.addEventListener('pointermove',e=>{
+    if (state !== 'ready' && state !== 'playing') return;
+    if (e.pointerType !== 'mouse' && touch !== e.pointerId) return;
+    if (state === 'ready' && !e.movementX && !e.movementY) return;
+    beginRound();
+    aim(e);
+  });
   for(const name of ['pointerup','pointercancel','lostpointercapture']) {
     field.addEventListener(name,e=>{if(touch===e.pointerId)touch=null;});
   }
-  field.addEventListener('keydown',e=>{if(playing && (e.key==='ArrowLeft'||e.key==='ArrowRight')){keys.add(e.key);e.preventDefault();}});
+  field.addEventListener('keydown',e=>{
+    if (state !== 'ready' && state !== 'playing') return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();keys.add(e.key);beginRound();
+  });
   field.addEventListener('keyup',e=>keys.delete(e.key));
   field.addEventListener('blur',()=>keys.clear());
   game.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();exit();}});
   open.addEventListener('click',enter);
   get('.fg-exit').addEventListener('click',exit);
   get('.fg-results-exit').addEventListener('click',exit);
-  replay.addEventListener('click',startRound);
+  replay.addEventListener('click',prepareRound);
 })();
 </script><script>
 (() => {
