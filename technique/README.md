@@ -1,0 +1,27 @@
+# Technique · fiche du Smilodon
+
+Ce dossier contient la fiche et ses ressources. Les pages à la racine ne font que rediriger les iframes du forum et conservent leurs paramètres.
+
+| Élément | Fichier ou dossier |
+| --- | --- |
+| Fiche numérique | [fiche-smilodon-v19.html](fiche-smilodon-v19.html) |
+| Lecteur et intégration | [lecteur.html](lecteur.html) · [lecteur-integration.js](lecteur-integration.js) |
+| Huit poses de Dame Fortune | [assets/fortune/](assets/fortune/) |
+| Patte qui reçoit les pièces | [assets/smilodon/](assets/smilodon/) |
+| Musique | [Seigneur aux Crocs d’Or (MP3)](seigneur-aux-crocs-d-or-320kbps.mp3) |
+| Ressources visuelles d’origine | [Dame Fortune](dame-fortune.webp) · [portrait](smilodon-portrait.png) · [décor](smilodon-decor.png) |
+| Feuille de style historique | [PresSmilodon.css](PresSmilodon.css) |
+
+La fiche contient ses styles et scripts d’interaction, les sons d’effet et le motif de chaîne. Les mains et la musique restent des ressources séparées. La piste audio locale est prioritaire ; les URL distantes sont des secours.
+
+## Prévisualiser ou modifier
+
+Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez `http://localhost:8000/technique/fiche-smilodon-v19.html`. Il n’y a pas de compilation.
+
+Pour reprendre les champs dans l’éditeur hors ligne, importez le HTML actuel depuis ce dossier. Déposez le nouvel export dans `technique/`, pas à la racine.
+
+## Vérifier avant une mise en ligne
+
+- `python technique/verifier_fiche.py` vérifie les dépendances statiques.
+- Tester la fiche et le lecteur par leurs anciennes URL, puis les mains, le ramassage, les sons et le retour du mini-jeu. La récompense se déclenche dès 35 pièces.
+- Vérifier le redimensionnement de l’iframe sur ordinateur et mobile.
