@@ -1,8 +1,8 @@
 # Smilodon · Vahresh
 
-Fiche interactive et dossier de création d’un personnage de Dùralas.
+Deux dossiers, deux usages :
 
-- **[Technique](technique/README.md)** : fiche V19, lecteur, animations, ressources et vérification avant mise en ligne.
-- **[Narratif](narratif/README.md)** : origines, chronologie de travail et références de lore de Vahresh.
+- **[Technique](technique/README.md)** : les fichiers de la fiche V19, les animations, les ressources et le lecteur.
+- **[Narratif](narratif/README.md)** : dossier de création de Vahresh, origines, chronologie et sources pour l’écriture et la recherche.
 
-La [fiche utilisée par le forum](fiche-smilodon-v19.html) et ses dépendances conservent leurs chemins historiques. Le dossier narratif n’est pas chargé par la fiche.
+Les deux pages historiques à la racine restent des points d’entrée de compatibilité pour les iframes du forum. Leurs fichiers sources sont dans `technique/`.

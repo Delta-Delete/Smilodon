@@ -9,3 +9,9 @@ Le référentiel V1.0 rassemble les sources et les choix de création. Il ne fau
 - [Données structurées du référentiel](vahresh_lore.json) : mettre à jour le Markdown et le JSON ensemble si une décision ou une source change.
 
 Les documents de ce dossier sont publics, comme le dépôt. Ne pas y ajouter de notes privées ou de rebondissements non destinés aux lecteurs.
+
+## Rechercher avec GPT
+
+1. Lire [le JSON](vahresh_lore.json) pour filtrer les références par thème ou statut et récupérer leurs identifiants.
+2. Lire [le Markdown](vahresh_lore.md) pour le résumé, les limites de chaque source et les décisions du personnage.
+3. Ouvrir les liens vers Dùralas avant d’affirmer une règle ou une date. Citer l’identifiant et le lien direct. Distinguer **canon**, **précédent RP** et **hypothèse de création** ; une réserve du référentiel reste une réserve si aucune source ne la lève.

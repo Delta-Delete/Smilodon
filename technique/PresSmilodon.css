@@ -74,7 +74,7 @@
 .smf .smf-tip-dark .smf-word{color:#ed8793;border-color:#ed8793;}
 .smf .smf-tip-dark .smf-hint:hover>.smf-word,.smf .smf-tip-dark .smf-hint:focus-within>.smf-word{color:#ffcbd3;}
 .smf .smf-tip-dark .smf-tip-light .smf-word{color:#8f2335;}
-.smf .smf-tip-portrait{display:block;float:right!important;width:54px;height:65px;margin:0 0 7px 9px;border:1px solid #8f2335;background:url('https://raw.githubusercontent.com/Delta-Delete/Smilodon/main/dame-fortune.webp') 50% 25%/160% auto no-repeat;filter:grayscale(.8);}
+.smf .smf-tip-portrait{display:block;float:right!important;width:54px;height:65px;margin:0 0 7px 9px;border:1px solid #8f2335;background:url('dame-fortune.webp') 50% 25%/160% auto no-repeat;filter:grayscale(.8);}
 @media(max-width:600px){.smf .smf-hero{padding:78px 24px 46px;min-height:365px}.smf .smf-hero:before{background-position:right 30%;background-size:auto 100%}.smf .smf-body,.smf .smf-foot{padding:25px 22px}.smf .smf-register{padding:19px 17px}.smf .smf-fields{gap:0 12px}.smf .smf-heading{font-size:28px}.smf .smf-annotation{max-width:93%}.smf .smf-tip{width:230px;max-width:72vw}.smf .smf-tip .smf-tip{left:-40px;right:auto}.smf .smf-tip .smf-tip-right>.smf-tip{left:auto;right:-30px}.smf .smf-music{gap:13px;padding:10px 20px 17px}.smf .smf-wheel{width:85px;height:85px;flex-basis:85px}.smf .smf-wheel-button{inset:27px}.smf .smf-music-name{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.smf .smf-wheel.is-playing .smf-wheel-ring{animation:none}}
 
@@ -88,7 +88,7 @@
 .smf .smf-strike{color:#c5b7ad;text-decoration:line-through;text-decoration-color:#b15c66;text-decoration-thickness:1px;}
 .smf .smf-note-ref{border-bottom:1px dotted #b15c6688;}
 .smf .smf-story{isolation:isolate;}
-.smf .smf-story:before{content:'';position:absolute;right:-43px;bottom:5px;width:min(410px,78%);height:530px;z-index:-1;pointer-events:none;background:url('https://raw.githubusercontent.com/Delta-Delete/Smilodon/main/dame-fortune.webp') center 32%/cover no-repeat;filter:grayscale(.85) contrast(1.18);opacity:.30;mask-image:radial-gradient(ellipse at 68% 53%,#000 2%,#000b 28%,transparent 72%);}
+.smf .smf-story:before{content:'';position:absolute;right:-43px;bottom:5px;width:min(410px,78%);height:530px;z-index:-1;pointer-events:none;background:url('dame-fortune.webp') center 32%/cover no-repeat;filter:grayscale(.85) contrast(1.18);opacity:.30;mask-image:radial-gradient(ellipse at 68% 53%,#000 2%,#000b 28%,transparent 72%);}
 .smf .smf-story .smf-pullquote{position:relative;text-shadow:0 1px 9px #0e0b0c;}
 @media(max-width:600px){.smf .smf-marginalia{display:block;margin-bottom:17px}.smf .smf-annotation{margin:8px 0 2px auto;max-width:70%;font-size:13px}.smf .smf-hero-placeholder{right:25px;width:40%;}.smf .smf-story:before{right:-22px;opacity:.23;}}
 /* V4 — two independent Arcane assets; CSS-only, no script for the banner. */
