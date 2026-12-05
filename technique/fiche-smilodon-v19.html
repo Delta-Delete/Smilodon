@@ -645,6 +645,17 @@ body{margin:0;padding:8px 12px 48px;background:transparent;}
 .smf .smf-broken-link svg{width:34px;height:34px}
 .smf .smf-broken-link:hover,.smf .smf-broken-link:focus-visible{border-color:#f0d093;outline:1px solid #f0d093;outline-offset:3px;box-shadow:0 0 14px #dfaf6755}
 .smf .smf-coin-announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.smf .smf-coin-find .smf-coin-replique{
+ position:absolute;left:var(--smf-replique-x,98px);top:22px;width:var(--smf-replique-width,180px);
+ padding:8px 11px;pointer-events:none;color:#f5dfc2;background:#21171ff5;
+ border:1px solid #aa8252;border-radius:4px;box-shadow:0 3px 14px #110b12af,inset 0 0 0 2px #c79c6224;
+ text-align:center;text-wrap:pretty;font:italic 15px/1.35 Georgia,'Times New Roman',serif;
+}
+.smf .smf-coin-find.is-replique-below .smf-coin-replique{top:128px}
+@media(prefers-reduced-motion:no-preference){
+ .smf .smf-coin-find:not([hidden]) .smf-coin-replique{animation:smf-coin-replique-in .24s .13s ease-out both}
+}
+@keyframes smf-coin-replique-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @keyframes smf-coin-fracture{from{transform:rotate(-12deg) scale(.9);filter:drop-shadow(0 0 7px #f2c56b)}to{transform:rotate(5deg) scale(1)}}
 @keyframes smf-link-drop{from{transform:translateY(-34px) rotate(-35deg) scale(.75);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.smf .smf-coin-cracked,.smf .smf-broken-link{animation:none}}
@@ -1138,6 +1149,12 @@ found.innerHTML = `<svg aria-hidden="true" class="smf-coin-cracked" viewBox="0 0
     <path d="m30 11 4 2m-23 32 3 3m31-9 2-1" stroke="#b37651" opacity=".85" stroke-width="1.2"/>
   </svg>
 </button>`;
+const replique = document.createElement('span');
+replique.className = 'smf-coin-replique';
+replique.setAttribute('aria-hidden','true');
+const coinReplique = 'Tiens… celle-ci est fendue. Vous avez la main lourde.';
+replique.textContent = '« '+coinReplique+' »';
+found.append(replique);
 const discovery = document.createElement('span');
 discovery.className = 'smf-coin-announcement';
 discovery.setAttribute('role','status');
@@ -1180,10 +1197,19 @@ function revealReturn(x,y,fromRight) {
   const targetY=Math.max(26,Math.min(innerHeight-158,y));
   function show() {
     const liveRect=stage.getBoundingClientRect();
-    found.style.left=Math.max(8,Math.min(liveRect.width-97,targetX-44-liveRect.left))+'px';
-    found.style.top=Math.max(8,Math.min(liveRect.height-133,targetY-liveRect.top))+'px';
+    const left=Math.max(8,Math.min(liveRect.width-97,targetX-44-liveRect.left));
+    const roomLeft=left-18, roomRight=liveRect.width-left-106;
+    const below=Math.max(roomLeft,roomRight)<144, toRight=roomRight>=roomLeft;
+    const width=Math.min(210,below?liveRect.width-16:Math.max(roomLeft,roomRight));
+    const x=below?Math.max(8,Math.min(liveRect.width-width-8,left+44-width/2))-left:toRight?98:-width-10;
+    const safeY=below?Math.min(targetY,innerHeight-202):targetY;
+    found.style.left=left+'px';
+    found.style.top=Math.max(8,Math.min(liveRect.height-(below?200:133),safeY-liveRect.top))+'px';
+    found.style.setProperty('--smf-replique-x',x+'px');
+    found.style.setProperty('--smf-replique-width',width+'px');
+    found.classList.toggle('is-replique-below',below);
     found.hidden=false;
-    discovery.textContent='Une pièce fendue a laissé tomber un maillon brisé.';
+    discovery.textContent=coinReplique+' Ramassez le maillon brisé.';
   }
   if(motion.matches){show();return;}
   const returned=coinSprite(pileFace(2),targetX,targetY+34,66,'return');
