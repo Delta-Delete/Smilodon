@@ -443,6 +443,7 @@ html.smf-embedded body{padding-bottom:0;}
 /* La note et les répliques se relaient sans faire bouger le séparateur. */
 .smf .smf-song-omen{display:grid;align-items:center;width:100%;max-width:35rem;position:relative;z-index:3;margin:0 auto 5px;padding:0 6px;text-align:center;text-wrap:balance;color:#e5c494;font:italic 17px/1.45 Georgia,'Times New Roman',serif}
 .smf .smf-song-omen::before,.smf .smf-song-omen>span{grid-area:1/1}
+.smf .smf-song-omen>span{transform:translateY(var(--smf-omen-shift,-34px));}
 .smf .smf-song-omen::before{content:attr(data-default);visibility:hidden}
 .smf .smf-song-omen[data-mode="question"]>span,.smf .smf-song-omen[data-mode="refus"]>span{font:normal 23px/1.18 'La Belle Aurore','Segoe Script',Georgia,serif;color:#f1d2b7}
 .smf .smf-song-omen[data-mode="refus"]>span{color:#f3b4c1}
@@ -1103,6 +1104,23 @@ Promise.all(poses.map(image => image.decode())).then(() => {
 motion.addEventListener('change', syncHand);
 const response = stage.querySelector('.smf-song-omen');
 const responseText = response.querySelector('span');
+const register = stage.closest('.smf-body')?.querySelector('.smf-register');
+const chapterDivider = stage.querySelector(':scope > .smf-feuillets-divider');
+function centerResponse() {
+  if (!register || !chapterDivider || !response.offsetHeight) return;
+  const from = register.getBoundingClientRect().bottom;
+  const divider = chapterDivider.getBoundingClientRect();
+  const paragraph = response.getBoundingClientRect();
+  const middle = (from + divider.top + divider.height / 2) / 2;
+  const offset = middle - (paragraph.top + paragraph.height / 2);
+  response.style.setProperty('--smf-omen-shift', offset.toFixed(2) + 'px');
+}
+if ('ResizeObserver' in window && register && chapterDivider) {
+  const responseResize = new ResizeObserver(centerResponse);
+  [register, response, chapterDivider].forEach(element => responseResize.observe(element));
+}
+window.addEventListener('resize', centerResponse, {passive:true});
+centerResponse();
 const handHit = hand.querySelector('.smf-fortune-hit');
 let overHand = false, focusedHand = false, usedHand = false;
 function syncResponse() {
