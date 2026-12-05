@@ -8,12 +8,6 @@
 .smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(2){font-size:clamp(23px,5.4vw,36px);font-weight:600;opacity:.87}
 .smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(3){font-size:clamp(18px,4.4vw,27px);opacity:.73}
 .smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(4){font-size:clamp(14px,3.8vw,18px);font-style:italic;opacity:.62}
-.smf #smf-feuillet-3 .smf-arene-note>.smf-nuit-tip{
- width:min(248px,calc(100vw - 72px));
-}
-.smf .smf-arene-note .smf-arene-sources{
- display:grid;gap:5px;margin:8px 0 0;padding-top:7px;border-top:1px solid #aa865c63;line-height:1.32
-}
 @media(max-width:440px){
  .smf #smf-feuillet-3 .smf-biffure-note>ins{font-size:13px}
 }
