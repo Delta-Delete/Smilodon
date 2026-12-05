@@ -449,6 +449,8 @@ body{margin:0;padding:8px 12px 48px;background:transparent;}
 .smf button.smf-chance-trigger:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 .smf .smf-chance-value>.smf-chance-tooltip{display:none;box-sizing:border-box;position:absolute;inset:calc(100% + 9px) auto auto 0;width:min(290px,100%);max-width:100%;margin:0;cursor:default}
 .smf .smf-chance-value.is-open>.smf-chance-tooltip{display:block}
+.smf .smf-register.smf-letter:has(.smf-chance-value.is-open){z-index:20}
+@media(max-width:600px){.smf .smf-chance-value>.smf-chance-tooltip{left:auto;right:0;width:min(255px,calc(100vw - 56px));max-width:none}}
 .smf .smf-chance-value>.smf-chance-tooltip::before{display:block}
 .smf .smf-chance-tooltip>.smf-tip-cap{border-bottom:0;padding-bottom:0;margin-bottom:7px}.smf .smf-chance-tooltip>.smf-tip-body{color:#e7c98e}
 /* Dorure du mot-symbole ; le reste du cartouche conserve sa teinte. */
