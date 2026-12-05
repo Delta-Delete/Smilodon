@@ -1,5 +1,5 @@
 # Référentiel Dùralas — Vahresh
-Version 1.0 · vérifications du 4 décembre 2026 · An 813 du Ve Âge
+Version 1.1 · recherches et décisions des 4–5 décembre 2026 · An 813 du Ve Âge
 
 ## Mode d’emploi
 Canon = textes officiels; RP = précédent joué, pas règle générale; archive = ancien précédent à vérifier; index = point d’entrée. Les choix du personnage ne sont pas automatiquement canoniques. Les références sont des liens publics directs. Référentiel ciblé, non copie exhaustive du forum. Les points ouverts ne doivent pas être transformés en faits.
@@ -7,22 +7,30 @@ Canon = textes officiels; RP = précédent joué, pas règle générale; archive
 ## État du personnage
 - **V01 — retenu** : Nom de travail : Vahresh. Personnage Smilodon; ambition, raffinement, extravagance, calcul, commerce. Titres de la chanson : objectifs futurs, non acquis.
 - **V02 — à valider staff** : Origine animale : fœtus Smilodon contaminé in utero; apparition de caractéristiques humanoïdes. Parents biologiques non humanoïdes; mécanisme exact et transmission inconnus.
-- **V03 — à valider staff** : Trois formes : animal quadrupède, humain, anthropomorphe bipède (apparence identitaire). Pleine lune favorise l’animal; nouvelle lune favorise l’humain. Cycle plutôt que lumière locale. Maîtrise progressive; perte de contrôle possible, contraintes mécaniques conservées.
+- **V03 — retenu pour Vahresh ; mécanisme général non canonique** : Trois formes : animal quadrupède, humain, anthropomorphe bipède (apparence identitaire). Pleine lune favorise l’animal; nouvelle lune favorise l’humain; effets pendant toute la nuit, cycle plutôt que lumière locale. Métamorphoses involontaires durant l’enfance, maîtrise progressive. Le créateur, membre du staff, a confirmé le choix personnel de la nouvelle lune; ne pas en faire une règle raciale ni un bonus mécanique. Les autres paramètres restent à préciser.
 - **V04 — retenu** : Vahresh ne se définit pas par une race ni une dualité; son corps constitue sa normalité. Unicité valorisée, sans quête nécessaire de ses origines.
-- **V05 — retenu** : Vie sauvage à Wystéria, séparation lors d’une nouvelle lune; embarqué comme simple garçon dans les cales; fuite à Ishtar sous forme animale, empreintes dans le sable.
+- **V05 — retenu** : Vie sauvage à Wystéria, lisière Mazonie/sables de Lonnes. Séparation maternelle naturelle et progressive, sans rejet. À 17 ans, embarque sous forme animale par gourmandise dans la cale d’un navire pirate; les marins le découvrent et l’y enferment. Après quelques jours, accostage nocturne à Ishtar lors d’une nouvelle lune; un marin découvre un jeune homme au milieu des dégâts et le chasse sur le quai d’un coup de pied. Première faveur de Fortune aux yeux du mémorialiste. Cette version remplace l’embarquement humain et la fuite animale.
 - **V06 — retenu** : Une à deux semaines maximum de survie cachée; observation et imitation, adoption de forme humaine pour se fondre dans les rues. Apprentissage linguistique et social sur plusieurs années.
 - **V07 — retenu** : Enfant des rues puis arénaire par contrainte et nécessité. Dépotoir privilégié, sous réserve d’ancienneté. Parrainé ou acheté par un noble; regarde les riches dans les gradins, découvre leur pouvoir et leurs manières. Apprend à maîtriser la thérianthropie par les combats; privilégie forme humaine en ville.
 - **V08 — retenu** : Capture ultérieure par les Swen’jah. Cache d’abord sa nature, révélée à la pleine lune; exploité pour sa force, adopte durablement la forme anthropomorphe. Capture et lien Kothemba/résistance non fixés.
 - **V09 — fixé** : La présentation s’arrête pendant son esclavage chez les Swen’jah. Début RP encore esclave. Affranchissement, fortune, esclavagisme, titres et dynastie relèvent du futur RP.
-- **V10 — provisoire** : 55 ans en 813; naissance vers 758; 14 ans de vie sauvage, 9 ans dans les rues, 24 ans d’arène (dont 801–805), 8 ans d’esclavage Swen’jah. Le passage par les arènes et l’âge sont à ajuster si nécessaire. Six ans sauvages jugés insuffisants par l’utilisateur.
-- **V11 — ouvert** : Âge apparent, vieillissement, maturation, longévité maximale, date de naissance exacte, attribution du nom, patron, navire, circonstances capture, maître Swen’jah, place de la cheffe, langue et religion, effet des Calamités.
+- **V10 — retenu comme chronologie de travail** : 55 ans en 813; naissance vers 758; 17 ans à Wystéria, 6 ans dans les rues d’Ishtar, 24 ans d’arène (dont 801–805), 8 ans d’esclavage Swen’jah. Les dates exactes et la maturation restent à préciser.
+- **V11 — ouvert** : Âge apparent, vieillissement, maturation, longévité maximale, date de naissance exacte, attribution du nom, patron, identité du navire et du marin, circonstances capture Swen’jah, maître Swen’jah, place de la cheffe, langue et religion, effet des Calamités.
 - **V12 — à écarter** : Ne pas réintroduire l’éducation Swen’jah dès la petite enfance, ni un Vahresh déjà libre, riche ou duc au début du RP.
+
+- **V13 — retenu** : Mère biologique Smilodon; naissance animale, première nouvelle lune quelques jours après la naissance : transformation en nourrisson humain, réaction défensive maternelle puis reconnaissance olfactive. Accoutumance au fil des cycles. Enfance heureuse selon ses propres critères; apprentissage de la survie, curiosité envers les tribus sans compréhension innée de leur langue. Indépendance progressive : chasse seul et dispose de son territoire mais retrouve parfois sa mère jusque vers 16–17 ans. Dernière séparation ordinaire; destin ultérieur de la mère inconnu.
+
+- **V14 — retenu pour le récit** : Vers 774–775, Vahresh (16–17 ans) et sa mère rencontrent une chasseuse Rakshasa enceinte en convoitant le même gibier. Référence à la mère de Mohana Dharitri, Minati et Devesh (une portée de trois). Le créateur a confirmé qu’aucun accord supplémentaire n’est nécessaire pour cette référence. Confrontation sans issue tragique imposée; Vahresh distingue trois odeurs en plus de celle de la mère, particularité sensorielle narrative, pas capacité raciale officielle ni identification individuelle. Allusion B : les futurs scrupules de l’un des petits envers la chasse, contrairement à sa mère; ne pas nommer Mohana ni expliquer comment le mémorialiste le sait. Date de naissance de Mohana estimée d’après sa fiche, non certaine; aucune grossesse jouée attestée.
+
+- **V15 — retenu** : Axe : deux clins d’œil intertextuels, sans rencontre physique avec Vahresh, sans voyage commun ni parenté établie entre sa mère et le Smilodon des traques. Rocher de Lonnes, déjeuner qui vient à soi, louve blanche fille de la nuit, canines; et détournement de la remarque sur la protection contre la piraterie en voyageant avec des pirates. Les RP d’Axe sont bien postérieurs à l’enfance de Vahresh. Ne pas inventer l’issue des traques 2–3.
+
+- **V16 — retenu** : Chapitre I : récit continu à la première personne, 850–1150 mots environ, six séquences internes invisibles : origines et première nouvelle lune; enfance sauvage et tribus; rencontre de la chasseuse; indépendance; capture dans la cale; arrivée à Ishtar et chance. Liberté, curiosité, normalité de sa différence, chance. Pas de fascination prématurée pour l’or ni de destin prédéterminé. Bible stylistique V1.1. Le texte définitif sera conservé séparément après validation.
 
 ## Chronologie provisoire
 | Période (Ve Âge) | Âge | Étape |
 |---|---|---|
-| 758–772 | 0–14 | Vie sauvage Wystéria |
-| 772–781 | 14–23 | Enfant des rues à Ishtar |
+| 758–775 | 0–17 | Vie sauvage Wystéria |
+| 775–781 | 17–23 | Enfant des rues à Ishtar |
 | 781–801 | 23–43 | Arènes et mécène |
 | 801–805 | 43–47 | Calamités, encore arénaire selon hypothèse |
 | 805–813 | 47–55 | Esclavage chez les Swen’jah |
@@ -39,6 +47,17 @@ Canon = textes officiels; RP = précédent joué, pas règle générale; archive
 
 ### Wystéria
 - **B01 · canon — [Bestiaire : Smilodon](https://www.lemondededuralas.org/t556-bestiaire-de-duralas)** : Félin archaïque encore présent sur Wystéria; solitaire, chasseur, rapide; présence sur la plage. *Réserve : Solitaire ne veut pas dire sans soins maternels, mais famille durable ou vie en groupe non établie; longévité inconnue.*
+
+- **W01 · canon — [Île de Wystéria — description des régions](https://www.lemondededuralas.org/c8-ile-de-wysteria)** : Lonnes : plages, récifs, végétation humide, crocodiles; Mazonie : jungle tropicale hostile; Guillaëd : regroupement tribal, familles Antharà, Dharitri, Boong; grotte Hirador. *Réserve : Page consultée le 05/12/2026, capture indexée de 2024. Lisière précise choisie pour Vahresh.*
+- **W02 · RP — [Présentation de Mohana Dharitri](https://www.lemondededuralas.org/t525-presentation-de-mohana-dharitri)** : Fiche publiée en 2014, Mohana née à Wystéria, mère chasseuse, père garde de Guillaëd, portée de trois tigreaux, réticence à tuer. *Réserve : Extraits indexés; ouverture directe indisponible le 05/12. Naissance vers 775 estimée selon âge de 26 ans en 801, non datée explicitement; rencontre et gestation non jouées.*
+- **W03 · RP — [Fragments de temps — journal de Mohana](https://www.lemondededuralas.org/t750-fragments-de-temps)** : Journal, famille, formation chamanique, départ vers Ishtar, compassion; recensement de RP. Dernière édition indiquée 30/01/2023. *Réserve : Extraits indexés; ouverture directe indisponible. Ne pas déduire de pouvoir prénatal ni de rencontre historique.*
+- **W04 · RP — [Pour un fourré à la myrtille](https://www.lemondededuralas.org/t640-pour-un-fourre-a-la-myrtille-pw-mohana-dharitri)** : Piste pour enfance et mal du pays de Mohana, traditions et perception de Wystéria. *Réserve : Lien issu des recherches précédentes; ouverture directe indisponible le 05/12, à relire avant citation précise.*
+- **W05 · RP — [Les Traditions kazhariennes](https://www.lemondededuralas.org/t863-les-traditions-kazhariennes-pw-mohana-dharitri)** : Piste pour traditions, tribus et vie insulaire. *Réserve : Lien issu des recherches précédentes; ouverture directe indisponible le 05/12, à relire avant citation précise.*
+- **W06 · RP — [[TRAQUE] La dent longue — Axe](https://www.lemondededuralas.org/t5740-traque-la-dent-longue)** : Traque d’octobre 2024; Axe se décrit comme louve blanche, fille de la nuit; recherche une dent de Smilodon. Source d’allusion aux rochers de Lonnes et au déjeuner qui vient à soi. Défaite d’Axe confirmée par W10. *Réserve : Extraits indexés; ouverture directe indisponible. Sexe du félin et lien avec Vahresh non établis; référence intertextuelle seulement.*
+- **W07 · index — [Archives des sables de Lonnes](https://www.lemondededuralas.org/f103-archives)** : Index des traques d’Axe : La dent longue, Dent pour dent, Une dent contre toi (titres repérés précédemment). *Réserve : Extrait indexé pour la deuxième traque; ouverture directe indisponible. Issues des deuxième et troisième non vérifiées; liens directs à retrouver dans l’index.*
+- **W08 · RP — [Mon bateau mon beau bateau — Undvik, Axe, Azura Khayla](https://www.lemondededuralas.org/t2028-mon-bateau-mon-beau-bateau-pw-undvik-axe-azura-khayla)** : RP de 2017, voyage vers Wystéria; Axe envisage les bateaux pirates. Piste de clin d’œil : voyager avec des pirates limiterait les attaques de pirates. Traversée de quelques jours dans les recherches antérieures. *Réserve : Extraits indexés; ouverture directe indisponible. Voyage distinct et postérieur; ne pas prétendre qu’Axe partage le bateau de Vahresh. Durée indicative, non canonique.*
+- **W09 · RP — [Mine de diamant](https://www.lemondededuralas.org/t142-mine-de-diamant)** : Piste antérieure d’une traversée d’environ trois jours. *Réserve : Lien à recontrôler; durée non officielle.*
+- **W10 · RP — [Demande de RP [Traque]](https://www.lemondededuralas.org/t5199-demande-de-rp-traque)** : Le 13/10/2024, Axe confirme avoir été mise KO par le Smilodon et demande une revanche, acceptée par Le Juge. *Réserve : Extrait indexé le 05/12; ne fixe pas l’issue des revanches.*
 
 ### Ishtar
 - **I01 · canon — [Description officielle d’Ishtar](https://www.lemondededuralas.org/t470-description-des-lieux-et-monstres-presents)** : Port commerçant, liaison privilégiée avec Wystéria; dangers nocturnes et banditisme.
@@ -82,8 +101,8 @@ Canon = textes officiels; RP = précédent joué, pas règle générale; archive
 
 ## Questions de recherche et validations
 - **T01 · Prioritaire** — Vérifier l’ancienneté in-universe du Dépotoir; s’il est trop récent, employer une arène clandestine antérieure et garder le Dépotoir pour une période attestée.
-- **T02 · Prioritaire** — Soumettre au staff origine animale embryonnaire, trois formes, nouvelle lune, Carnage et rythme de maturation; ne pas attribuer de bonus mécanique.
-- **T03 · Prioritaire** — Fixer âge d’arrivée à Ishtar et apparence de garçon : tenir compte du développement animal inhabituellement long, bestiaire solitaire et séparation maternelle.
+- **T02 · Prioritaire** — Préciser origine animale embryonnaire, trois formes, Carnage et rythme de maturation; la nouvelle lune est retenue pour Vahresh, sans règle raciale générale ni bonus mécanique.
+- **T03 · Prioritaire** — Âge d’arrivée fixé à 17 ans dans la chronologie de travail; préciser apparence de jeune homme et maturation. Indépendance progressive retenue.
 - **T04 · Élevée** — Chercher anciens RP Ishtar, mécénat, arènes clandestines, gradins, nobles locaux et statut des combattants; distinguer patronage et propriété.
 - **T05 · Élevée** — Approfondir histoire de Kothemba et ancienneté Neïwa, résistants, routes caravanières, raids, ethnocentrisme Swen’jah et hiérarchie. Créer PNJ original si nécessaire.
 - **T06 · Élevée** — Vérifier conséquences concrètes de la bataille de 803 à Ishtar et invasion de 805 pour déterminer le départ ou la capture sans inventer des événements globaux.
@@ -91,6 +110,8 @@ Canon = textes officiels; RP = précédent joué, pas règle générale; archive
 - **T08 · Moyenne** — Vérifier règles de création, équipement, statut esclave, classes, métiers, noblesse, arènes, guildes, conditions d’accès; préparer progression RP sans pré-accomplissements.
 - **T09 · Moyenne** — Vérifier précédents d’âge atypique (Venera, Amaryelle, Ragnör) et actualité des règles si longévité hors norme envisagée.
 - **T10 · Moyenne** — Distinguer ce que le narrateur sait, ce que Vahresh a vécu et ce qu’il ignore (infection, origine exacte, souvenirs, âge).
+
+- **T11 · Faible** — Retrouver les liens et contenus directs des deux revanches d’Axe via W07, seulement pour recherche future; aucune parenté ni rencontre à établir.
 
 ## Règles pour les prochaines mises à jour
 - Ajouter source, statut et réserve pour chaque information nouvelle.
