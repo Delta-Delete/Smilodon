@@ -1,13 +1,23 @@
-/* Le nom scandé s’efface en quatre lignes, sans animation. */
-.smf #smf-feuillet-3 .smf-arene-clameur{
- display:grid;justify-items:center;gap:3px;margin:17px auto 20px;
- color:#f7d8a2;font:normal 16px/1.1 Georgia,serif;text-align:center
+/* Le cri part des gradins, puis ses deux échos s’éloignent. */
+.smf #smf-feuillet-3 .smf-arene-clameur {
+  display:block; width:min(100%, 34rem); margin:1.55rem auto 1.65rem;
+  color:#e4bd7e; font:normal 16px/1.1 Georgia,serif; text-align:center;
 }
-.smf #smf-feuillet-3 .smf-arene-clameur>span{line-height:1.1}
-.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(1){font-size:clamp(28px,6.7vw,46px);font-weight:700;letter-spacing:.085em}
-.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(2){font-size:clamp(23px,5.4vw,36px);font-weight:600;opacity:.87}
-.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(3){font-size:clamp(18px,4.4vw,27px);opacity:.73}
-.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(4){font-size:clamp(14px,3.8vw,18px);font-style:italic;opacity:.62}
+.smf #smf-feuillet-3 .smf-arene-clameur>span {
+  display:block; position:relative; line-height:1.12; white-space:nowrap;
+}
+.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(1) {
+  font-size:clamp(29px, 6.2vw, 42px); font-weight:700; letter-spacing:.075em;
+  text-shadow:0 1px 5px #bb782e40;
+}
+.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(2) {
+  left:clamp(24px, 7vw, 65px); margin-top:.26em;
+  font-size:clamp(20px, 4.7vw, 27px); font-weight:400; opacity:.83;
+}
+.smf #smf-feuillet-3 .smf-arene-clameur>span:nth-child(3) {
+  left:clamp(44px, 14vw, 122px); margin-top:.28em;
+  font-size:clamp(16px, 3.8vw, 19px); font-style:italic; opacity:.74;
+}
 @media(max-width:440px){
  .smf #smf-feuillet-3 .smf-biffure-note>ins{font-size:13px}
 }
