@@ -1,0 +1,52 @@
+/* Décembre : le portrait reste intact sous le déguisement amovible. */
+.smf .smf-noel-disguise,.smf .smf-noel-garland,.smf .smf-noel-quote{
+  position:absolute;pointer-events:none;opacity:0;visibility:hidden
+}
+.smf .smf-noel-disguise{
+  top:0;left:47%;width:81%;aspect-ratio:2/1;z-index:2;
+  transform:translateX(-50%);filter:drop-shadow(0 3px 4px #210e1cb8)
+}
+.smf .smf-noel-disguise svg,.smf .smf-noel-garland svg,.smf .smf-noel-bell svg,.smf .smf-noel-parcel svg{
+  display:block;width:100%;height:auto;overflow:visible
+}
+.smf .smf-noel-garland{top:0;width:36%;z-index:3;transform-origin:top center}
+.smf .smf-noel-garland-left{left:-3%;transform:rotate(5deg)}
+.smf .smf-noel-garland-right{right:-2%;transform:rotate(-5deg) scaleX(-1)}
+.smf .smf-noel-halo{filter:blur(2.5px)}
+.smf .smf-noel-bell{
+  position:absolute;top:0;right:6%;z-index:5;width:44px;height:53px;padding:0 6px 6px;border:0;border-radius:0 0 20px 20px;
+  background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 2px 3px #100709)
+}
+.smf .smf-noel-bell svg{transform-origin:50% 0}
+.smf .smf-noel-bell:hover svg,.smf .smf-noel-bell:focus-visible svg{filter:brightness(1.35)}
+.smf .smf-noel-bell:focus-visible{outline:2px solid #ffe2a6;outline-offset:-3px}
+.smf.smf-noel-on .smf-noel-bell svg{animation:smf-noel-ring .58s both}
+.smf.smf-noel-on .smf-hero-character,.smf.smf-noel-on .smf-noel-disguise{transform:translate(-50%,15%)}
+.smf.smf-noel-on .smf-noel-disguise,.smf.smf-noel-on .smf-noel-garland,.smf.smf-noel-on .smf-noel-quote{opacity:1;visibility:visible}
+.smf.smf-noel-on .smf-noel-garland-left{animation:smf-noel-left .55s cubic-bezier(.15,.83,.3,1.08) both}
+.smf.smf-noel-on .smf-noel-garland-right{animation:smf-noel-right .55s cubic-bezier(.15,.83,.3,1.08) both}
+.smf .smf-noel-quote{
+  z-index:4;bottom:15%;left:4%;max-width:185px;padding:7px 11px;background:#401525ed;
+  border:1px dashed #e2b87d;border-radius:2px 6px 3px 3px;color:#fff4db;
+  font:italic 13px/1.26 Georgia,serif;transform:rotate(-5deg);box-shadow:0 3px 12px #100b10aa
+}
+.smf .smf-noel-parcel{position:absolute;z-index:2;width:44px;pointer-events:none;filter:drop-shadow(0 2px 3px #281414aa)}
+@keyframes smf-noel-ring{20%{transform:rotate(-19deg)}46%{transform:rotate(14deg)}73%{transform:rotate(-7deg)}}
+@keyframes smf-noel-left{from{opacity:0;transform:translateY(-65%) rotate(-12deg)}to{opacity:1;transform:rotate(5deg)}}
+@keyframes smf-noel-right{from{opacity:0;transform:translateY(-65%) rotate(12deg) scaleX(-1)}to{opacity:1;transform:rotate(-5deg) scaleX(-1)}}
+@media(max-width:600px){
+  .smf .smf-noel-disguise{width:88%}
+  .smf .smf-noel-bell{left:6%;right:auto}
+  .smf .smf-noel-quote{bottom:19%;left:4%;max-width:clamp(90px,31vw,150px);font-size:clamp(9px,2.7vw,12px);padding:4px 5px}
+  .smf .smf-noel-parcel{width:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .smf.smf-noel-on .smf-noel-bell svg,.smf.smf-noel-on .smf-noel-garland{animation:none}
+}
+
+.smf.smf-noel-ready .smf-hero-stage{overflow:clip}
+.smf .smf-noel-holly{display:none;pointer-events:none;position:absolute;z-index:3;bottom:2px;width:clamp(23px,5.5%,44px);opacity:.85}
+.smf .smf-noel-holly svg{display:block;width:100%;height:auto}
+.smf.smf-noel-on .smf-noel-holly{display:block}
+.smf .smf-noel-holly-left{left:2px;transform:rotate(28deg)}
+.smf .smf-noel-holly-right{right:2px;transform:scaleX(-1) rotate(28deg)}
