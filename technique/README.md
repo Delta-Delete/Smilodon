@@ -14,6 +14,12 @@ Ce dossier contient la fiche et ses ressources. Les pages à la racine ne font q
 
 La fiche contient ses styles et scripts d’interaction, les sons d’effet et le motif de chaîne. Les mains et la musique restent des ressources séparées. La piste audio locale est prioritaire ; les URL distantes sont des secours.
 
+## Cinématique du lecteur
+
+Le [clip « Avez-vous fini ? »](assets/clips/scene-avez-vous-fini.mp4) dure 8 s et ne contient aucune piste audio. Le repère de départ (191,643 s) correspond au calage de l’audio du fichier d’origine sur le MP3 publié. Le lecteur garde la main sur le temps : pause, reprise et seek se reportent sur l’image, et le clip se fond dans les 0,70 dernières secondes. Aucun téléchargement du clip n’est lancé avant l’approche du repère.
+
+Dans la fiche, le clip apparaît sous la roue sans déplacer le texte. Si le forum utilise le lecteur flottant dans une iframe étroite, la fiche héberge l’image et se cale sur le lecteur flottant, sans lancer un deuxième son.
+
 ## Prévisualiser ou modifier
 
 Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez `http://localhost:8000/technique/fiche-smilodon-v19.html`. Il n’y a pas de compilation.
