@@ -37,19 +37,135 @@
         border:1px solid #97714c;background:#110d12;box-shadow:0 6px 25px #0f090c9c;
         opacity:0;overflow:hidden}
       .smf-scene>video {display:block;width:100%;height:100%;object-fit:contain}
-      .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + 34px);
+      .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,91px));
         left:calc(50% + var(--scene-x,0px));transform:translateX(-50%)}
       .smf .fg-legend .smf-music-dock:not([hidden]) .smf-music {position:relative}
       .smf-scene-side {position:sticky;top:118px;height:0;z-index:89;pointer-events:none}
       .smf-scene-side>.smf-scene {right:0;top:0}
-      .player>.smf-scene {top:114px;left:50%;transform:translateX(-50%);
-        width:min(278px,calc(100vw - 16px),calc((100dvh - 122px) * 4 / 3))}
+      .player>.smf-scene {top:148px;left:50%;transform:translateX(-50%);
+        width:min(278px,calc(100vw - 16px),calc((100dvh - 156px) * 4 / 3))}
+      .smf-seek {display:grid;align-content:center;gap:0;box-sizing:border-box;
+        width:100%;margin:2px auto 0;padding:0 6px 2px;color:#edce9c;background:#171216ee;
+        border:1px solid #80634270;border-radius:8px;
+        font:11px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+      .smf-seek-row {display:flex;align-items:center;justify-content:space-between;gap:2px;white-space:nowrap;line-height:1!important}
+      .smf-seek input[type="range"] {display:block;--seek-level:0%;margin:0;padding:0;
+        appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:19px;
+        background:transparent;border:0;cursor:ew-resize;touch-action:pan-y}
+      .smf-seek input::-webkit-slider-runnable-track {height:3px;border-radius:3px;
+        background:linear-gradient(to right,#dbb77d var(--seek-level),#66434f var(--seek-level))}
+      .smf-seek input::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;
+        width:9px;height:9px;margin-top:-3px;border:1px solid #edcd96;border-radius:50%;
+        background:#e4b571;transform:none}
+      .smf-seek input::-moz-range-track {height:3px;border-radius:3px;background:#66434f;}
+      .smf-seek input::-moz-range-progress {height:3px;background:#dbb77d;}
+      .smf-seek input::-moz-range-thumb {width:8px;height:8px;border:1px solid #edcd96;border-radius:50%;background:#e4b571;}
+      .smf-seek .smf-seek-cue {position:static;display:block;width:auto;height:auto;
+        min-height:17px;border:none;border-radius:3px;padding:0 2px;background:none;
+        color:#edce9c;cursor:pointer;font:inherit;line-height:1}
+      .smf-seek .smf-seek-cue:hover,.smf-seek .smf-seek-cue:focus-visible {color:#fff3dc;background:#622e41}
+      .smf-seek :is(input,button):focus-visible {outline:1px solid #eed39b;outline-offset:1px}
+      .smf .smf-music-dock .smf-music:has(.smf-wheel.is-playing) .smf-music-info,
+      .smf .smf-music-dock .smf-music:focus-within .smf-music-info {
+        visibility:visible;opacity:1;pointer-events:auto;transform:none}
+      .player>.smf-seek {max-width:118px;margin-top:0;}
+      .player:has(.smf-seek)>.volume {opacity:1}
+      .player:has(.smf-seek) {gap:4px;}
+      .player:has(.smf-seek) .wheel {width:66px;height:66px}
+      .player:has(.smf-seek)>.volume,.player:has(.smf-seek)>.volume input {height:25px;}
+      @media(max-width:100px),(pointer:coarse){
+        .player:has(.smf-seek) .wheel {width:54px;height:54px}
+        .player>.smf-seek {padding-inline:3px;font-size:10px;}
+      }
+      @media(hover:none),(pointer:coarse){
+        .smf .smf-music-dock .smf-music-info:has(.smf-seek) {flex:0 0 96px}
+        .smf-seek input[type="range"] {height:23px}
+      }
       @media(max-width:1040px){
-        .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + 32px)}
+        .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,90px))}
         .smf-scene-side {top:104px}
       }
+      @media(hover:none),(pointer:coarse){.smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,13px))}}
+      .smf .fg-legend .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,11px))}
     `;
     document.head.append(css);
+
+    function addPlaybackSeek() {
+        const container = isSheet ? dock.querySelector(".smf-music-info") : document.querySelector(".player");
+        const volume = container?.querySelector(isSheet ? ".smf-volume" : ".volume");
+        if (!volume) return;
+
+        const group = document.createElement("div");
+        group.className = "smf-seek";
+        group.innerHTML = `
+          <input type="range" min="0" max="372.288" step="0.1" value="0"
+                 aria-label="Position dans le morceau" />
+          <div class="smf-seek-row">
+            <span class="smf-seek-time" aria-hidden="true">0:00</span>
+            <button type="button" class="smf-seek-cue" aria-label="Aller à la scène à 3 minutes 11 secondes"
+                    title="Aller à la scène « Avez-vous fini ? »">◆ 3:11</button>
+          </div>`;
+        volume.after(group);
+
+        const slider = group.querySelector("input");
+        const clock = group.querySelector(".smf-seek-time");
+        let previewing = false;
+        let pendingSeek = null;
+        const duration = () => Number.isFinite(ownAudio.duration) && ownAudio.duration > 0
+            ? ownAudio.duration : 372.288;
+        const timeLabel = seconds => {
+            const total = Math.floor(seconds);
+            return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
+        };
+
+        function paint(seconds) {
+            clock.textContent = timeLabel(seconds);
+            slider.setAttribute("aria-valuetext", timeLabel(seconds) + " sur " + timeLabel(duration()));
+            slider.style.setProperty("--seek-level", (100 * seconds / duration()) + "%");
+        }
+
+        function refresh() {
+            if (previewing) return;
+            slider.max = String(duration());
+            const pos = pendingSeek ?? ownAudio.currentTime;
+            slider.value = String(pos);
+            paint(pos);
+        }
+
+        function seek(seconds) {
+            const target = Math.max(0, Math.min(duration(), seconds));
+            if (ownAudio.readyState >= 1) {
+                pendingSeek = null;
+                ownAudio.currentTime = target;
+            } else {
+                const first = pendingSeek === null;
+                pendingSeek = target;
+                if (first && ownAudio.preload === "none") {
+                    ownAudio.preload = "metadata";
+                    if (ownAudio.paused && ownAudio.networkState === HTMLMediaElement.NETWORK_IDLE) ownAudio.load();
+                }
+            }
+            refresh();
+        }
+
+        slider.addEventListener("pointerdown", () => { previewing = true; });
+        slider.addEventListener("pointerup", () => requestAnimationFrame(() => { previewing = false; refresh(); }));
+        slider.addEventListener("pointercancel", () => { previewing = false; refresh(); });
+        slider.addEventListener("blur", () => { previewing = false; refresh(); });
+        slider.addEventListener("input", () => paint(slider.valueAsNumber));
+        slider.addEventListener("change", () => { previewing = false; seek(slider.valueAsNumber); });
+        group.querySelector(".smf-seek-cue").addEventListener("click", () => seek(clipStart));
+        ownAudio.addEventListener("loadedmetadata", () => {
+            if (pendingSeek !== null) seek(pendingSeek);
+            refresh();
+        });
+        for (const type of ["timeupdate", "seeked", "durationchange", "loadeddata", "ended", "error"]) {
+            ownAudio.addEventListener(type, refresh);
+        }
+        refresh();
+    }
+    addPlaybackSeek();
+
 
     let companion;
     if (isSheet) {
@@ -69,6 +185,9 @@
         if (!isSheet || audio !== ownAudio || stage.hidden) return;
         const center = dock.querySelector(".smf-wheel").getBoundingClientRect();
         const group = container.getBoundingClientRect();
+        const seekRect = container.querySelector(".smf-seek")?.getBoundingClientRect();
+        const gap = seekRect?.height ? Math.max(12, Math.ceil(seekRect.bottom - group.bottom + 14)) : 12;
+        stage.style.setProperty("--scene-gap", gap + "px");
         const room = document.documentElement.clientWidth;
         const half = stage.getBoundingClientRect().width / 2;
         const anchored = Math.min(room - 8 - half, Math.max(8 + half, (center.left + center.right) / 2));
@@ -100,7 +219,7 @@
         const running = !audio.paused && !audio.ended && !audio.seeking && !buffering;
         // A small fixed-height forum player cannot contain the image. Its
         // paired sheet presents the scene instead, using this same audio.
-        const eligible = isSheet || (!paired && innerWidth >= 200 && innerHeight >= 235);
+        const eligible = isSheet || (!paired && innerWidth >= 200 && innerHeight >= 260);
         if (eligible && !loaded && !failed && elapsed >= -preloadLead && elapsed < clipLength) {
             loaded = true;
             film.preload = "auto";

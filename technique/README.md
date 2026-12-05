@@ -18,6 +18,8 @@ La fiche contient ses styles et scripts d’interaction, les sons d’effet et l
 
 Le [clip « Avez-vous fini ? »](assets/clips/scene-avez-vous-fini.mp4) dure 8 s et ne contient aucune piste audio. Le repère de départ (191,643 s) correspond au calage de l’audio du fichier d’origine sur le MP3 publié. Le lecteur garde la main sur le temps : pause, reprise et seek se reportent sur l’image, et le clip se fond dans les 0,70 dernières secondes. Aucun téléchargement du clip n’est lancé avant l’approche du repère.
 
+La barre de lecture règle la position dans le morceau séparément du volume. Le repère « ◆ 3:11 » place le lecteur au début de la scène, sans modifier l’état lecture/pause.
+
 Dans la fiche, le clip apparaît sous la roue sans déplacer le texte. Si le forum utilise le lecteur flottant dans une iframe étroite, la fiche héberge l’image et se cale sur le lecteur flottant, sans lancer un deuxième son.
 
 ## Prévisualiser ou modifier
