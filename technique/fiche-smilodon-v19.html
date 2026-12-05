@@ -833,7 +833,8 @@ body{margin:0;padding:8px 12px 48px;background:transparent;}
 /* Short, visible rose-ink notes stay outside the normal line boxes. */
 .smf .smf-biffure.smf-biffure-interligne.smf-biffure-note>ins{
  left:calc(43% + var(--rature-decalage,0px));bottom:calc(100% - 4px);
- color:#ffd0d0;font:italic 600 14px/1 'La Belle Aurore','EB Garamond',Georgia,serif;
+ /* Keep manuscript notes in a readable serif even when the decorative font loads. */
+ color:#ffd0d0;font:italic 700 14px/1 'Liberation Serif','Times New Roman',serif;
  max-width:none;white-space:nowrap;transform:rotate(-2deg);
  text-shadow:0 1px 2px #170e15,0 0 3px #22111c;
 }
