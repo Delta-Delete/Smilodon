@@ -8,7 +8,7 @@ Le référentiel V1.0 rassemble les sources et les choix de création. Il ne fau
 - [Questions ouvertes et validations](vahresh_lore.md#questions-de-recherche-et-validations).
 - [Données structurées du référentiel](vahresh_lore.json) : mettre à jour le Markdown et le JSON ensemble si une décision ou une source change.
 
-- [Bible stylistique V1.0](vahresh_style.md) : voix du mémorialiste futur, prose oratoire et picaresque, rapport au lecteur, trois formes de mensonge retenues et exemples de référence. À lire avant toute rédaction narrative.
+- [Bible stylistique V1.1](vahresh_style.md) : voix du mémorialiste futur, prose oratoire et picaresque, rapport au lecteur, trois formes de mensonge retenues, regard sur les mondes sauvage et civilisé, et exemples de référence dont Wystéria. À lire avant toute rédaction narrative.
 
 Les documents de ce dossier sont publics, comme le dépôt. Ne pas y ajouter de notes privées ou de rebondissements non destinés aux lecteurs.
 
