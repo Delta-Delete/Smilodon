@@ -24,18 +24,20 @@ Pour reprendre les champs dans l’éditeur hors ligne, importez le HTML actuel 
 
 Dans le HTML de la fiche, entourer ce que Vahresh a rayé avec `smf-biffure`.
 La rature reprend l’encre des annotations et laisse le mot d’origine lisible.
-Ajouter `<ins>` seulement s’il écrit un remplacement au-dessus.
+Une correction visible, un peu décalée dans l’interligne, s’obtient avec
+`smf-biffure-interligne` et un `<ins>`. Elle ne change ni la taille du texte
+courant ni l’interligne. C’est le style utilisé sur le titre d’Ishtar.
 
 ```html
 <span class="smf-biffure"><del>ancien mot</del></span>
-<span class="smf-biffure"><del>ancien mot</del><ins>nouveau mot</ins></span>
+<span class="smf-biffure smf-biffure-interligne"><del>ancien mot</del><ins>nouveau mot</ins></span>
 ```
 
-En prose, la correction réserve sa place dans l’interligne. Pour une inscription
-qui prévoit déjà cet espace (comme le titre d’Ishtar), ajouter
-`smf-biffure--compacte`. Garder les ratures courtes, idéalement un ou deux mots,
-et vérifier leur lisibilité sur mobile. Aucun script ou fichier d’image n’est
-nécessaire pour une nouvelle correction.
+Utiliser des corrections courtes et vérifier les passages avec plusieurs
+ratures voisines sur mobile. Pour une note plus longue qui doit réserver
+sa propre place dans la ligne, enlever `smf-biffure-interligne`. Le style
+`smf-biffure--compacte` reste disponible pour un titre qui réserve déjà
+un espace au-dessus du mot.
 
 ## Vérifier avant une mise en ligne
 
