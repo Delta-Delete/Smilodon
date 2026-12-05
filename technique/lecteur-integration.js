@@ -48,8 +48,9 @@
       .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,91px));
         left:calc(50% + var(--scene-x,0px));transform:translateX(-50%)}
       .smf .fg-legend .smf-music-dock:not([hidden]) .smf-music {position:relative}
-      .smf-scene-side {position:sticky;top:118px;height:0;z-index:89;pointer-events:none}
-      .smf-scene-side>.smf-scene {right:0;top:0}
+      .smf-scene-side {position:absolute;inset:0 0 auto;height:0;z-index:89;pointer-events:none}
+      .smf-scene-side>.smf-scene {left:var(--side-x,0px);top:var(--side-y,0px);
+        width:var(--side-width,0px);visibility:var(--side-visibility,hidden)}
       .player>.smf-scene {top:148px;left:50%;transform:translateX(-50%);
         width:min(278px,calc(100vw - 16px),calc((100dvh - 156px) * 4 / 3))}
       .smf-seek {display:grid;align-content:center;gap:0;box-sizing:border-box;
@@ -94,7 +95,6 @@
       }
       @media(max-width:1040px){
         .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,90px))}
-        .smf-scene-side {top:104px}
       }
       @media(hover:none),(pointer:coarse){.smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,13px))}}
       .smf .fg-legend .smf-music-dock:not([hidden]) .smf-scene {top:calc(100% + var(--scene-gap,11px))}
@@ -186,6 +186,13 @@
     addPlaybackSeek();
 
 
+    let host = window.parent;
+    try {
+        if (window.frameElement?.id === "embed-frame" && window.parent.location.pathname === wrapperPath) {
+            host = window.parent.parent;
+        }
+    } catch { /* forum hors origine */ }
+
     let companion;
     if (isSheet) {
         companion = document.createElement("div");
@@ -197,11 +204,109 @@
     const events = ["playing", "play", "pause", "ended", "timeupdate", "seeking", "seeked",
         "ratechange", "waiting", "stalled", "emptied", "loadedmetadata"];
 
+    // Une iframe auto-redimensionnée ne défile pas elle-même. La portion visible
+    // du manuscrit nous donne la fenêtre utile même si le forum est d’une autre origine.
+    let sideObserver, sideFrame = 0, visibleSlice;
+    let largestSlice = 0, sliceWidth = 0;
+    const sheet = isSheet ? dock.closest(".smf") : null;
+    const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
+    function inHost(win) {
+        try {
+            let x = 0, y = 0;
+            while (win !== host) {
+                const f = win.frameElement;
+                if (!f) return null;
+                const r = f.getBoundingClientRect();
+                x += r.left + f.clientLeft;
+                y += r.top + f.clientTop;
+                win = win.parent;
+            }
+            return { x, y };
+        } catch { return null; }
+    }
+
+    function positionCompanion() {
+        if (!companion || stage.hidden || audio === ownAudio) return;
+        const player = audio.ownerDocument.defaultView;
+        const playerAudioBox = audio.ownerDocument.querySelector(".player");
+        if (!player || !playerAudioBox || !visibleSlice) return;
+        const rect = companion.getBoundingClientRect();
+        const bounds = sheet.getBoundingClientRect();
+        const view = visibleSlice.intersectionRect;
+        const origin = inHost(window);
+        const remote = inHost(player);
+        const group = playerAudioBox.getBoundingClientRect();
+        const left = Math.max(0, view.left), right = Math.min(document.documentElement.clientWidth, view.right);
+        const top = view.top, bottom = Math.min(bounds.bottom, view.bottom);
+        if (!visibleSlice.isIntersecting || bottom <= top || right <= left) {
+            stage.style.setProperty("--side-visibility", "hidden");
+            return;
+        }
+        let x, y;
+        if (origin && remote) {
+            x = remote.x - origin.x + group.left + group.width / 2;
+            y = remote.y - origin.y + group.bottom + 5;
+        } else {
+            // Le lecteur séparé est fixé à mi-hauteur (50vh - 40px), mais reste
+            // borné à son bloc. Replacer l’image dans les mêmes limites.
+            const sheetWidth = document.documentElement.clientWidth;
+            if (sheetWidth !== sliceWidth) { largestSlice = 0; sliceWidth = sheetWidth; }
+            largestSlice = Math.max(largestSlice, view.height);
+            const playerHeight = player.innerHeight;
+            const relativeTop = document.documentElement.getBoundingClientRect().top;
+            const stickyTop = Math.max(relativeTop, top + largestSlice / 2 - 40);
+            x = sheetWidth - Math.max(0, sheetWidth / 2 - 500) - player.innerWidth / 2;
+            y = Math.min(stickyTop, bounds.bottom - playerHeight) + group.bottom + 5;
+        }
+        // Sur un petit écran ou à la fin de la fiche, réduire l’image plutôt
+        // que de recouvrir le lecteur ou d’empiéter sur le message suivant.
+        const width = Math.min(278, right - left - 12, (bottom - y - 5) * 4 / 3);
+        if (y < top || width < 66) {
+            stage.style.setProperty("--side-visibility", "hidden");
+            return;
+        }
+        x = clamp(left + 6 + width / 2, x, right - 6 - width / 2);
+        stage.style.setProperty("--side-x", Math.round(x - rect.left - width / 2) + "px");
+        stage.style.setProperty("--side-y", Math.round(y - rect.top) + "px");
+        stage.style.setProperty("--side-width", Math.floor(width) + "px");
+        stage.style.setProperty("--side-visibility", "visible");
+    }
+
+    function trackCompanion() {
+        if (sideObserver || !companion || !("IntersectionObserver" in window)) return;
+        // Rééchantillonner pendant la scène, y compris si elle est en pause.
+        // Un seuil ordinaire ne se déclenche pas quand une tranche de hauteur
+        // constante se déplace au milieu d’une longue fiche.
+        sideObserver = new IntersectionObserver(([entry]) => {
+            if (!sideObserver) return;
+            visibleSlice = entry;
+            positionCompanion();
+            sideObserver.unobserve(sheet);
+            sideFrame = requestAnimationFrame(() => sideObserver?.observe(sheet));
+        });
+        sideObserver.observe(sheet);
+    }
+
+    function stopCompanion() {
+        if (!sideObserver) return;
+        sideObserver.disconnect();
+        sideObserver = undefined;
+        visibleSlice = undefined;
+        cancelAnimationFrame(sideFrame);
+        stage.style.setProperty("--side-visibility", "hidden");
+    }
+
     function place() {
         const container = isSheet ? (audio === ownAudio ? dock.querySelector(".smf-music") : companion)
             : document.querySelector(".player");
         if (stage.parentNode !== container) container?.append(stage);
-        if (!isSheet || audio !== ownAudio || stage.hidden) return;
+        if (isSheet && audio !== ownAudio && !stage.hidden) {
+            trackCompanion();
+            positionCompanion();
+            return;
+        }
+        stopCompanion();
+        if (!isSheet || stage.hidden) return;
         const center = dock.querySelector(".smf-wheel").getBoundingClientRect();
         const group = container.getBoundingClientRect();
         const seekRect = container.querySelector(".smf-seek")?.getBoundingClientRect();
@@ -241,7 +346,7 @@
         const eligible = isSheet || (!paired && innerWidth >= 200 && innerHeight >= 260);
         const active = eligible && !audio.ended && clips.find(clip => !clip.failed
             && now >= clip.start && now < clip.start + clip.length);
-        if (!active && !stage.hidden) stage.hidden = true;
+        if (!active && !stage.hidden) { stage.hidden = true; stopCompanion(); }
 
         for (const clip of clips) {
             const { film } = clip;
@@ -272,6 +377,7 @@
                 }
             } else if (film.hidden) {
                 stage.hidden = true;
+                stopCompanion();
             }
             if (film.readyState >= 1) {
                 if (film.playbackRate !== audio.playbackRate) film.playbackRate = audio.playbackRate;
@@ -294,6 +400,7 @@
         clip.film.addEventListener("error", () => { clip.failed = true; update(); });
     }
     window.addEventListener("resize", () => { place(); update(); });
+    window.addEventListener("pagehide", stopCompanion);
     document.addEventListener("visibilitychange", () => { place(); update(); });
     document.addEventListener("smf-music-paired", event => {
         paired = event.detail;
@@ -308,12 +415,6 @@
     setSource(ownAudio);
 
     if (window.parent === window) return;
-    let host = window.parent;
-    try {
-        if (window.frameElement?.id === "embed-frame" && window.parent.location.pathname === wrapperPath) {
-            host = window.parent.parent;
-        }
-    } catch { /* forum hors origine */ }
 
     function syncPlayers(leaving) {
         let floatingAudio = null;
