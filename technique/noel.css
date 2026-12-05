@@ -50,3 +50,18 @@
 .smf.smf-noel-on .smf-noel-holly{display:block}
 .smf .smf-noel-holly-left{left:2px;transform:rotate(28deg)}
 .smf .smf-noel-holly-right{right:2px;transform:scaleX(-1) rotate(28deg)}
+
+/* Deux petits tintements visuels à l’arrivée, sans son ni boucle continue. */
+@media(prefers-reduced-motion:no-preference){
+  .smf.smf-noel-ready:not(.smf-noel-on) .smf-noel-bell svg{
+    animation:smf-noel-invite 2s .75s 2;
+  }
+}
+@keyframes smf-noel-invite{
+  0%,35%,100%{transform:rotate(0deg)}
+  6%{transform:rotate(-15deg)}
+  14%{transform:rotate(11deg)}
+  21%{transform:rotate(-7deg)}
+  28%{transform:rotate(3deg)}
+}
+
