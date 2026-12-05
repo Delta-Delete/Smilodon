@@ -20,6 +20,23 @@ Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez `h
 
 Pour reprendre les champs dans l’éditeur hors ligne, importez le HTML actuel depuis ce dossier. Déposez le nouvel export dans `technique/`, pas à la racine.
 
+## Biffures et corrections manuscrites
+
+Dans le HTML de la fiche, entourer ce que Vahresh a rayé avec `smf-biffure`.
+La rature reprend l’encre des annotations et laisse le mot d’origine lisible.
+Ajouter `<ins>` seulement s’il écrit un remplacement au-dessus.
+
+```html
+<span class="smf-biffure"><del>ancien mot</del></span>
+<span class="smf-biffure"><del>ancien mot</del><ins>nouveau mot</ins></span>
+```
+
+En prose, la correction réserve sa place dans l’interligne. Pour une inscription
+qui prévoit déjà cet espace (comme le titre d’Ishtar), ajouter
+`smf-biffure--compacte`. Garder les ratures courtes, idéalement un ou deux mots,
+et vérifier leur lisibilité sur mobile. Aucun script ou fichier d’image n’est
+nécessaire pour une nouvelle correction.
+
 ## Vérifier avant une mise en ligne
 
 - `python technique/verifier_fiche.py` vérifie les dépendances statiques.
