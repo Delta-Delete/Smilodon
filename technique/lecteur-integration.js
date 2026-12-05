@@ -11,8 +11,12 @@
     const ownAudio = isSheet ? dock?.querySelector("audio") : document.getElementById("audio");
     if (!ownAudio) return;
 
-    const clipStart = 191.643;
-    const clipLength = 8;
+    const scenes = [
+        { start: 169.9634, length: 452 / 30, file: "scene-des-chaines.mp4", cue: "2:50",
+            label: "Aller au refrain à 2 minutes 50 secondes", title: "Des chaînes ? J’en porte encore !" },
+        { start: 191.643, length: 8, file: "scene-avez-vous-fini.mp4", cue: "3:11",
+            label: "Aller à la scène à 3 minutes 11 secondes", title: "Avez-vous fini ?" },
+    ];
     const fadeIn = 0.18;
     const fadeOut = 0.70;
     const preloadLead = 18;
@@ -21,17 +25,21 @@
     stage.className = "smf-scene";
     stage.hidden = true;
     stage.setAttribute("aria-hidden", "true");
-    const film = document.createElement("video");
-    film.muted = film.defaultMuted = true;
-    film.playsInline = true;
-    film.preload = "none";
-    film.disablePictureInPicture = true;
-    film.disableRemotePlayback = true;
-    stage.append(film);
+    const clips = scenes.map(scene => {
+        const film = document.createElement("video");
+        film.hidden = true;
+        film.muted = film.defaultMuted = true;
+        film.playsInline = true;
+        film.preload = "none";
+        film.disablePictureInPicture = true;
+        film.disableRemotePlayback = true;
+        stage.append(film);
+        return { ...scene, film, loaded: false, failed: false, starting: false };
+    });
 
     const css = document.createElement("style");
     css.textContent = `
-      .smf-scene[hidden] {display:none!important}
+      .smf-scene[hidden],.smf-scene>video[hidden] {display:none!important}
       .smf-scene {position:absolute;z-index:91;pointer-events:none;box-sizing:border-box;
         width:min(278px,calc(100vw - 28px));height:auto;aspect-ratio:4/3;
         border:1px solid #97714c;background:#110d12;box-shadow:0 6px 25px #0f090c9c;
@@ -49,6 +57,7 @@
         border:1px solid #80634270;border-radius:8px;
         font:11px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
       .smf-seek-row {display:flex;align-items:center;justify-content:space-between;gap:2px;white-space:nowrap;line-height:1!important}
+      .smf-seek-cues {display:flex;align-items:center;gap:2px}
       .smf-seek input[type="range"] {display:block;--seek-level:0%;margin:0;padding:0;
         appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:19px;
         background:transparent;border:0;cursor:ew-resize;touch-action:pan-y}
@@ -76,6 +85,8 @@
       @media(max-width:100px),(pointer:coarse){
         .player:has(.smf-seek) .wheel {width:54px;height:54px}
         .player>.smf-seek {padding-inline:3px;font-size:10px;}
+        .player .smf-seek-cues {gap:0}
+        .player .smf-seek .smf-seek-cue {padding-inline:1px}
       }
       @media(hover:none),(pointer:coarse){
         .smf .smf-music-dock .smf-music-info:has(.smf-seek) {flex:0 0 96px}
@@ -102,8 +113,7 @@
                  aria-label="Position dans le morceau" />
           <div class="smf-seek-row">
             <span class="smf-seek-time" aria-hidden="true">0:00</span>
-            <button type="button" class="smf-seek-cue" aria-label="Aller à la scène à 3 minutes 11 secondes"
-                    title="Aller à la scène « Avez-vous fini ? »">◆ 3:11</button>
+            <div class="smf-seek-cues"></div>
           </div>`;
         volume.after(group);
 
@@ -154,7 +164,16 @@
         slider.addEventListener("blur", () => { previewing = false; refresh(); });
         slider.addEventListener("input", () => paint(slider.valueAsNumber));
         slider.addEventListener("change", () => { previewing = false; seek(slider.valueAsNumber); });
-        group.querySelector(".smf-seek-cue").addEventListener("click", () => seek(clipStart));
+        for (const scene of scenes) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "smf-seek-cue";
+            button.textContent = scene.cue;
+            button.title = "Aller à la scène « " + scene.title + " »";
+            button.setAttribute("aria-label", scene.label);
+            button.addEventListener("click", () => seek(scene.start));
+            group.querySelector(".smf-seek-cues").append(button);
+        }
         ownAudio.addEventListener("loadedmetadata", () => {
             if (pendingSeek !== null) seek(pendingSeek);
             refresh();
@@ -174,7 +193,7 @@
         dock.after(companion);
     }
 
-    let audio, paired = false, raf = 0, loaded = false, failed = false, starting = false, buffering = false;
+    let audio, paired = false, raf = 0, buffering = false;
     const events = ["playing", "play", "pause", "ended", "timeupdate", "seeking", "seeked",
         "ratechange", "waiting", "stalled", "emptied", "loadedmetadata"];
 
@@ -203,7 +222,7 @@
     function setSource(next) {
         if (next === audio) return;
         for (const type of events) audio?.removeEventListener(type, onMedia);
-        film.pause();
+        for (const { film } of clips) film.pause();
         audio = next;
         buffering = false;
         for (const type of events) audio.addEventListener(type, onMedia);
@@ -215,46 +234,65 @@
         cancelAnimationFrame(raf);
         raf = 0;
         if (!audio) return;
-        const elapsed = audio.currentTime - clipStart;
+        const now = audio.currentTime;
         const running = !audio.paused && !audio.ended && !audio.seeking && !buffering;
         // A small fixed-height forum player cannot contain the image. Its
         // paired sheet presents the scene instead, using this same audio.
         const eligible = isSheet || (!paired && innerWidth >= 200 && innerHeight >= 260);
-        if (eligible && !loaded && !failed && elapsed >= -preloadLead && elapsed < clipLength) {
-            loaded = true;
-            film.preload = "auto";
-            film.src = new URL("assets/clips/scene-avez-vous-fini.mp4", document.baseURI);
-        }
-        const inScene = eligible && !failed && elapsed >= 0 && elapsed < clipLength && !audio.ended;
-        if (!inScene) {
-            if (!stage.hidden) stage.hidden = true;
-            film.pause();
-            if (loaded && elapsed < 0 && film.readyState && film.currentTime !== 0) film.currentTime = 0;
-        } else {
-            if (film.readyState >= 2 && stage.hidden) {
-                stage.hidden = false;
-                place();
+        const active = eligible && !audio.ended && clips.find(clip => !clip.failed
+            && now >= clip.start && now < clip.start + clip.length);
+        if (!active && !stage.hidden) stage.hidden = true;
+
+        for (const clip of clips) {
+            const { film } = clip;
+            const elapsed = now - clip.start;
+            if (eligible && !clip.loaded && !clip.failed && elapsed >= -preloadLead && elapsed < clip.length) {
+                clip.loaded = true;
+                film.preload = "auto";
+                film.src = new URL("assets/clips/" + clip.file, document.baseURI);
             }
-            stage.style.opacity = String(Math.max(0, Math.min(1, elapsed / fadeIn, (clipLength - elapsed) / fadeOut)));
-            if (film.readyState >= 1 && !film.seeking) {
-                if (Math.abs(film.currentTime - elapsed) > (running ? 0.075 : 0.035)) {
-                    film.currentTime = elapsed;
+            if (clip !== active) {
+                film.hidden = true;
+                film.pause();
+                if (clip.loaded && elapsed < 0 && film.readyState && film.currentTime !== 0 && !film.seeking) {
+                    film.currentTime = 0;
                 }
+                continue;
+            }
+
+            stage.style.opacity = String(Math.max(0, Math.min(1, elapsed / fadeIn, (clip.length - elapsed) / fadeOut)));
+            if (film.readyState >= 1 && !film.seeking && Math.abs(film.currentTime - elapsed) > (running ? 0.075 : 0.035)) {
+                film.currentTime = elapsed;
+            }
+            if (film.readyState >= 2 && (!film.seeking || !film.hidden)) {
+                film.hidden = false;
+                if (stage.hidden) {
+                    stage.hidden = false;
+                    place();
+                }
+            } else if (film.hidden) {
+                stage.hidden = true;
+            }
+            if (film.readyState >= 1) {
                 if (film.playbackRate !== audio.playbackRate) film.playbackRate = audio.playbackRate;
-                if (running && film.paused && !starting) {
-                    starting = true;
-                    film.play().catch(() => {}).finally(() => { starting = false; });
-                } else if (!running && (!film.paused || starting)) {
+                if (running && film.paused && !clip.starting) {
+                    clip.starting = true;
+                    film.play().catch(() => {}).finally(() => { clip.starting = false; });
+                } else if (!running && (!film.paused || clip.starting)) {
                     film.pause();
                 }
             }
         }
-        if (running && eligible && !failed && elapsed > -0.5 && elapsed < clipLength) raf = requestAnimationFrame(update);
+
+        if (running && eligible && clips.some(clip => !clip.failed && now > clip.start - 0.5
+            && now < clip.start + clip.length)) raf = requestAnimationFrame(update);
     }
 
-    film.addEventListener("loadeddata", update);
-    film.addEventListener("seeked", update);
-    film.addEventListener("error", () => { failed = true; update(); });
+    for (const clip of clips) {
+        clip.film.addEventListener("loadeddata", update);
+        clip.film.addEventListener("seeked", update);
+        clip.film.addEventListener("error", () => { clip.failed = true; update(); });
+    }
     window.addEventListener("resize", () => { place(); update(); });
     document.addEventListener("visibilitychange", () => { place(); update(); });
     document.addEventListener("smf-music-paired", event => {
