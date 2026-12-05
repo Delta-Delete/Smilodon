@@ -1,5 +1,5 @@
 # Bible stylistique — Vahresh
-Version 1.0 · 5 décembre 2026 · Référentiel de rédaction (hors RP)
+Version 1.1 · 5 décembre 2026 · Référentiel de rédaction (hors RP)
 
 Ce document fixe les choix de voix narrative validés avec le créateur. Il complète [le référentiel de lore](vahresh_lore.md), sans modifier les faits ni les validations du personnage. Les exemples sont des exercices de style, pas des événements canoniques. Le dépôt étant public, ne pas y consigner de secrets d'intrigue ni la vérité cachée derrière un mensonge particulier.
 
@@ -55,12 +55,19 @@ Ne pas signaler chaque mensonge par une pirouette, un sourire ou un aveu. Certai
 - Grandiloquence mesurée : la prestance réside dans l'assurance et la maîtrise, pas dans une accumulation de superlatifs ou de titres.
 - Imagerie marchande (prix, faveur, dette, intérêt, valeur, contrat, fortune, chaînes) pertinente à son regard ; varier les motifs, ne pas transformer chaque émotion en transaction.
 - Décrire des scènes concrètes autant que des raisonnements. L'éloquence doit raconter une histoire, pas l'immobiliser.
+- L'humour doit naître du vécu, du contraste entre les situations et le regard du mémorialiste ; éviter la succession de bons mots, les comparaisons mondaines systématiques et la recherche constante d'une chute. Une phrase peut simplement raconter.
+- Ancrer les souvenirs dans une expérience concrète : milieu, gestes, sensations, besoins, dangers et habitudes, selon les faits établis. Faire exister le lieu et l'action avant de les commenter. Ne pas confondre richesse descriptive et accumulation d'adjectifs.
+- La malice tient aussi à la sélection des informations. Une réserve ou une lacune peut laisser le lecteur hésiter entre ignorance réelle et omission calculée, sans clin d'œil explicatif ni mensonge à soi-même.
 
 ## 6. Identité corporelle et perception
 
 Vahresh ne se définit pas par une opposition entre homme et animal : son corps est sa normalité (V04). Le mémorialiste écrit avec la dignité et l'aisance d'un notable, quelle que soit sa forme au moment raconté. Ne pas animaliser artificiellement la syntaxe, les pensées ou la voix du jeune protagoniste ; réserver les limitations de langage aux dialogues et expériences de l'époque.
 
 Sa perception peut se manifester dans le choix de détails concrets : odeurs, déplacements, distances, posture, présence physique. Ce sont des pistes descriptives, pas des capacités surnaturelles ou des bonus mécaniques. Employer naturellement patte, griffe ou croc lorsque la forme et la scène le justifient. Pas de ronronnements, rugissements, métaphores de chasse ou réflexes félins plaqués à chaque passage. Respecter les réserves du lore sur ses transformations.
+
+### Deux mondes, sans hiérarchie présupposée (direction retenue, V1.1)
+
+Vahresh n'est pas nécessairement un homme civilisé qui se souvient d'avoir été une bête : c'est un être qui a connu deux mondes et ne considère pas nécessairement le second comme supérieur au premier. Son enfance sauvage est une existence à part entière, non un état honteux ou un défaut d'éducation à tourner systématiquement en dérision. Sa prestance future ne suppose ni reniement ni dégoût de sa nature originelle. À Wystéria, il pouvait connaître le manque de nourriture sans posséder encore les catégories sociales de richesse et de pauvreté. Le narrateur adulte peut mettre ces expériences en regard sans prêter au jeune protagoniste des concepts qu'il ignorait. La comparaison entre monde sauvage et civilisation doit éclairer son regard singulier, non devenir une thèse répétée à chaque paragraphe. Laisser également place aux souvenirs agréables, à la banalité et à la sincérité.
 
 ## 7. Modulations de la voix (pistes de rédaction)
 
@@ -93,6 +100,12 @@ La dernière phrase ne doit pas servir de modèle d'auto-illusion : la mise en s
 
 Cet essai ne fixe ni événement ni statut précis. Il propose la distance du mémorialiste et son rapport au lecteur.
 
+### W — Enfance à Wystéria (direction appréciée et retenue, V1.1)
+
+> J'ai passé les premières années de mon existence à Wystéria, dont je conserve un souvenir autrement plus agréable que ne le laisseraient supposer les circonstances de mon enfance. Les pluies y étaient généreuses, le gibier abondant pour qui savait le surprendre, et les querelles de voisinage présentaient cet avantage considérable sur celles du monde civilisé qu'elles ne s'embarrassaient d'aucune procédure. Je n'avais alors ni nom, ni demeure à proprement parler, et moins encore cette notion singulière de la pauvreté dont je devais faire la connaissance quelques années plus tard. Il m'arrivait de passer plusieurs jours sans manger, mais je ne me souviens pas d'avoir éprouvé la moindre envie à l'égard des créatures mieux nourries que moi ; pour peu qu'elles fussent à ma portée, leur prospérité contribuait généralement à la mienne. Quant à savoir si je vécus seul durant toutes ces années, c'est une question à laquelle je ne saurais vous apporter de réponse satisfaisante. Ma mémoire, excellente lorsqu'il s'agit de certaines offenses, se montre à cet égard d'une regrettable fantaisie.
+
+Étalon prioritaire pour les souvenirs de l'enfance sauvage, en complément de C et D : milieu et vécu concrets, regard non anthropocentré, humour issu de l'expérience, ambiguïté discrète sur ce que le narrateur consent à dire. La faim, l'alimentation, le climat, l'absence de nom et la mémoire des proches sont ici des détails d'essai, pas des faits supplémentaires validés. Ne pas décider si la réserve finale est sincère ou calculée sans décision narrative distincte.
+
 ## 9. Mode d'emploi pour les prochaines rédactions
 
 1. Lire ce document et le [référentiel de lore](vahresh_lore.md) avant de rédiger un chapitre.
@@ -100,7 +113,7 @@ Cet essai ne fixe ni événement ni statut précis. Il propose la distance du m�
 3. Écrire à la première personne avec la voix du mémorialiste futur ; adapter les dialogues au passé vécu.
 4. Si un mensonge sert la scène, choisir M01, M02 ou M03 ; ne pas l'imposer si le passage gagne à être sincère.
 5. Relire pour fluidité, variété syntaxique, naturel de la prestance, cohérence du point de vue et discrétion des procédés.
-6. Écarter l'auto-illusion systématique, les phrases hachées, les archaïsmes décoratifs, le sarcasme permanent et les automatismes félins.
+6. Écarter l'auto-illusion systématique, les phrases hachées, les archaïsmes décoratifs, le sarcasme permanent et les automatismes félins. Vérifier que le passage raconte effectivement quelque chose, que l'humour procède du vécu et que les souvenirs sauvages ne sont pas caricaturés au nom de la civilisation.
 7. Distinguer les essais de style des décisions narratives et des points à faire valider. Ne pas ajouter de secret d'intrigue au dépôt public.
 
 Critère ultime : on doit reconnaître Vahresh à sa manière de raconter, non à la fréquence de ses mots fétiches.
