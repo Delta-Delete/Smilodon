@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap');
 
-/* Smilodon — prototype Forumactif. Toutes les règles sont isolées. */
+/* Fiche Smilodon : styles propres à la fiche. */
 .smf, .smf * {box-sizing:border-box}
 .smf {--gold:#c5a36b;--ivory:#eee7da;--red:#a83b50;--ink:#151216;--line:#6b533b;position:relative; isolation:isolate;width:760px;max-width:100%;margin:12px auto;color:var(--ivory);font:16px/1.76 Georgia,'Times New Roman',serif;background:#141115;border:1px solid #806342;box-shadow:0 12px 50px #0008;overflow:visible;text-align:left;}
 .smf div,.smf span,.smf p,.smf a {max-width:none;float:none;line-height:inherit;}
