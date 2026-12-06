@@ -38,6 +38,12 @@
 .vah-check.is-writing .vah-scribble{animation:vah-write .90s linear both}
 @keyframes vah-write{0%{clip-path:inset(-2px 100% -2px -2px)}35%{clip-path:inset(-2px 65% -2px -2px)}44%{clip-path:inset(-2px 62% -2px -2px)}75%{clip-path:inset(-2px 27% -2px -2px)}82%{clip-path:inset(-2px 24% -2px -2px)}100%{clip-path:inset(-2px -2px -2px -2px)}}
 @media(prefers-reduced-motion:reduce){.vah-check.is-stamped .vah-controlled{animation:none;opacity:1}.vah-check.is-writing .vah-scribble{animation:none;clip-path:none}}
+.vah-ticket .vah-stop[hidden]{display:none!important}
+.vah-stop span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vah-map-marker circle[data-vah-pin]{visibility:hidden}
+.vah-map-marker.is-active circle[data-vah-pin]{visibility:visible}
+.vah-map-marker.is-active .vah-ring{r:5.6px;fill:#e1d1b3;stroke:#81543c}
+.vah-route-segment.is-active{stroke:#81543c;stroke-width:1.65;stroke-dasharray:none}
 </style><main class="frame"><div id="ticket" class="vah-ticket"><span class="vah-paper" aria-hidden="true"></span>
 <span class="vah-border" aria-hidden="true"></span><div class="vah-map-body" style="padding:13px clamp(9px,2.5vw,17px) 25px;min-width:0">
 <div style="margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid #aa9172;box-shadow:0 2px 0 -1px #f4e3bf">
@@ -75,14 +81,18 @@
 <path d="m97 96 10 .8m37 1 12-2m4-2 6-2" stroke="#a98c65" stroke-width=".65"/>
 </g>
 </g>
-<path d="M9 61C22 67 31 66 44 61 66 51 84 53 91 40 95 31 99 32 115 34" fill="none" stroke="#81543c" stroke-width="1.65" stroke-linecap="round"/>
-<path d="M115 34C147 34 136 65 163 66 183 67 185 54 198 55 223 57 225 42 239 41 249 40 254 44 265 36" fill="none" stroke="#99846a" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
-<g fill="#e1d1b3" stroke="#81543c" stroke-width="1.1"><circle cx="31" cy="65" r="5.6"/><circle cx="115" cy="34" r="5.6"/></g><g fill="#81543c"><circle data-vah-pin="1" cx="31" cy="65" r="2.65"/><circle data-vah-pin="2" cx="115" cy="34" r="2.65"/></g>
-<g fill="#dfcfb4" stroke="#807464" stroke-width="1.1"><circle cx="198" cy="55" r="4.3"/><circle cx="260" cy="40" r="4.3"/></g>
+<path class="vah-route-segment" data-segment="0" d="M9 61C22 67 31 66 44 61 66 51 84 53 91 40 95 31 99 32 115 34" fill="none" stroke="#99846a" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+<path class="vah-route-segment" data-segment="1" d="M115 34C147 34 136 65 163 66 183 67 185 54 198 55" fill="none" stroke="#99846a" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+<path class="vah-route-segment" data-segment="2" d="M198 55C223 57 225 42 239 41 249 40 254 44 265 36" fill="none" stroke="#99846a" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+<g class="vah-map-marker" data-marker="1"><circle class="vah-ring" cx="31" cy="65" r="4.3" fill="#dfcfb4" stroke="#807464" stroke-width="1.1"/><circle data-vah-pin="1" cx="31" cy="65" r="2.65" fill="#81543c"/></g>
+<g class="vah-map-marker" data-marker="2"><circle class="vah-ring" cx="115" cy="34" r="4.3" fill="#dfcfb4" stroke="#807464" stroke-width="1.1"/><circle data-vah-pin="2" cx="115" cy="34" r="2.65" fill="#81543c"/></g>
+<g class="vah-map-marker" data-marker="3"><circle class="vah-ring" cx="198" cy="55" r="4.3" fill="#dfcfb4" stroke="#807464" stroke-width="1.1"/><circle data-vah-pin="3" cx="198" cy="55" r="2.65" fill="#81543c"/></g>
+<g class="vah-map-marker" data-marker="4"><circle class="vah-ring" cx="260" cy="40" r="4.3" fill="#dfcfb4" stroke="#807464" stroke-width="1.1"/><circle data-vah-pin="4" cx="260" cy="40" r="2.65" fill="#81543c"/></g>
 </svg>
-<!-- Aperçu : remplacer les libellés et les liens d’exemple avant de publier sur le forum. -->
-<a class="vah-stop vah-stop-1" href="#rp-1" style="position:absolute;left:1%;top:55%;width:20%;height:39%;display:flex;align-items:end;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px">Ishtar</a>
-<a class="vah-stop vah-stop-2" href="#rp-2" style="position:absolute;left:29%;top:9%;width:23%;height:32%;display:flex;align-items:start;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px">Tzengah</a>
+<a class="vah-stop vah-stop-1" hidden target="_blank" rel="noopener noreferrer" style="position:absolute;left:1%;top:55%;width:20%;height:39%;display:flex;align-items:end;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px"><span></span></a>
+<a class="vah-stop vah-stop-2" hidden target="_blank" rel="noopener noreferrer" style="position:absolute;left:29%;top:9%;width:23%;height:32%;display:flex;align-items:start;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px"><span></span></a>
+<a class="vah-stop vah-stop-3" hidden target="_blank" rel="noopener noreferrer" style="position:absolute;display:flex;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px;box-sizing:border-box;left:58%;top:49%;width:23%;height:38%;align-items:end"><span></span></a>
+<a class="vah-stop vah-stop-4" hidden target="_blank" rel="noopener noreferrer" style="position:absolute;display:flex;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px;box-sizing:border-box;left:81%;top:12%;width:19%;height:35%;align-items:start"><span></span></a>
 
 </div><div class="vah-check" role="status" hidden><span class="vah-controlled" tabindex="-1">CONTRÔLÉ</span><em class="vah-scribble">Première classe, paraît-il.</em></div></div>
 <div class="vah-stub">
@@ -90,7 +100,33 @@
 <button class="vah-crank" type="button" aria-label="Tourner la roue"><span class="vah-wheel" aria-hidden="true"><i></i><b></b></span></button><span style="color:#594130;font:700 10px/1.1 Palatino Linotype,Book Antiqua,Palatino,P052,serif;letter-spacing:.17em">VAHRESH</span>
 <strong style="align-self:center;display:block;margin:10px 0 7px;padding:5px 4px;color:#80372f;border:2px solid #92483b;border-radius:1px;outline:1px solid #92483ba0;outline-offset:2px;box-shadow:inset 0 0 0 1px #944c4240;transform:rotate(-9deg);font:900 clamp(9px,2.8vw,11px)/1.02 Rockwell,DejaVu Serif,Georgia,serif;letter-spacing:.015em">PREMIÈRE<br>CLASSE</strong>
 </div></div></main><script>
+// RPS : remplir les quatre emplacements ci-dessous dans l’ordre du trajet.
+const rps = [
+  { titre: "", url: "" }, // 01
+  { titre: "", url: "" }, // 02
+  { titre: "", url: "" }, // 03
+  { titre: "", url: "" }, // 04
+];
+
 document.querySelectorAll('.vah-ticket').forEach(ticket => {
+  const active = [false,false,false,false];
+  rps.slice(0,4).forEach(({titre,url}, index) => {
+    const label = titre.trim();
+    if (!label || !url.trim()) return;
+    let destination;
+    try { destination = new URL(url.trim()); } catch { return; }
+    if (destination.protocol !== 'https:') return;
+    const link = ticket.querySelector('.vah-stop-' + (index + 1));
+    link.querySelector('span').textContent = label;
+    link.title = label;
+    link.href = destination.href;
+    link.hidden = false;
+    ticket.querySelector('[data-marker="' + (index + 1) + '"]').classList.add('is-active');
+    active[index] = true;
+  });
+  ticket.querySelectorAll('[data-segment]').forEach((segment,index) => {
+    segment.classList.toggle('is-active', active[index] && active[index + 1]);
+  });
   const button = ticket.querySelector('.vah-crank'), wheel = button.querySelector('.vah-wheel');
   const paper = ticket.querySelector('.vah-paper'), stub = ticket.querySelector('.vah-stub');
   const check = ticket.querySelector('.vah-check'), stamp = check.querySelector('.vah-controlled');
