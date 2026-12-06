@@ -1,0 +1,111 @@
+.smf .smf-chapter-grid.is-six .smf-chapter-inscription .smf-chapter-name{font-size:clamp(14px,10.6cqi,20px)}
+@media(min-width:761px){
+ .smf .smf-chapter-grid.is-six{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+.smf .smf-atelier-tab .smf-atelier-cover{
+ background:radial-gradient(ellipse at 63% 14%,#b1744a,#332126 69%,#21171b);
+}
+.smf .smf-atelier-tab .smf-atelier-cover img{
+ width:83%;height:88%;margin:2% auto 0;object-position:center 45%;
+ border:3px solid #c9ab7f;box-sizing:border-box;transform:rotate(-5deg);
+ box-shadow:0 6px 12px #100a0caa;filter:sepia(.19);
+}
+.smf .smf-atelier-tab .smf-atelier-cover i{
+ position:absolute;z-index:1;top:5%;left:44%;width:13%;height:7%;
+ background:#b28e5ba8;transform:rotate(8deg);
+}
+.smf .smf-atelier-clasp{display:flex;justify-content:center;margin:.45rem auto -.48rem}
+.smf .smf-atelier-clasp button{
+ display:grid;place-items:center;min-width:52px;min-height:44px;background:transparent;
+ border:1px solid transparent;border-radius:50%;color:#e0b56d;cursor:pointer;
+}
+.smf .smf-atelier-clasp button:hover{background:#bd94552a;border-color:#bc8e5559}
+.smf .smf-atelier-clasp svg{width:37px;height:29px;filter:drop-shadow(0 2px 2px #100808);transition:transform .26s,color .26s}
+.smf .smf-atelier-clasp button.is-iron svg{transform:rotateY(180deg);color:#9e9b9c}
+.smf .smf-atelier-clasp button.is-iron svg path:last-child{opacity:.35}
+.smf .smf-atelier-clasp button:focus-visible,
+.smf .smf-atelier-page :is(a,summary,video):focus-visible{outline:2px solid #f6cc92;outline-offset:3px}
+.smf .smf-chapters .smf-atelier-page{--leaf-glow:#76453370;padding-inline:clamp(12px,3vw,34px)}
+.smf .smf-chapters .smf-atelier-page > .smf-atelier-epigraph{
+ color:#eed7ad;font-style:italic;text-align:center;max-width:38ch;margin:.4rem auto 1.55rem;
+}
+.smf .smf-atelier-board{
+ position:relative;display:grid;min-width:0;gap:25px;padding:clamp(12px,3vw,28px);
+ border:1px solid #805640;background:
+ repeating-linear-gradient(0deg,#cca4770b 0 1px,transparent 1px 24px),
+ radial-gradient(ellipse at 22% 0,#6d4532,#362426 72%);
+ box-shadow:inset 0 0 50px #170f14a0,0 6px 12px #100b0b80;
+}
+.smf .smf-atelier-board h4{
+ margin:0 0 12px;color:#edce9b;font:600 11px/1.3 Georgia,serif;
+ letter-spacing:.16em;text-transform:uppercase;
+}
+.smf .smf-atelier-board figure{min-width:0;margin:0}
+.smf .smf-atelier-board small{display:block;color:#64412d;font:700 10px/1.35 Georgia,serif;letter-spacing:.07em}
+.smf .smf-atelier-board strong{display:block;color:#35231d;font:normal clamp(17px,2.4vw,25px)/1.07 Georgia,serif}
+.smf .smf-atelier-portraits{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;
+}
+.smf .smf-atelier-board summary{display:block;cursor:pointer;list-style:none}
+.smf .smf-atelier-board summary::-webkit-details-marker{display:none}
+.smf .smf-atelier-lot > summary{
+ position:relative;padding:6px;min-width:0;background:#d3b487;border:1px solid #efd0a0;
+ box-shadow:0 5px 10px #201214ae;transform:rotate(-2deg);
+}
+.smf .smf-atelier-lot:nth-child(2) > summary{transform:rotate(1.5deg)}
+.smf .smf-atelier-lot:nth-child(3) > summary{transform:rotate(-.8deg)}
+.smf .smf-atelier-lot[open] > summary{transform:none}
+.smf .smf-atelier-lot > summary:hover{border-color:#ffffcb}
+.smf .smf-atelier-lot > summary::before{
+ content:"";position:absolute;z-index:1;top:-7px;left:36%;width:28%;height:13px;
+ background:#ddb77fa8;transform:rotate(5deg);pointer-events:none;
+}
+.smf .smf-atelier-lot > summary > img{
+ display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 27%;background:#463023;
+}
+.smf .smf-atelier-lot > summary > span{display:block;padding:7px 4px 5px}
+.smf .smf-atelier-lot > summary::after{content:"＋";position:absolute;top:10px;right:9px;color:#fff4d1;background:#26191ce6;padding:0 5px;font:18px/22px Georgia,serif}
+.smf .smf-atelier-lot[open] > summary::after{content:"−"}
+.smf .smf-atelier-lot .smf-atelier-ink{
+ margin:10px 0;color:#ffddbb;font:italic 16px/1.38 Georgia,serif;text-align:left;
+}
+.smf .smf-atelier-studies{display:grid;gap:8px}
+.smf .smf-atelier-studies figure{padding:5px;background:#d3b487;box-shadow:0 3px 8px #201214ae}
+.smf .smf-atelier-studies a,.smf .smf-atelier-studies img{display:block;width:100%}
+.smf .smf-atelier-studies figcaption{padding:5px 2px;color:#35231d;font:700 12px/1.2 Georgia,serif}
+.smf .smf-atelier-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.smf .smf-atelier-film{
+ padding:10px 5px 6px;
+ background:repeating-linear-gradient(90deg,#ac8258 0 4px,transparent 4px 12px) 5px 4px/calc(100% - 10px) 3px no-repeat,#21191c;
+ border:1px solid #9a6e4b;
+}
+.smf .smf-atelier-film video{
+ display:block;width:100%;aspect-ratio:4/3;min-width:0;object-fit:contain;background:#130b10;
+}
+.smf .smf-atelier-film figcaption{display:grid;gap:4px;padding:9px 5px;text-align:left}
+.smf .smf-atelier-film small{color:#d0aa81}
+.smf .smf-atelier-film strong{color:#f2d6ae;font-size:18px}
+.smf .smf-atelier-film em{color:#e7b6ac;font:italic 14px/1.35 Georgia,serif}
+.smf .smf-atelier-score details{
+ border:1px solid #e8c48f;background:linear-gradient(145deg,#ecd0a4,#caa97c);
+ color:#31241e;box-shadow:0 5px 15px #27191589;
+}
+.smf .smf-atelier-score summary{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:15px 13px;text-align:left}
+.smf .smf-atelier-score summary em{color:#65364c;font:bold italic 14px/1.35 Georgia,serif}
+.smf .smf-atelier-score summary em::after{content:"  ＋"}
+.smf .smf-atelier-score details[open] summary em::after{content:"  −"}
+.smf .smf-atelier-verses{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;
+ border-top:1px solid #9b694c75;padding:15px 13px;text-align:left;
+}
+.smf .smf-atelier-verses h5{margin:0 0 .76rem;color:#663c46;font:italic 700 18px/1.2 Georgia,serif}
+.smf .smf-atelier-verses p{margin:0 0 .55rem;color:#39261d;font:16px/1.45 Georgia,serif;overflow-wrap:break-word}
+.smf .smf-atelier-verses b{display:block;color:#713d50;font:700 11px/1.4 Georgia,serif;letter-spacing:.06em}
+@media(max-width:550px){
+ .smf .smf-atelier-portraits,.smf .smf-atelier-clips,.smf .smf-atelier-verses{grid-template-columns:minmax(0,1fr)}
+ .smf .smf-atelier-portraits{gap:17px}
+ .smf .smf-atelier-lot > summary > img{aspect-ratio:1.48;object-position:center top}
+ .smf .smf-atelier-lot > summary::after{right:auto;left:9px}
+ .smf .smf-atelier-board{gap:21px}
+}
+@media(prefers-reduced-motion:reduce){.smf .smf-atelier-clasp svg{transition:none}}
