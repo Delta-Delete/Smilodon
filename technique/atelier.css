@@ -109,3 +109,13 @@
  .smf .smf-atelier-board{gap:21px}
 }
 @media(prefers-reduced-motion:reduce){.smf .smf-atelier-clasp svg{transition:none}}
+.smf .smf-atelier-clasp{flex-direction:column;align-items:center}
+.smf .smf-atelier-clasp button.is-ready svg{
+ filter:drop-shadow(0 2px 2px #100808) drop-shadow(0 0 7px #f4bb63);
+ color:#f7d68c;
+}
+.smf .smf-atelier-clasp .smf-atelier-clue{
+ display:block;max-width:40ch;margin:.2rem auto .5rem;
+ color:#f0d7b4;text-align:center;text-wrap:pretty;font:italic 16px/1.44 Georgia,serif;
+}
+.smf .smf-atelier-clasp .smf-atelier-clue:empty{margin:0}
