@@ -1,0 +1,154 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>En route · Signature de Vahresh</title><style>
+*{box-sizing:border-box}body{margin:0;background:transparent;color:#382d20;font:15px/1.5 Georgia,serif}
+.frame{padding:3px 3px 9px;width:100%;margin:0 auto}
+.vah-ticket .vah-stop{border-radius:4px;padding-block:2px}.vah-ticket .vah-stop:is(:hover,:focus-visible){background:#fff1ca3f;color:#76382a!important;z-index:2}.vah-ticket .vah-stop:focus-visible{outline:2px solid #795034;outline-offset:1px}.vah-ticket:has(.vah-stop-1:is(:hover,:focus-visible)) [data-vah-pin="1"],.vah-ticket:has(.vah-stop-2:is(:hover,:focus-visible)) [data-vah-pin="2"],.vah-ticket:has(.vah-stop-3:is(:hover,:focus-visible)) [data-vah-pin="3"],.vah-ticket:has(.vah-stop-4:is(:hover,:focus-visible)) [data-vah-pin="4"]{fill:#b36a3c;stroke:#b36a3c}/* Le papier et son talon gardent leurs dimensions quand le talon disparaît. */
+.vah-ticket{--stub:clamp(80px,23%,104px);--edge:calc(100% - var(--stub));--grain:radial-gradient(ellipse at 38% 30%,#f2e7ca96,transparent 77%),repeating-linear-gradient(3deg,#704b2708 0 1px,transparent 1px 4px),linear-gradient(115deg,#ddceb1,#ebdbbc 43%,#d1bd98);position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);width:100%;max-width:440px;margin:0 auto;text-align:left;color:#382d20;font:14px Georgia,serif}
+.vah-paper,.vah-border{position:absolute;inset:0;pointer-events:none}
+.vah-paper{z-index:-1;background:var(--grain);border:1px solid #8a7057;clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px));mask:radial-gradient(circle at var(--edge) 0,transparent 5px,#000 5.6px),radial-gradient(circle at var(--edge) 100%,transparent 5px,#000 5.6px);mask-composite:intersect}
+.vah-border{inset:5px;border:1px solid #896d4e6e;z-index:1}
+.vah-stub{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:11px 6px;border-left:1px dashed #8d684f;background:linear-gradient(110deg,#ab764321,#8e5a301e);transform-origin:left center}
+.vah-map-body{position:relative}
+.vah-crank{display:grid;place-items:center;align-self:center;cursor:pointer;margin:-3px auto 2px;padding:0;width:44px;height:44px;background:transparent;border:0;border-radius:50%;touch-action:manipulation}
+.vah-crank:is(:hover,:focus-visible){background:#f8e6bf8c}
+.vah-crank:focus-visible{outline:2px solid #795034;outline-offset:1px}
+.vah-wheel{position:relative;display:block;width:28px;height:28px;border:2px solid #6f563e;border-radius:50%;box-shadow:inset 0 0 0 2px #d8c6a9,inset 0 0 0 3px #8e755a;background:linear-gradient(0deg,transparent 46%,#73583e 46% 54%,transparent 54%),linear-gradient(90deg,transparent 46%,#73583e 46% 54%,transparent 54%),linear-gradient(45deg,transparent 47%,#73583e 47% 53%,transparent 53%),linear-gradient(135deg,transparent 47%,#73583e 47% 53%,transparent 53%);transform:rotate(var(--turn,0deg));transition:transform .19s cubic-bezier(.15,.55,.31,1)}
+.vah-wheel i{position:absolute;inset:9px;border-radius:50%;background:#74583b}
+.vah-wheel b{position:absolute;left:48%;top:-2px;height:4px;width:3px;background:#a45243;border-radius:1px;box-shadow:0 0 1px #5e4330}
+.vah-ticket.is-torn .vah-paper{clip-path:polygon(0 6px,6px 0,calc(var(--edge) - 5px) 0,calc(var(--edge) + 1px) 6%,calc(var(--edge) - 4px) 12%,calc(var(--edge) + 2px) 18%,calc(var(--edge) - 1px) 27%,calc(var(--edge) + 3px) 35%,calc(var(--edge) - 4px) 42%,calc(var(--edge) + 1px) 47%,calc(var(--edge) - 2px) 54%,calc(var(--edge) + 2px) 62%,calc(var(--edge) - 4px) 70%,calc(var(--edge) + 1px) 77%,calc(var(--edge) - 2px) 85%,calc(var(--edge) + 2px) 91%,calc(var(--edge) - 6px) 100%,6px 100%,0 calc(100% - 6px));mask:none}
+.vah-ticket.is-torn .vah-border{right:calc(var(--stub) + 5px);border-right:0}
+.vah-ticket.is-torn .vah-stub{pointer-events:none;border-left:0;background:var(--grain);clip-path:polygon(5% 0,94% 0,100% 4%,100% 96%,94% 100%,3% 100%,0 86%,4% 77%,0 65%,5% 53%,0 42%,4% 34%,0 25%,4% 14%,0 7%);animation:vah-tear .49s cubic-bezier(.28,.11,.44,.95) forwards}
+@keyframes vah-tear{0%{opacity:1;transform:translate(0) rotate(0)}38%{opacity:1;transform:translate(12px,4px) rotate(8deg)}100%{opacity:0;transform:translate(24px,24px) rotate(21deg)}}
+.vah-check[hidden],.vah-stub[hidden]{display:none}
+.vah-check{position:absolute;inset:0;pointer-events:none}
+.vah-controlled{position:absolute;top:24px;right:13px;border:2px solid #96463c;padding:3px 4px;border-radius:2px;color:#8a4037;transform:rotate(-9deg);font:800 clamp(9px,2.7vw,12px)/1 Arial,sans-serif;letter-spacing:.08em}
+.vah-controlled:focus{outline:none}
+.vah-scribble{position:absolute;right:13px;bottom:6px;color:#785b4a;opacity:.72;font:italic clamp(9px,2.4vw,11px)/1.1 Apple Chancery,Monotype Corsiva,Z003,Palatino,serif;transform:rotate(-4deg);white-space:nowrap}
+.frame{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.vah-wheel{transition:none}.vah-ticket.is-torn .vah-stub{animation:none}}
+</style><style>
+.vah-ticket.is-opening .vah-border,.vah-ticket.is-opened .vah-border{right:calc(var(--stub) + 5px);border-right:0}
+.vah-ticket.is-opening .vah-stub{pointer-events:none}
+.vah-stub.vah-ghost{position:absolute;inset:0 0 0 auto;width:var(--stub);border:0;background:linear-gradient(110deg,#ab764321,#8e5a301e),var(--grain);pointer-events:none;z-index:3;will-change:transform,clip-path}
+.vah-stub.vah-ghost.is-falling{animation:vah-drop .46s cubic-bezier(.27,.2,.77,.84) forwards}
+@keyframes vah-drop{from{transform:translate(5px,-1px) rotate(4deg);opacity:1}to{transform:translate(27px,23px) rotate(22deg);opacity:0}}
+.vah-check .vah-controlled{opacity:0;transform-origin:center}
+.vah-check .vah-scribble{clip-path:inset(-2px 100% -2px -2px)}
+.vah-check.is-stamped .vah-controlled{animation:vah-stamp .36s ease-out both}
+@keyframes vah-stamp{0%{opacity:0;transform:translate(2px,-5px) rotate(-13deg) scale(1.65)}39%{opacity:1;transform:translate(0,0) rotate(-9deg) scale(.93)}57%{transform:rotate(-9deg) scale(1.04)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+.vah-check.is-writing .vah-scribble{animation:vah-write .90s linear both}
+@keyframes vah-write{0%{clip-path:inset(-2px 100% -2px -2px)}35%{clip-path:inset(-2px 65% -2px -2px)}44%{clip-path:inset(-2px 62% -2px -2px)}75%{clip-path:inset(-2px 27% -2px -2px)}82%{clip-path:inset(-2px 24% -2px -2px)}100%{clip-path:inset(-2px -2px -2px -2px)}}
+@media(prefers-reduced-motion:reduce){.vah-check.is-stamped .vah-controlled{animation:none;opacity:1}.vah-check.is-writing .vah-scribble{animation:none;clip-path:none}}
+</style><main class="frame"><div id="ticket" class="vah-ticket"><span class="vah-paper" aria-hidden="true"></span>
+<span class="vah-border" aria-hidden="true"></span><div class="vah-map-body" style="padding:13px clamp(9px,2.5vw,17px) 25px;min-width:0">
+<div style="margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid #aa9172;box-shadow:0 2px 0 -1px #f4e3bf">
+<span style="display:block;color:#624c36;text-transform:uppercase;letter-spacing:.20em;font:700 8px/1.15 Arial,sans-serif">RPs en cours</span>
+<strong style="display:block;color:#372b20;font:700 clamp(20px,5.6vw,27px)/1.05 Palatino Linotype,Book Antiqua,Palatino,P052,serif;font-variant:small-caps;letter-spacing:.035em;margin-top:3px">En route</strong>
+</div>
+<div aria-label="Itinéraire" style="position:relative;aspect-ratio:285/100;margin:1px 0 -3px">
+<svg aria-hidden="true" viewBox="0 0 285 100" style="display:block;width:100%;height:auto">
+<g stroke-linecap="round" stroke-linejoin="round">
+<!-- Lac Fresha, Tour Blanche, Tour Noire et ruines grises. -->
+<path d="M22 30q4-6 14-4l14 3 12-4q11-1 16 6l-7 6-14 3-10-2-9 3-12-4z" fill="#82978e" fill-opacity=".52" stroke="#667e76" stroke-width=".75"/>
+<path d="M39 33q7-2 12 .2m2 3q7-3 13-1m-37-4 4 1" fill="none" stroke="#eeeadb" stroke-width=".75"/>
+<path d="M27 29V11l2-2 2-4 2 4 2 2v18l-3 1z" fill="#fff5da" stroke="#89734f" stroke-width="1"/>
+<path d="M30 13v13m3-12v11m-5-7h6m-6 6h6" stroke="#b09a77" stroke-width=".6"/>
+<path d="M67 37V18l2-1 2-4 2 3 3 1v18l-4 3z" fill="#3e3b39" stroke="#493832" stroke-width="1"/>
+<path d="M70 20v12m3-13v13m-4-7h5" stroke="#ac9a7f" stroke-width=".55"/>
+<path d="M49 28v-5l2 1 1-3 2 2h2v5z" fill="#9b9180" stroke="#82765f" stroke-width=".75"/>
+
+<!-- BaldorHeim : remparts pris dans le versant et bannière naine. -->
+<g transform="translate(1 1)">
+<path d="M140 40l9-10 4-9 10-13 9 10 5 3 9-11 13 14 4 9 6 6-14 3-11-3-15 4z" fill="#a69b83" stroke="#7b6d5e" stroke-width=".93"/>
+<path d="m140 40 14-13 9-19 2 12 4 1 4 6 8 2-1 6-11 5zM178 30l8-20 1 11 6 4 4 8 10 5-12 2-10-4z" fill="#827b70"/>
+<path d="m154 21 9-13 8 10-5-3-3 6-2-5zm25-4 7-7 10 10-5-3-3 3-2-6z" fill="#eddfc5"/>
+<path d="m152 35 6-6 7 1 2-8 5-1v-5l5 1v6l4 1 3-5 5 3v7l5 2 3 5-14 2-5-2-9 3-8-2-9 1z" fill="#c4a684" stroke="#615143" stroke-width="1"/>
+<path d="m158 31 9 1 5-7 10 3 6 1m-21 7 8-2 2-6m10 3 5 2m-11 4v-5q3-4 6 0v5" fill="none" stroke="#74604e" stroke-width=".8"/>
+<path d="M173 16V4h13v9l-6-2-4 3z" fill="#3c5981" stroke="#2e4262" stroke-width=".85"/>
+<path d="m177 7 6 4m-1-5-5 5m-1-4 2-1m3 0 2 2" fill="none" stroke="#eed5a6" stroke-width=".85"/>
+</g>
+<!-- Pyramide de Toramarusama : pierre ocre, ombre brune, soupçon de vert en bas. -->
+<g>
+<path d="M101 93l27-23 27 19-17 8z" fill="#c6a363" stroke="#805b38" stroke-width="1"/>
+<path d="M128 70l10 27 17-8z" fill="#996042" stroke="#805b38" stroke-width=".85"/>
+<path d="M104 90l32 5 17-7m-45-1 27 5 14-6m-36-3 20 5 13-5m-29-3 15 4 10-4m-21-3 9 3 8-3" fill="none" stroke="#78583b" stroke-width=".75"/>
+<path d="M120 95v-5l3-2 3 2v5z" fill="#526550" stroke="#6b4d34" stroke-width=".65"/>
+<path d="m97 96 10 .8m37 1 12-2m4-2 6-2" stroke="#a98c65" stroke-width=".65"/>
+</g>
+</g>
+<path d="M9 61C22 67 31 66 44 61 66 51 84 53 91 40 95 31 99 32 115 34" fill="none" stroke="#81543c" stroke-width="1.65" stroke-linecap="round"/>
+<path d="M115 34C147 34 136 65 163 66 183 67 185 54 198 55 223 57 225 42 239 41 249 40 254 44 265 36" fill="none" stroke="#99846a" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+<g fill="#e1d1b3" stroke="#81543c" stroke-width="1.1"><circle cx="31" cy="65" r="5.6"/><circle cx="115" cy="34" r="5.6"/></g><g fill="#81543c"><circle data-vah-pin="1" cx="31" cy="65" r="2.65"/><circle data-vah-pin="2" cx="115" cy="34" r="2.65"/></g>
+<g fill="#dfcfb4" stroke="#807464" stroke-width="1.1"><circle cx="198" cy="55" r="4.3"/><circle cx="260" cy="40" r="4.3"/></g>
+</svg>
+<!-- Aperçu : remplacer les libellés et les liens d’exemple avant de publier sur le forum. -->
+<a class="vah-stop vah-stop-1" href="#rp-1" style="position:absolute;left:1%;top:55%;width:20%;height:39%;display:flex;align-items:end;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px">Ishtar</a>
+<a class="vah-stop vah-stop-2" href="#rp-2" style="position:absolute;left:29%;top:9%;width:23%;height:32%;display:flex;align-items:start;justify-content:center;line-height:1;color:#573521;font-size:clamp(11px,3.8vw,15px);font-family:Palatino Linotype,Book Antiqua,Palatino,P052,serif;text-decoration:underline;text-decoration-color:#9c7353;text-underline-offset:2px">Tzengah</a>
+
+</div><div class="vah-check" role="status" hidden><span class="vah-controlled" tabindex="-1">CONTRÔLÉ</span><em class="vah-scribble">Première classe, paraît-il.</em></div></div>
+<div class="vah-stub">
+
+<button class="vah-crank" type="button" aria-label="Tourner la roue"><span class="vah-wheel" aria-hidden="true"><i></i><b></b></span></button><span style="color:#594130;font:700 10px/1.1 Palatino Linotype,Book Antiqua,Palatino,P052,serif;letter-spacing:.17em">VAHRESH</span>
+<strong style="align-self:center;display:block;margin:10px 0 7px;padding:5px 4px;color:#80372f;border:2px solid #92483b;border-radius:1px;outline:1px solid #92483ba0;outline-offset:2px;box-shadow:inset 0 0 0 1px #944c4240;transform:rotate(-9deg);font:900 clamp(9px,2.8vw,11px)/1.02 Rockwell,DejaVu Serif,Georgia,serif;letter-spacing:.015em">PREMIÈRE<br>CLASSE</strong>
+</div></div></main><script>
+document.querySelectorAll('.vah-ticket').forEach(ticket => {
+  const button = ticket.querySelector('.vah-crank'), wheel = button.querySelector('.vah-wheel');
+  const paper = ticket.querySelector('.vah-paper'), stub = ticket.querySelector('.vah-stub');
+  const check = ticket.querySelector('.vah-check'), stamp = check.querySelector('.vah-controlled');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fibers = [[0,-3],[3,0],[6,.7],[9,-.6],[14,.4],[19,-1.2],[23,.7],[28,-.45],[32,.8],[34,-.6],[41,.5],[46,-.8],[51,1.3],[57,-.6],[61,.65],[66,-.5],[69,.7],[74,-1.3],[81,.5],[86,-.55],[90,1.1],[95,-.35],[98,.1],[100,-3]];
+  let clicks = 0;
+  function cut(y, ghost) {
+    const n = fibers.findIndex(([row]) => row > y);
+    const points = n < 0 ? fibers.slice() : fibers.slice(0,n);
+    if (n >= 1 && y > points.at(-1)[0]) {
+      const [r0,x0] = points.at(-1), [r1,x1] = fibers[n];
+      points.push([y,x0+(x1-x0)*(y-r0)/(r1-r0)]);
+    }
+    const edge = points.map(([t,x]) => 'calc(var(--edge) + '+x.toFixed(2)+'px) '+t.toFixed(2)+'%');
+    const clipped = y<100 ? ['100% '+y.toFixed(2)+'%','100% calc(100% - 6px)','calc(100% - 6px) 100%'] : [];
+    paper.style.clipPath = 'polygon('+['0 6px','6px 0',...edge,...clipped,'6px 100%','0 calc(100% - 6px)'].join(',')+')';
+    if (!ghost) return;
+    stub.style.clipPath = 'inset('+y+'% 0 0 0)';
+    const reverse = points.slice().reverse().map(([t,x]) => Math.max(0,x).toFixed(2)+'px '+t.toFixed(2)+'%');
+    ghost.style.clipPath='polygon(0 0,calc(100% - 6px) 0,100% 6px,100% '+y+'%,'+reverse.join(',')+')';
+    ghost.style.transformOrigin='0 '+y+'%';
+    ghost.style.transform='translate('+((y/100)*5).toFixed(2)+'px,'+(-(y/100)).toFixed(2)+'px) rotate('+((y/100)*4).toFixed(2)+'deg)';
+  }
+  function mark(focused) {
+    check.hidden=false;
+    check.classList.add('is-stamped');
+    if (focused) stamp.focus({preventScroll:true});
+    if (reduce.matches) check.classList.add('is-writing');
+    else setTimeout(() => check.classList.add('is-writing'),390);
+  }
+  function rip(focused) {
+    ticket.classList.add('is-opening');
+    if (reduce.matches) {
+      cut(100); stub.hidden=true; ticket.classList.replace('is-opening','is-opened'); mark(focused); return;
+    }
+    const ghost=stub.cloneNode(true);
+    ghost.setAttribute('aria-hidden','true'); ghost.inert=true; ghost.classList.add('vah-ghost');
+    ticket.append(ghost);
+    const start=performance.now();
+    function frame(now) {
+      const t=Math.max(0,Math.min(1,(now-start)/445));
+      cut(100*(t<.5 ? 2*t*t : 1-2*(1-t)*(1-t)),ghost);
+      if (t<1) {requestAnimationFrame(frame);return;}
+      stub.hidden=true;
+      ticket.classList.replace('is-opening','is-opened');
+      ghost.classList.add('is-falling');setTimeout(() => ghost.remove(),475);
+      setTimeout(() => mark(focused),170);
+    }
+    requestAnimationFrame(frame);
+  }
+  button.addEventListener('click', event => {
+    if (clicks>=8) return;
+    wheel.style.setProperty('--turn', (++clicks*45)+'deg');
+    if (clicks!==8) return;
+    const focused=document.activeElement===button && event.detail===0;
+    button.disabled=true;
+    if (reduce.matches) rip(focused);
+    else setTimeout(() => rip(focused),195);
+  });
+});
+</script>
