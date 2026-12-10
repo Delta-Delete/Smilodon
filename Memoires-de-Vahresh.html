@@ -1383,7 +1383,7 @@ function prepareCurl(target=current){
   if(target===current){
     cache.near=current<0?[flyleaf,...spreadFaces(0),...spreadFaces(1)]:
       [...spreadFaces(current),...spreadFaces(current+1),...spreadFaces(current-1),
-        ...spreadFaces(current+2),...(current<=1?[flyleaf]:[])];
+        ...spreadFaces(current+2),...(current<=1||current===spreads.length-1?[flyleaf]:[])];
     if(cache.aim!==current){cache.aim=current;cache.extra=[]}
   }else{
     cache.extra=[...spreadFaces(Math.max(0,target)),...spreadFaces(target-1),
@@ -3208,7 +3208,7 @@ function animate(old,oldSide,i,s,mode,bound=0){
         if(anchor-y-(y-h*.045)*z/(5400-z)<dy)min=(min+max)/2;else max=(min+max)/2;
       }
       targetQ=lo;
-      if(!mobile&&pinch&&mode==='drag'&&immersive()&&cache.ready&&!scars.has(forward?recto:verso)&&wear(pinch,dx,dy,w,h)){
+      if(!mobile&&pinch&&mode==='drag'&&immersive()&&!scars.has(forward?recto:verso)&&wear(pinch,dx,dy,w,h)){
         stopTracking();
         const cut=fracture(old*2+(forward?1:0),w,h);
         ripLeaf(hand,cut,curl,lastQ,tiltOffset,dx,dy,forward,stage,end,tension);
