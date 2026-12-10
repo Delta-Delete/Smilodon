@@ -1211,6 +1211,7 @@ function settle(i,s,mode){
     if(closePending&&!running){closePending=false;closeJournal()}
   });
   restPose(i,s,mode!=='cancel');
+  if(i<0)prepareCurl();
   tools.hidden=i<0;
   if(i<0)refreshView();
   if(i<0){mendBook();leaveReader();cover.focus({preventScroll:true});return;}
@@ -1363,44 +1364,69 @@ function printBinding(){
   }
   return bindingPrint;
 }
-function prepareCurl(){
+function prepareCurl(target=current){
   if(still.matches)return;
   const mobile=small.matches;
   const w=(body.offsetWidth-20)/(mobile?1:2);
   const h=parseFloat(getComputedStyle(body).getPropertyValue('--leaf-height'));
   const key=[w,h,innerWidth,devicePixelRatio,mobile,immersive(),document.documentElement.classList.contains('vh-preview')].join('/');
   if(w<60||h<100)return;
-  if(curlCache?.key===key&&(!curlCache.draw||curlCache.draw.valid()))return curlCache;
-  const retired=curlCache?.draw;
-  const cache=curlCache={key,ready:false,w,h};
-  const nodes=mobile?[flyleaf,spreads[0],...spreads.slice(1).flatMap(v=>[...v.children])]:
-    [flyleaf,...spreads.flatMap(v=>[...v.children])];
-  cache.promise=(async()=>{
+  let cache=curlCache;
+  if(cache?.key!==key||(cache.draw&&!cache.draw.valid())){
+    cache?.draw?.dispose();
+    cache=curlCache={key,w,h,mobile,loaded:new Set(),failed:new Set(),pending:[],scheduled:false,busy:false};
+  }
+  const spreadFaces=index=>{
+    const spread=spreads[index];
+    return spread?(mobile&&index===0?[spread]:[...spread.children]):[];
+  };
+  if(target===current){
+    cache.near=current<0?[flyleaf,...spreadFaces(0),...spreadFaces(1)]:
+      [...spreadFaces(current),...spreadFaces(current+1),...spreadFaces(current-1),
+        ...spreadFaces(current+2),...(current<=1?[flyleaf]:[])];
+    if(cache.aim!==current){cache.aim=current;cache.extra=[]}
+  }else{
+    cache.extra=[...spreadFaces(Math.max(0,target)),...spreadFaces(target-1),
+      ...spreadFaces(target+1),...(target<=0?[flyleaf]:[])];
+  }
+  cache.pending=[...new Set([...(cache.extra||[]),...(cache.near||[])])];
+  scheduleCurl(cache);
+  return cache;
+}
+function scheduleCurl(cache){
+  if(cache!==curlCache||cache.scheduled||cache.busy||cache.unsupported||still.matches)return;
+  if(!cache.pending.some(node=>!cache.loaded.has(node)&&!cache.failed.has(node)))return;
+  cache.scheduled=true;
+  const work=async()=>{
+    cache.scheduled=false;
+    if(cache!==curlCache||still.matches)return;
+    if(running)return;
+    const node=cache.pending.find(page=>!cache.loaded.has(page)&&!cache.failed.has(page));
+    if(!node)return;
+    cache.busy=true;
     try{
-      const draw=cache.draw=makeRenderer(w,h);
-      if(!draw)return;
-      if(!mobile){
+      const draw=cache.draw||(cache.draw=makeRenderer(cache.w,cache.h));
+      if(!draw){cache.unsupported=true;return}
+      if(!cache.mobile&&!cache.binding){
         const imprint=await printBinding();
         if(cache!==curlCache||!draw.valid())return;
         draw.storeBinding(imprint);
+        cache.binding=true;
       }
-       
-       
-      for(const node of nodes){
-        if(cache!==curlCache)return;
-        const face=await printFace(node,w,h,0);
-        if(cache!==curlCache||!draw.valid())return;
-        proofs.set(node,face);draw.storeFace(node,face);
-        if(scars.has(node))alignPrint(node,face);
-        if(node===nodes[1]&&draw.bind(nodes[0],nodes[1]))draw.paint(0,true,0);
-      }
-      cache.ready=true;
+      const face=await printFace(node,cache.w,cache.h,0);
+      if(cache!==curlCache||!draw.valid())return;
+      proofs.set(node,face);draw.storeFace(node,face);cache.loaded.add(node);
+      if(scars.has(node))alignPrint(node,face);
     }catch(error){
-      console.warn('Feuilletage simplifié',error);
+      cache.failed.add(node);
+      console.warn('Préparation de la page impossible',error);
+    }finally{
+      cache.busy=false;
+      scheduleCurl(cache);
     }
-  })();
-  retired?.dispose();
-  return cache;
+  };
+  if(typeof requestIdleCallback==='function')requestIdleCallback(work,{timeout:160});
+  else setTimeout(work,32);
 }
 let scrollTimer;
 function rememberScroll(e){
@@ -1411,7 +1437,7 @@ function rememberScroll(e){
   if(!node||!copy.scrollTop||still.matches)return;
   scrollTimer=setTimeout(async()=>{
     const cache=curlCache,offset=copy.scrollTop;
-    if(!cache?.ready||!offset||running||node.closest('[hidden]'))return;
+    if(!cache?.loaded.has(node)||!cache.draw?.valid()||!offset||running||node.closest('[hidden]'))return;
     try{
       const face=await printFace(node,cache.w,cache.h,offset);
       if(cache===curlCache&&cache.draw.valid()&&copy.scrollTop===offset&&!running)
@@ -2952,7 +2978,8 @@ function animate(old,oldSide,i,s,mode,bound=0){
   const w=mobile?wFull:wFull/2;
   const h=parseFloat(getComputedStyle(body).getPropertyValue('--leaf-height'));
   if(!Number.isFinite(h)||h<100)return false;
-  const cache=prepareCurl();
+  prepareCurl();
+  const cache=prepareCurl(i);
   const renderer=cache?.draw;
   if(turningCover)return turnBoard(forward,mode,w,h,mobile,renderer);
   const visible=(v,j)=>v===spreads[0]?v:p(v,j);
@@ -3518,7 +3545,13 @@ back.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>st
 prevCorner.addEventListener('click',()=>step(-1,'corner'));nextCorner.addEventListener('click',()=>step(1,'corner'));
 document.getElementById('toc').addEventListener('click',()=>show(1,0,'focus'));
 document.getElementById('close').addEventListener('click',closeJournal);
-document.querySelectorAll('[data-jump]').forEach(x=>x.addEventListener('click',()=>show(Number(x.dataset.jump),0,'focus')));
+document.querySelectorAll('[data-jump]').forEach(link=>{
+  const target=Number(link.dataset.jump);
+  const warm=()=>{if(current>=0&&!running)prepareCurl(target)};
+  link.addEventListener('pointerenter',warm);
+  link.addEventListener('focusin',warm);
+  link.addEventListener('click',()=>show(target,0,'focus'));
+});
 compact.addEventListener('change',()=>{
   const target=queue.at(-1);
   if(running){queue=[];running.end();pinch=null;}
@@ -3598,9 +3631,7 @@ function warmCurl(){
 window.addEventListener('resize',warmCurl);
 still.addEventListener('change',warmCurl);
 for(const copy of document.querySelectorAll('.story-copy'))copy.addEventListener('scroll',rememberScroll,{passive:true});
-prepareCurl();
-window.addEventListener('pageshow',()=>{
-  if(!running)prepareCurl();
-},{passive:true});
+warmCurl();
+window.addEventListener('pageshow',warmCurl,{passive:true});
 </script>
 </body></html>
