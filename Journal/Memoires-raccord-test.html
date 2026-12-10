@@ -3453,8 +3453,8 @@ function fitReader(){
   seekX=0;
   seekY=standalone?0:initialDesk.y+initialDesk.height/2-previousBounds/2;
   zoomTo(still.matches?1:zoom);
-  alignRaccord();
   refreshView();
+  alignRaccord();
 }
 
 function approach(from,to,ms,done){
