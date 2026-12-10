@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le vrai journal · Essai de raccord</title>
+<style>html{background:#1b181b;color:#e3d5bf;font-family:Georgia,serif}body{margin:0}.post{margin:40px auto 110px;width:min(94vw,940px);border:1px solid #554743;background:#231f21;padding:12px;box-sizing:border-box}.intro{width:min(94vw,940px);margin:65px auto 0}h1{font-weight:normal}.intro p{color:#c4ac92}.before{height:55px}.below{height:360px}.stage-label{font:13px system-ui;color:#c9ae8a;padding:9px}
+#vahresh-journal{position:relative;min-height:671px;width:100%}#vahresh-journal iframe{display:block;width:100%;border:0;background:transparent}#vahresh-journal iframe:is([style*="734px"],[style*="738px"],[height="734"],[height="738"]){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;z-index:2147483647!important}
+</style></head>
+<body><section class="intro"><h1>Le vrai journal, sans saut</h1><p>Ouvre puis referme le livre. Fais aussi défiler avant un essai : la couverture doit revenir à sa place dans ce post simulé.</p></section>
+<div class="before"></div><article class="post"><div class="stage-label">MÉMOIRES DE VAHRESH · Aperçu indépendant</div><div id="vahresh-journal"><iframe data-vahresh-raccord src="raccord-embed.html?page=../Journal/Memoires-raccord-test.html%3Flecture%3Dzoom" style="display:block;width:100%;height:671px;border:0;background:transparent;" title="Mémoires de Vahresh" scrolling="no" allowfullscreen></iframe></div></article><div class="below"></div>
+<script>
+const frame=document.querySelector('[data-vahresh-raccord]');
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='duralasmetiers:resize')return;
+ if(Number.isFinite(e.data.height)&&e.data.height>=120&&e.data.height<=10000)frame.style.height=Math.ceil(e.data.height)+'px';
+});
+</script><script src="raccord-host.js"></script>
+</body></html>
