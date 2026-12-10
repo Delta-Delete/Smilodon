@@ -990,6 +990,108 @@ html.vh-preview #reader.lifted .workspace{transform-origin:50% 50%}
 #reader.lifted.pocket .toolbar::before{
   inset:0 0 -3px;
 }
+
+
+/* Le ruban se retourne sur le bord de tête. Ses deux prises suivent l'étoffe. */
+#ribbon-tab{
+  --journey:var(--ribbon-journey,0);
+  --rest-x:var(--ribbon-home,72%);
+  --rest-y:calc(var(--ribbon-top,0px) + var(--ribbon-lip,-7px) - 4px);
+  --open-x:calc(100% - 51px);
+  --open-y:calc(var(--ribbon-top,0px) - 4px);
+  position:absolute;z-index:15;width:64px;height:88px;
+  left:calc(var(--rest-x) + (var(--open-x) - var(--rest-x))*var(--journey));
+  top:calc(var(--rest-y) + (var(--open-y) - var(--rest-y))*var(--journey));
+  transform:translateX(-50%);transform-origin:center top;pointer-events:none;
+}
+
+/* La couverture passe devant le ruban ; elle ne le redimensionne pas. */
+#reader #ribbon-tab{
+  --rest-y:calc(var(--ribbon-top,0px) + var(--ribbon-lip,-7px) - 12px);
+  --open-y:calc(var(--ribbon-top,0px) - 20px);
+  --ribbon-edge:100px;
+  clip-path:polygon(-30px -27px,100px -27px,100px 116px,var(--ribbon-edge) 116px,var(--ribbon-edge) 12px,-30px 12px);
+  transform-origin:50% 12px;
+}
+#reader.lifted #ribbon-tab,#reader.lifted.pocket #ribbon-tab{transform:translateX(-50%) scale(calc(var(--ribbon-rest-scale,var(--preview-fit,1)) / var(--fit,1)))}
+#reader.pocket #ribbon-tab{--open-y:calc(50% - var(--half) + var(--mid) - 12px)}
+#reader:has(.book-body > .cover:not([hidden])) #ribbon-play{visibility:hidden}
+#reader:has(.book-body > .cover:not([hidden])) #secret-ribbon{top:-22px;height:34px;width:44px}
+#ribbon-tab[hidden],.secret-music-status[hidden]{display:none!important}
+#ribbon-tab .ribbon-cloth{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ribbon-tab button{
+  position:absolute;left:var(--grip-x,32px);width:44px;transform:translateX(-50%);
+  pointer-events:auto;cursor:pointer;margin:0;padding:0;border:0;border-radius:4px;
+  background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#secret-ribbon{top:0;height:var(--split,36px)}
+#ribbon-play{top:var(--split,36px);height:var(--lower-grip,36px)}
+#ribbon-tab .rb-symbol{color:#ddba85;pointer-events:none}
+#ribbon-tab:has(#secret-ribbon:is(:hover,:focus-visible)) [data-rb="mark"],
+#ribbon-tab:has(#ribbon-play:is(:hover,:focus-visible,[aria-pressed=true])) [data-rb="music"]{color:#fae3b2}
+#ribbon-tab .pause-mark,#ribbon-tab:has(#ribbon-play[aria-pressed=true]) .play-mark{display:none}
+#ribbon-tab:has(#ribbon-play[aria-pressed=true]) .pause-mark{display:inline}
+#ribbon-tab button:focus-visible,.secret-spread button:focus-visible{outline:2px solid #d5aa67;outline-offset:1px}
+#reader.pocket #ribbon-tab{
+  --open-y:calc(50% - var(--half) + var(--mid) + 1px * var(--counter));
+  --open-x:calc(50% + (var(--bar)/2 - 25px)*var(--counter));
+  transform:translateX(-50%) scale(calc(1 + (var(--counter)*var(--ribbon-size,1) - 1)*var(--journey)));
+}
+#reader.pocket #ribbon-tab button{width:calc(44px / var(--ribbon-size,1))}
+#reader.pocket.gliding #ribbon-tab{transition:top .35s cubic-bezier(.22,.75,.22,1)}
+@media(prefers-reduced-motion:reduce){#reader.pocket.gliding #ribbon-tab{transition:none}}
+@media(forced-colors:active){
+  #ribbon-tab .rb-symbol{color:ButtonText;forced-color-adjust:none}
+  #ribbon-tab use:first-of-type{fill:ButtonFace;stroke:ButtonText}
+}
+
+
+.secret-paper .secret-content{position:absolute;inset:23px 26px 26px 28px;display:grid;grid-template-rows:1fr auto;box-sizing:border-box;padding:21px 23px 17px;border:1px solid #92714d7a;box-shadow:inset 0 0 0 3px #f4e3bf75,inset 0 0 0 4px #a4815136;color:#4b3027;text-align:center;isolation:isolate}
+.secret-paper .secret-content::before,.secret-paper .secret-content::after{content:"";position:absolute;pointer-events:none;inset:8px;background:linear-gradient(#87603a8c,#87603a8c) left top/20px 1px no-repeat,linear-gradient(#87603a8c,#87603a8c) left top/1px 20px no-repeat,linear-gradient(#87603a8c,#87603a8c) right bottom/20px 1px no-repeat,linear-gradient(#87603a8c,#87603a8c) right bottom/1px 20px no-repeat}
+.secret-paper .secret-content::after{transform:scaleX(-1)}
+.secret-paper .secret-main{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:0}
+.secret-paper :is(.secret-entry,.secret-back){color:#943e59;font:400 23px/1.1 JournalAurore,"Segoe Script","Apple Chancery",Georgia,serif;text-decoration:none}
+.secret-paper .secret-entry{margin:0;transform:rotate(-2deg)}
+.secret-paper .secret-motif{width:63px;height:53px;color:#8b6038;flex:none}
+.secret-paper .secret-content h2{color:#4b3027;font:400 clamp(36px,4.1vw,54px)/.98 Georgia,serif;letter-spacing:-.043em;margin:4px 0 5px;text-wrap:balance}
+.secret-paper .secret-content h2 span{display:block;color:#644132}
+.secret-paper .secret-content h2 i{font-style:normal;color:#854739}
+.secret-paper .secret-motto{margin:0;color:#694536;font:italic 18px/1.26 Georgia,serif;text-wrap:balance}
+.secret-paper .secret-divider{width:76%;height:13px;margin:6px 0;display:grid;place-items:center;grid-template-columns:1fr auto 1fr;gap:10px;color:#966e49}
+.secret-paper .secret-divider::before,.secret-paper .secret-divider::after{content:"";height:1px;width:100%;background:linear-gradient(90deg,transparent,#9a764c)}
+.secret-paper .secret-divider::after{transform:scaleX(-1)}
+.secret-paper .secret-player{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;text-align:left;gap:10px;width:min(100%,290px);min-height:55px}
+.secret-paper .secret-player .secret-action{appearance:none;display:grid;place-items:center;margin:0;width:42px;height:42px;padding:0;border:1px solid #855b39;outline-offset:3px;border-radius:50%;background:#513126;color:#f8dfaf;box-shadow:inset 0 0 0 2px #c79d665c;cursor:pointer}
+.secret-paper .secret-player .secret-action:hover{background:#713e39}
+.secret-paper .secret-action svg{width:19px;height:19px}
+.secret-paper .secret-action .pause-mark,.secret-paper .secret-action[aria-pressed=true] .play-mark{display:none}
+.secret-paper .secret-action[aria-pressed=true] .pause-mark{display:block}
+.secret-paper .secret-timeline{display:grid;gap:4px;align-items:center}
+.secret-paper .secret-times{display:flex;justify-content:space-between;color:#694a35;font:12px Georgia,serif;font-variant-numeric:tabular-nums}
+.secret-paper .secret-progress{--played:0%;--fortune-coin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f8ce81%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a96c31%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%228.5%22%20fill%3D%22%2374471e%22%20stroke%3D%22%23f1d59d%22%20stroke-width%3D%22.75%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%229.5%22%20r%3D%227.1%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23d7a252%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%229.5%22%20r%3D%225.6%22%20fill%3D%22none%22%20stroke%3D%22%23825427%22%20stroke-width%3D%22.65%22%20stroke-dasharray%3D%22.7%20.9%22%2F%3E%3Cpath%20d%3D%22m10%205.5%202.45%204L10%2013.6%207.55%209.5Z%22%20fill%3D%22%23e9b55b%22%20stroke%3D%22%2375471f%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M5%209.5h1.2m7.6%200H15%22%20fill%3D%22none%22%20stroke%3D%22%23885325%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fsvg%3E");display:block;appearance:none;width:100%;height:15px;margin:0;background:transparent;cursor:pointer}
+.secret-paper .secret-progress:disabled{cursor:default}
+.secret-paper .secret-progress::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#885044 var(--played),#b59768 var(--played));border-radius:1px}
+.secret-paper .secret-progress::-webkit-slider-thumb{appearance:none;width:15px;height:15px;margin-top:-6.5px;background:var(--fortune-coin) center/100% 100% no-repeat;border:0;border-radius:50%}
+.secret-paper .secret-progress::-moz-range-track{height:2px;background:#b59768}
+.secret-paper .secret-progress::-moz-range-progress{height:2px;background:#885044}
+.secret-paper .secret-progress::-moz-range-thumb{width:15px;height:15px;background:var(--fortune-coin) center/100% 100% no-repeat;border:0;border-radius:50%}
+.secret-paper :is(.secret-progress,.secret-back):focus-visible{outline:2px solid #8a4c3a;outline-offset:2px}
+.secret-paper .secret-back{justify-self:end;appearance:none;border:0;background:none;padding:10px 0 0;cursor:pointer;transform:rotate(-.8deg);transform-origin:right center}
+.secret-paper .secret-back:hover{color:#74304a}
+.secret-paper .secret-music-status{margin:0;color:#753120;font:italic 14px Georgia,serif}
+.secret-portrait img{object-position:50% 50%}
+.secret-portrait figcaption{position:absolute;inset:auto 0 0;padding:24px 23px 17px;background:linear-gradient(transparent,#241813c0);color:#f3dcab;font:italic 15px Georgia,serif;letter-spacing:.12em;text-align:left;pointer-events:none}
+@media (width <= 680px){.secret-paper .secret-content h2{font-size:45px}.secret-paper .secret-player .secret-action{width:50px;height:50px}.secret-paper .secret-player{grid-template-columns:50px minmax(0,1fr)}.secret-paper .secret-back{min-height:43px}.secret-paper :is(.secret-entry,.secret-back){font-size:25px}}
+
+
+/* Laisser les gestes du lecteur au livre, pas à la sélection native. */
+#reader,#reader *{
+  -webkit-user-select:none!important;
+  user-select:none!important;
+  -webkit-touch-callout:none;
+}
+#reader img,#reader svg,#reader a{-webkit-user-drag:none}
+#reader ::selection{background:transparent;color:inherit}
 </style><!-- La Belle Aurore — Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -1126,14 +1228,73 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 <p class="copy initial">Huit années durant, ma chère Fortune se montra bien avare de ses faveurs. Je lui gardai toute ma tendresse et prenais plaisir à imaginer nos retrouvailles.</p><p class="copy">Or voici que je découvre sous ma ceinture une pièce d’or. Voilà <span class="journal-rature"><del>bien longtemps</del><ins>Bien trop longtemps...</ins></span>, ma douce, que je ne vous ai rien offert. Je la fais danser entre mes griffes et l’envoie par-dessus la palissade.</p><p class="copy">Vous connaissez mes goûts, ma chère.</p></div><span class="folio">29</span></article><figure class="paper art" style="margin: 0px; --crop: 70% 50%;" aria-label="Vahresh lance une pièce par-dessus la palissade."><img data-journal-src="images/illustration-16.webp" alt="Vahresh lance une pièce par-dessus la palissade."><span class="folio">30</span></figure></section>
+<section class="spread is-story secret-spread" data-spread aria-label="Feuillet secret" hidden>
+<figure class="paper art secret-portrait" style="margin:0;--crop:50% 50%" aria-label="Portrait de Vahresh en tenue d’aristocrate"><img data-journal-src="images/illustration-feuillet-musical.webp" alt="Vahresh en manteau brodé, la main offerte, dans une salle éclairée par les vitraux."><figcaption>Vahresh</figcaption></figure>
+<article class="paper secret-paper"><div class="secret-content">
+<div class="secret-main">
+<p class="secret-entry">Que faites-vous donc là&nbsp;?</p>
+<svg class="secret-motif" viewBox="0 0 74 62" aria-hidden="true" fill="none" stroke="currentColor">
+<path d="M37 5 54 31 37 57 20 31ZM37 11 50 31 37 51 24 31Z" stroke-width=".75"/><path d="M37 22 43 31 37 40 31 31Z" fill="currentColor" stroke="none"/><path d="M17 31H6m62 0H57M11 28l-3 3 3 3m52-6 3 3-3 3M22 17C15 9 9 15 13 19m39-2c7-8 13-2 9 2M22 45c-7 8-13 2-9-2m39 2c7 8 13 2 9-2" stroke-width=".75"/>
+</svg>
+<h2><i>S</i>eigneur <span>aux Crocs d’or</span></h2>
+<p class="secret-motto">À la santé de ma future Fortune.</p>
+<div class="secret-divider" aria-hidden="true">❖</div>
+<div class="secret-player">
+<button class="secret-action" type="button" id="journal-music" title="Écouter Seigneur aux Crocs d’or" aria-label="Écouter Seigneur aux Crocs d’or" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="play-mark" d="M7 3.2 17 10 7 16.8Z"/><path class="pause-mark" d="M6 4h3v12H6zm6 0h3v12h-3z"/></svg></button>
+<div class="secret-timeline"><input id="secret-progress" class="secret-progress" type="range" min="0" max="372.288" step="0.1" value="0" aria-label="Position dans la chanson" disabled><div class="secret-times"><span id="secret-elapsed">0:00</span><span id="secret-duration">6:12</span></div></div>
+</div>
+<p class="secret-music-status" id="journal-music-status" role="status" hidden></p>
+</div>
+<button class="secret-back" type="button">Reprendre ma lecture</button>
+</div></article>
+</section>
 <i class="book-stack left" aria-hidden="true"></i><i class="book-stack right" aria-hidden="true"></i><button class="turn-corner backward" type="button" aria-label="Tourner par le coin gauche"></button><button class="turn-corner forward" type="button" aria-label="Tourner par le coin droit"></button></div></div>
 <nav class="toolbar" aria-label="Feuilleter le journal" hidden=""><button type="button" id="back" aria-label="Feuille précédente">‹ Préc.</button><button type="button" id="toc">Sommaire</button><span class="page-state" id="num" aria-live="polite"></span><button type="button" id="next" aria-label="Feuille suivante">Suiv. ›</button><button type="button" id="close">Refermer</button></nav>
-<button id="read-size" class="read-size" type="button" hidden="" aria-label="Refermer le journal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"></path></svg></button></div></div></main><script>
+<div id="ribbon-tab"><svg class="ribbon-cloth" viewBox="0 0 64 88" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rb-satin" x1="0" x2="1" y1=".1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4c2634"/><stop offset=".08" stop-color="#824452"/><stop offset=".18" stop-color="#994f5b"/>
+      <stop offset=".38" stop-color="#824050"/><stop offset=".62" stop-color="#703242"/><stop offset=".82" stop-color="#5a283b"/>
+      <stop offset=".95" stop-color="#793b4b"/><stop offset="1" stop-color="#4a2532"/>
+    </linearGradient>
+    <linearGradient id="rb-fold" x2=".09" y2="1">
+      <stop stop-color="#210f19" stop-opacity=".58"/><stop offset=".055" stop-color="#e6ac9c" stop-opacity=".44"/>
+      <stop offset=".15" stop-color="#b97879" stop-opacity=".14"/><stop offset=".29" stop-color="#341722" stop-opacity=".30"/>
+      <stop offset=".52" stop-color="#562431" stop-opacity="0"/><stop offset=".82" stop-color="#e3ae95" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#31121c" stop-opacity=".13"/>
+    </linearGradient>
+    <pattern id="rb-twill" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 3.2 3.2 0M2.2 4.2l2-2" stroke="#fdd5bb" opacity=".14" stroke-width=".58"/>
+      <path d="M.8 0v3.2m1.6-3.2v3.2" stroke="#2b1422" opacity=".20" stroke-width=".44"/>
+    </pattern>
+    <filter id="rb-blur" x="-80%" y="-25%" width="260%" height="160%">
+      <feGaussianBlur stdDeviation="1.25"/>
+    </filter>
+    <path id="rb-body" d="M21 7 42 5 41 73 18 77Z"/>
+  </defs>
+  <path data-rb="shadow" filter="url(#rb-blur)" fill="#26151d" opacity=".40"/>
+  <path data-rb="turnback" fill="#502633" stroke="#3b1c29" stroke-width=".6"/>
+  <use href="#rb-body" fill="url(#rb-satin)" stroke="#482330" stroke-width=".45"/>
+  <use href="#rb-body" fill="url(#rb-fold)"/><use href="#rb-body" fill="url(#rb-twill)"/>
+  <path data-rb="selvedge" fill="none" stroke="#d59d85" opacity=".53" stroke-width=".64"/>
+  <path data-rb="thread" fill="none" stroke="#e0b38b" opacity=".48" stroke-dasharray=".8 1.6" stroke-width=".64"/>
+  <path data-rb="hem" fill="none" stroke="#cb9586" opacity=".70" stroke-width=".6"/>
+  <path data-rb="lint" fill="none" stroke="#a66c70" stroke-width=".6" opacity=".87"/>
+  <g data-rb="mark" class="rb-symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m0-4 3 4-3 4-3-4z" stroke-width=".95"/><path d="M0-6v1m0 10v1" stroke-width=".75"/>
+  </g>
+  <g data-rb="music" class="rb-symbol">
+    <path class="play-mark" d="M-2.7-4.1 4.2 0l-6.9 4.1Z" fill="currentColor"/>
+    <path class="pause-mark" d="M-3.4-3.8h2.1v7.6h-2.1zm4.4 0h2.1v7.6H1z" fill="currentColor"/>
+  </g>
+</svg>
+<button id="secret-ribbon" type="button" title="Suivre le marque-page" aria-label="Suivre le marque-page"></button><button id="ribbon-play" type="button" title="Écouter Seigneur aux Crocs d’or" aria-label="Écouter Seigneur aux Crocs d’or" aria-pressed="false"></button></div><audio id="journal-song" preload="none" hidden></audio><button id="read-size" class="read-size" type="button" hidden="" aria-label="Refermer le journal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"></path></svg></button></div></div></main><script>
 const cover=document.getElementById('cover'),volume=document.getElementById('volume');
 const body=document.querySelector('.book-body');
 const spreads=[...document.querySelectorAll('[data-spread]')],tools=document.querySelector('.toolbar'),num=document.getElementById('num');
 const back=document.getElementById('back'),next=document.getElementById('next'),compact=matchMedia('(max-width:680px), (max-width:960px) and (min-height:750px) and (orientation:portrait)'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const prevCorner=document.querySelector('.turn-corner.backward'),nextCorner=document.querySelector('.turn-corner.forward');
+const secretIndex=spreads.length-1,publicLast=secretIndex-1;
 let readingSpread=false;
 const small={get matches(){return compact.matches&&!readingSpread}};
 let current=-1,side=0,running=null,queue=[];
@@ -1170,12 +1331,13 @@ function journalTransition(i,s,mode,old,oldSide){
   });
   return true;
 }
-const totalPages=(spreads.length-1)*2;
+const totalPages=publicLast*2;
 function folioLabel(index,focus=-1){
+  if(index===secretIndex)return 'Feuillet secret';
   if(index===0)return 'Feuille de garde'; const first=(index-1)*2+1;
   return (focus<0?first+'–'+(first+1):String(first+focus))+' / '+totalPages;
 }
-const stackWeights=index=>[.33+.67*index/Math.max(1,spreads.length-1),1-.67*index/Math.max(1,spreads.length-1)];
+const stackWeights=index=>[.33+.67*Math.min(publicLast,index)/Math.max(1,publicLast),1-.67*Math.min(publicLast,index)/Math.max(1,publicLast)];
 function show(i,s=0,mode='',artReady=false) {
   if(running) return;
   const old=current,oldSide=side;
@@ -1189,7 +1351,7 @@ function show(i,s=0,mode='',artReady=false) {
       if(animate(old,oldSide,0,0,'riffle'))return;
       queue=[];
     }
-    if(!small.matches&&i>=0&&old>=0&&Math.abs(i-old)>1){
+    if(!small.matches&&i>=0&&old>=0&&i!==secretIndex&&old!==secretIndex&&Math.abs(i-old)>1){
       const sign=Math.sign(i-old);
       const hops=[];
       for(let j=old+sign;j!==i;j+=sign)hops.push(j);
@@ -1217,8 +1379,8 @@ function restPose(i,s,reset){
   volume.style.setProperty('--stack-right',right);
   redrawBinding([left,right]);
   if(reset)for(const copy of spreads[i].querySelectorAll('.story-copy'))copy.scrollTop=0;
-  prevCorner.disabled=i===0;
-  nextCorner.disabled=i===spreads.length-1&&(!small.matches||s===1);
+  prevCorner.disabled=i===0||i===secretIndex;
+  nextCorner.disabled=i===secretIndex||(i===publicLast&&(!small.matches||s===1));
   syncEdges(i);
 }
 function registerPaper(stage,from,fromSide,to,toSide){
@@ -1243,15 +1405,16 @@ function registerPaper(stage,from,fromSide,to,toSide){
 function settle(i,s,mode){
   ++journalNav;
   current=i;side=s;sizeLabel();
+  ribbonPose(i<0?0:1);
   journalWarm(i);
   if(closePending&&i>=0)queueMicrotask(()=>{
     if(closePending&&!running){closePending=false;closeJournal()}
   });
   restPose(i,s,mode!=='cancel');
   if(i<0)prepareCurl();
-  tools.hidden=i<0;
+  tools.hidden=i<0||i===secretIndex;
   if(i<0)refreshView();
-  if(i<0){mendBook();leaveReader();cover.focus({preventScroll:true});return;}
+  if(i<0){ribbonHome();mendBook();leaveReader();cover.focus({preventScroll:true});return;}
   for(const passage of spreads[i].querySelectorAll('.story-copy')){
 
     passage.tabIndex=passage.scrollHeight>passage.clientHeight+1?0:-1;
@@ -1260,7 +1423,12 @@ function settle(i,s,mode){
   num.textContent=folioLabel(i,small.matches&&i>0?s:-1);
   back.disabled=prevCorner.disabled;next.disabled=nextCorner.disabled;
   if(pageFocus>=0&&mode!=='layout'&&mode!=='cancel')pageFocus=i===0?1:0;
+  if(i===secretIndex&&mode==='focus'&&compact.matches)focusPaper(1,false);
   refreshView();
+  if(i===0&&ribbonPending&&!closePending){
+    ribbonPending=false;
+    queueMicrotask(()=>{if(current===0&&!running&&!leaving){returnPage=[0,0];show(secretIndex,1,'focus')}});
+  }
    
   if(mode!=='riffle'&&(mode==='focus'||mode==='corner'||document.activeElement?.disabled||!document.activeElement?.closest('.toolbar, .spread:not([hidden]), .turn-corner'))){
     const active=spreads[i], sheet=active.matches('.is-story')?active.children[pageFocus>=0?pageFocus:(small.matches?s:0)]:null, heading=sheet?(sheet.querySelector('h2')||sheet):(pageFocus===1?active.lastElementChild:active.querySelector('h2'));
@@ -1268,18 +1436,19 @@ function settle(i,s,mode){
   }
 }
 function destination(n){
-  if(current<0||running)return null;
+  if(current<0||running||current===secretIndex)return null;
   if(small.matches&&current>0&&n>0&&side===0)return [current,1];
   if(small.matches&&current>0&&n<0&&side===1)return [current,0];
   const index=current+n;
-  if(index>=0&&index<spreads.length)return [index,small.matches&&n<0&&index>0?1:0];
+  if(index>=0&&index<=publicLast)return [index,small.matches&&n<0&&index>0?1:0];
   return null;
 }
 function step(n,mode=''){
+  if(current===secretIndex)return;
   if(pageFocus>=0&&!running){
     const target=pageFocus+n;
     if(target>=0&&target<=1){focusPaper(target);return}
-    if(current+n<0||current+n>=spreads.length)return;
+    if(current+n<0||current+n>publicLast)return;
     pullBack(()=>step(n,mode));return;
   }
   const dest=destination(n);
@@ -1420,7 +1589,7 @@ function prepareCurl(target=current){
   if(target===current){
     cache.near=current<0?[flyleaf,...spreadFaces(0),...spreadFaces(1)]:
       [...spreadFaces(current),...spreadFaces(current+1),...spreadFaces(current-1),
-        ...spreadFaces(current+2),...(current<=1||current===spreads.length-1?[flyleaf]:[])];
+        ...spreadFaces(current+2),...(current<=1||current===publicLast?[flyleaf]:[])];
     if(cache.aim!==current){cache.aim=current;cache.extra=[]}
   }else{
     cache.extra=[...spreadFaces(Math.max(0,target)),...spreadFaces(target-1),
@@ -1914,7 +2083,7 @@ function syncEdges(i){
 function updateGrips(){
   syncEdges(current);
   for(const [j,g] of endGrips.entries()){
-    const enabled=j===1&&current===spreads.length-1&&pageFocus<0&&!small.matches&&!still.matches;
+    const enabled=j===1&&current===publicLast&&pageFocus<0&&!small.matches&&!still.matches;
     g.hidden=!enabled||scars.has(faces[2*current+j]);
 
   }
@@ -2926,6 +3095,7 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
     const angle=Math.PI*stop*v;
     const co=Math.cos(angle),sn=Math.sin(angle),rise=sn*w;
     const spread=mobile?1:recenter(phase);
+    ribbonPose(mobile?q:spread);
     const offset=mobile?0:-.5*bw*(1-spread);
     const t=unit((q-peel)/(1-peel));
     const leaf=t+.030*Math.sin(Math.PI*2*t);
@@ -2935,6 +3105,7 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
     scene.style.perspectiveOrigin=px(width*.5-offset)+' 50%';
     const roll=sn*(mobile?2.4:3.5);
     board.style.transform='translate3d('+px(roll)+',0,'+px(thickness*.5+sn*2-(guardsMatch?thickness*settled:0))+') rotateY('+(-angle)+'rad)';
+    ribbonOcclusion(front,q);
     const bright=Math.exp(-Math.pow((angle/Math.PI-.225)/.145,2));
     front.style.setProperty('--gleam',bright.toFixed(3));
     front.style.setProperty('--rake',(206-angle/Math.PI*650)+'%');
@@ -3305,6 +3476,10 @@ function animate(old,oldSide,i,s,mode,bound=0){
  
 const reader=document.getElementById('reader'),slot=reader.parentElement;
 const desk=reader.querySelector('.workspace'),sizeControl=document.getElementById('read-size');
+for(const event of ['selectstart','dragstart','contextmenu']){
+  reader.addEventListener(event,e=>e.preventDefault(),{capture:true});
+}
+
 const standalone=window===window.top;
 const nested=!!(!standalone&&window.frameElement?.id==='embed-frame'&&(new URLSearchParams(location.search).get('lecture')==='zoom'||window.frameElement.hasAttribute('data-local-zoom')));
 if(nested)document.documentElement.classList.add('vh-embedded');
@@ -3322,6 +3497,166 @@ lens.id='lens';lens.type='button';lens.hidden=true;
 lens.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M6.5 10h7"/><path class="plus" d="M10 6.5v7"/></svg><span></span>';
 desk.append(lens);
 let pageFocus=-1,focusTimer=0,afterZoom=0;
+const musicButton=document.getElementById('journal-music');
+const song=document.getElementById('journal-song');
+const ribbonPlay=document.getElementById('ribbon-play');
+const ribbonTab=document.getElementById('ribbon-tab');
+const musicStatus=document.getElementById('journal-music-status');
+const songURL='https://delta-delete.github.io/Smilodon/technique/seigneur-aux-crocs-d-or-320kbps.mp3';
+let wantsMusic=false,musicAttempt=0,musicStatusTimer=0;
+function musicState(){
+  musicButton.setAttribute('aria-pressed',String(wantsMusic));
+  const label=wantsMusic?'Mettre la musique en pause':'Écouter Seigneur aux Crocs d’or';
+  musicButton.title=label;musicButton.setAttribute('aria-label',label);
+  ribbonPlay.title=label;ribbonPlay.setAttribute('aria-label',label);ribbonPlay.setAttribute('aria-pressed',String(wantsMusic));
+}
+function stopMusic(){
+  musicAttempt++;wantsMusic=false;song.pause();musicState();
+  clearTimeout(musicStatusTimer);musicStatus.hidden=true;
+}
+async function toggleMusic(){
+  if(wantsMusic){stopMusic();return;}
+  clearTimeout(musicStatusTimer);musicStatus.hidden=true;
+  const attempt=++musicAttempt;
+  if(!song.hasAttribute('src')||song.error)song.src=songURL;
+  wantsMusic=true;musicState();
+  try{await song.play();}
+  catch{
+    if(attempt!==musicAttempt)return;
+    stopMusic();
+    musicStatus.textContent='Musique indisponible. Réessaie.';
+    musicStatus.hidden=false;
+    musicStatusTimer=setTimeout(()=>{musicStatus.hidden=true;},4500);
+  }
+}
+musicButton.addEventListener('click',()=>{if(expanded&&!leaving&&current===secretIndex)toggleMusic()});
+ribbonPlay.addEventListener('click',()=>{
+  if(leaving||current===secretIndex||requesting||openingTimer)return;
+  toggleMusic();
+  if(current<0&&!running){
+    ribbonPending=true;
+    openJournal();
+  }
+});
+song.addEventListener('ended',stopMusic);
+const progress=document.getElementById('secret-progress');
+const elapsed=document.getElementById('secret-elapsed');
+const duration=document.getElementById('secret-duration');
+const timeLabel=value=>Math.floor(value/60)+':'+String(Math.floor(value%60)).padStart(2,'0');
+function songPosition(){
+  if(!Number.isFinite(song.duration)||song.duration<=0)return;
+  progress.disabled=false;
+  progress.max=song.duration;
+  progress.value=song.currentTime;
+  progress.style.setProperty('--played',(song.currentTime/song.duration*100)+'%');
+  elapsed.textContent=timeLabel(song.currentTime);
+  duration.textContent=timeLabel(song.duration);
+  progress.setAttribute('aria-valuetext',elapsed.textContent+' sur '+duration.textContent);
+}
+song.addEventListener('loadedmetadata',songPosition);
+song.addEventListener('timeupdate',songPosition);
+song.addEventListener('seeked',songPosition);
+progress.addEventListener('input',()=>{
+  if(Number.isFinite(song.duration)){song.currentTime=Number(progress.value);songPosition()}
+});
+
+window.addEventListener('pagehide',stopMusic);
+const ribbon=document.getElementById('secret-ribbon');
+let returnPage=[0,0],ribbonPending=false;
+function ribbonHome(){
+  if(!cover.hidden&&cover.offsetWidth){
+    desk.style.setProperty('--ribbon-home',px(body.offsetLeft+cover.offsetLeft+cover.offsetWidth*.856));
+    desk.style.setProperty('--ribbon-lip',px(cover.offsetTop));
+  }
+  desk.style.setProperty('--ribbon-top',px(body.offsetTop));
+}
+const ribbonObserver=new ResizeObserver(ribbonHome);
+ribbonObserver.observe(body);ribbonObserver.observe(cover);
+ribbonHome();
+let ribbonPhase=0,ribbonShoulder=0,ribbonTip=0,ribbonLift=0,ribbonPressure=0;
+let ribbonFrame=0,ribbonTime=0,ribbonHover=false,ribbonDown=false;
+const ribbonArt=Object.fromEntries([...ribbonTab.querySelectorAll('[data-rb]')].map(el=>[el.dataset.rb,el]));
+ribbonArt.body=ribbonTab.querySelector('#rb-body');
+function drawRibbon(){
+  const q=1,slip=0;
+  const lift=ribbonLift,press=ribbonPressure;
+  const length=59+9*q;
+  // L'abscisse longitudinale suit la trame. Le pli est épinglé à la tête,
+  // la pointe coupée en biais fléchit sous son propre poids.
+  function point(t,cross,shadow=false){
+    const t2=t*t,bow=Math.sin(Math.PI*t),twist=Math.exp(-(((t-.21)/.15)**2));
+    const x=31+(3.8+1.6*q)*bow-3.5*t2+slip*t2+lift*3.0*t2;
+    const dx=(3.8+1.6*q)*Math.PI*Math.cos(Math.PI*t)+2*t*(-3.5+slip+3*lift);
+    const y=5+length*t-3.2*lift*t2+1.5*press*t2;
+    const dy=length-6.4*lift*t+3*press*t;
+    const half=10.6+1.0*Math.sin(Math.PI*t*.83)-1.5*twist-.46*lift*bow;
+    const norm=Math.hypot(dx,dy),bias=(-1.5*(1-t)-3.4*t**5)*cross;
+    const air=shadow?1.2+2.7*twist+4*lift*t2-.8*press*t2:0;
+    return [x+cross*half*dy/norm+.50*air,y-cross*half*dx/norm+bias+.78*air];
+  }
+  const pos=p=>p[0].toFixed(2)+' '+p[1].toFixed(2);
+  function line(cross,reverse=false,shadow=false){
+    const pts=[];
+    for(let i=0;i<=14;i++)pts.push(pos(point(reverse?1-i/14:i/14,cross,shadow)));
+    return pts.join('L');
+  }
+  const outline=shadow=>'M'+line(-1,false,shadow)+'L'+line(1,true,shadow)+'Z';
+  const path=(key,d)=>ribbonArt[key].setAttribute('d',d);
+  path('body',outline(false));path('shadow',outline(true));
+  const l=point(0,-1),r=point(0,1);
+  path('turnback','M'+pos(l)+'q-.8-3.4 3.8-4.1Q35 .1 '+pos([r[0]-.9,r[1]-1.5])+'L'+pos(r)+'Z');
+  path('selvedge','M'+line(-.86)+'M'+line(.86));
+  path('thread','M'+line(-.74)+'M'+line(.74));
+  path('hem','M'+pos(point(.987,-.985))+'L'+pos(point(.987,.98)));
+  const ends=[[-.92,.8],[-.65,1.1],[-.19,.7],[.27,1.1],[.85,.85]];
+  path('lint',ends.map(([u,len])=>'M'+pos(point(1,u))+'l-.25 '+len).join(''));
+  for(const [key,t] of [['mark',.255],['music',.735]]){
+    const pt=point(t,0),next=point(t+.005,0);
+    const angle=Math.atan2(pt[0]-next[0],next[1]-pt[1])*180/Math.PI;
+    ribbonArt[key].setAttribute('transform','translate('+pos(pt)+') rotate('+angle.toFixed(2)+')');
+  }
+  const mid=point(.49,0),tail=point(1,-1);
+  ribbonTab.style.setProperty('--split',px(mid[1]));
+  ribbonTab.style.setProperty('--lower-grip',px(Math.max(28,tail[1]+4-mid[1])));
+  ribbonTab.style.setProperty('--grip-x',px(mid[0]));
+}
+function ribbonPose(q){
+  if(q===ribbonPhase)return;
+  ribbonPhase=q;
+  desk.style.setProperty('--ribbon-journey',q.toFixed(4));
+  if(q===0||q===1)ribbonTab.style.setProperty('--ribbon-edge',q===0?'100px':'-30px');
+}
+function ribbonOcclusion(face,q){
+  if(q<=.005||q>=.55){
+    ribbonTab.style.setProperty('--ribbon-edge',q<.01?'100px':'-30px');
+    return;
+  }
+  const tab=ribbonTab.getBoundingClientRect(),board=face.getBoundingClientRect();
+  if(tab.width<=0)return;
+  const edge=(board.right-tab.left)*64/tab.width;
+  ribbonTab.style.setProperty('--ribbon-edge',px(Math.max(-30,Math.min(100,edge))));
+}
+drawRibbon();
+
+ribbon.addEventListener('click',()=>{
+  if(leaving||running||current===secretIndex||afterZoom||requesting||openingTimer)return;
+  if(current<0){
+    ribbonPending=true;
+    openJournal();
+    return;
+  }
+  if(!expanded)return;
+  returnPage=[current,side];
+  show(secretIndex,1,'focus');
+});
+document.querySelector('.secret-back').addEventListener('click',()=>{
+  if(current!==secretIndex||running||leaving||afterZoom)return;
+  show(...returnPage,'focus');
+});
+function musicVisibility(){
+  ribbonTab.hidden=current===secretIndex;
+}
+
 const mobileRules=[...document.querySelector('style').sheet.cssRules]
   .filter(rule=>rule instanceof CSSMediaRule && rule.conditionText===compact.media);
 function spreadLayout(active){
@@ -3336,6 +3671,7 @@ function spreadLayout(active){
   }
 }
 function refreshView(){
+  musicVisibility();
   const pocket=expanded&&compact.matches;
   if(!pocket||current<0)pageFocus=-1;
   updateGrips();
@@ -3350,6 +3686,7 @@ function refreshView(){
   const unit=Math.min((reader.clientWidth-14)/464,(reader.clientHeight-116)/598,1.56);
   const scale=detail?Math.max(fit,unit):fit;
   const ratio=scale/fit;
+  desk.style.setProperty('--ribbon-size',Math.min(1,Math.max(.68,scale+.22)));
   desk.style.setProperty('--mag',ratio);
   desk.style.setProperty('--pan',px(detail?(pageFocus? -225:225)*ratio:0));
   desk.style.setProperty('--half',px(299*ratio));
@@ -3361,9 +3698,9 @@ function refreshView(){
   lens.setAttribute('aria-pressed',String(detail));
   num.textContent=folioLabel(current,pageFocus);
   back.disabled=current===0&&pageFocus!==1;
-  next.disabled=current===spreads.length-1&&pageFocus!==0;
-  prevCorner.disabled=detail||current===0;
-  nextCorner.disabled=detail||current===spreads.length-1;
+  next.disabled=current===secretIndex||(current===publicLast&&pageFocus!==0);
+  prevCorner.disabled=detail||current===0||current===secretIndex;
+  nextCorner.disabled=detail||current===publicLast||current===secretIndex;
 }
 function focusPaper(n,animate=true){
   if(!expanded||!compact.matches||current<0||running||leaving||afterZoom)return;
@@ -3493,6 +3830,7 @@ function expandBook(open=false){
   }
   requesting=true;
   initialDesk=desk.getBoundingClientRect();
+  desk.style.setProperty('--ribbon-rest-scale',initialDesk.width/desk.offsetWidth);
   initialLeaf=boardWidth()*initialDesk.width/desk.offsetWidth;
   previousBounds=innerHeight;
   homeScale=initialDesk.width/desk.offsetWidth;
@@ -3575,6 +3913,8 @@ function leaveReader(){
 
 function closeJournal(){
   if(leaving)return;
+  stopMusic();
+  ribbonPending=false;
   if(openingTimer){cancelAnimationFrame(openingTimer);openingTimer=0;leaveReader();return}
   if(requesting){restoreSlot();return}
   if(running){closePending=true;if(running.ripping)running.release();return}
@@ -3701,5 +4041,6 @@ for(const copy of document.querySelectorAll('.story-copy'))copy.addEventListener
 journalWarm(-1);
 warmCurl();
 window.addEventListener('pageshow',warmCurl,{passive:true});
+if(nested)window.parent.postMessage({type:'vahresh-journal:ready'},location.origin);
 </script>
 </body></html>
