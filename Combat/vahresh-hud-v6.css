@@ -1,4 +1,4 @@
-/* Vahresh V6.3 — HTML natif Dùralas, sans JS.
+/* Vahresh V6.4 — HTML natif Dùralas, sans JS.
    Activation exclusivement sur un div.CV entourant Vahresh.
    Le lien CSS seul ne transforme aucun combattant.
    Les annotations libres restent lisibles ; seul le caractère : est masqué dans les textes directs du bloc. */
@@ -153,7 +153,7 @@ div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>:where(:not(link,br)){
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>.bestiaire-champ:has(+strong:is(.vitalité,.aura,.vitesse,.dégâts)){display:none!important}
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>strong:is(.vitalité,.aura,.vitesse,.dégâts){margin-right:0;margin-left:12px}
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>strong:nth-child(1 of strong:is(.vitalité,.aura,.vitesse,.dégâts)){margin-left:0}
-div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>:is(.bestiaire-champ:has(+:is(ul,ol)>li.capacité_spéciale),.bestiaire-champ:has(+br+:is(ul,ol)>li.capacité_spéciale),.bestiaire-champ:has(+li.capacité_spéciale)){display:block}
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>:is(.bestiaire-champ:has(+:is(ul,ol)>li.capacité_spéciale),.bestiaire-champ:has(+br+:is(ul,ol)>li.capacité_spéciale),.bestiaire-champ:has(+li.capacité_spéciale)){display:block;margin-top:12px!important}
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>:is(.bestiaire-champ:has(+:is(ul,ol)>li.capacité_spéciale),.bestiaire-champ:has(+br+:is(ul,ol)>li.capacité_spéciale),.bestiaire-champ:has(+li.capacité_spéciale))::after{content:":";margin-left:2px}
 @container vahresh-v6 (max-width:500px){
   div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>strong:is(.vitalité,.aura,.vitesse,.dégâts){margin-right:0;margin-left:8px}
