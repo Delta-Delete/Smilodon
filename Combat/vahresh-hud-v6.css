@@ -1,4 +1,4 @@
-/* Vahresh V6.5 — HTML natif Dùralas, sans JS.
+/* Vahresh V6.6 — HTML natif Dùralas, sans JS.
    Activation exclusivement sur un div.CV entourant Vahresh.
    Le lien CSS seul ne transforme aucun combattant.
    Les annotations libres restent lisibles ; seul le caractère : est masqué dans les textes directs du bloc. */
@@ -170,3 +170,17 @@ div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>:is(.bestiaire-champ:h
 
 /* Ignore le saut de ligne initial éventuellement ajouté par Forumactif. */
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>br:first-child:has(+strong.thérianthrope){display:none!important}
+
+/* Volée : repli local si le forum ne réduit pas cette classe comme les autres.
+   Les autres états conservent leurs interactions natives. */
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale.volée,
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale.volée,
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale.volée{font-size:11px!important}
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale.volée:hover,
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale.volée:hover,
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale.volée:hover{font-size:15px!important}
+@container vahresh-v6 (max-width:500px){
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale.volée:hover,
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale.volée:hover,
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale.volée:hover{font-size:14px!important}
+}
