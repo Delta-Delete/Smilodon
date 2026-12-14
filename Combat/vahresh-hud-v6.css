@@ -1,4 +1,4 @@
-/* Vahresh V6.4 — HTML natif Dùralas, sans JS.
+/* Vahresh V6.5 — HTML natif Dùralas, sans JS.
    Activation exclusivement sur un div.CV entourant Vahresh.
    Le lien CSS seul ne transforme aucun combattant.
    Les annotations libres restent lisibles ; seul le caractère : est masqué dans les textes directs du bloc. */
@@ -76,9 +76,13 @@ div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéci
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale{
   position:relative;list-style:none!important;padding:0 0 0 24px!important;
   margin:0!important;min-height:20px;line-height:18px!important;
-  font-size:15px!important;font-style:normal;text-shadow:0 0 3px #000,0 1px 2px #000;
+  font-style:normal;text-shadow:0 0 3px #000,0 1px 2px #000;
   --marker:var(--dot);
 }
+/* Laisser les règles natives du forum gérer la taille et le survol des capacités barrées. */
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale:not(.utilisée,.bloquée,.annulée,.volée),
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale:not(.utilisée,.bloquée,.annulée,.volée),
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale:not(.utilisée,.bloquée,.annulée,.volée){font-size:15px!important}
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale::before,
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale::before,
 div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale::before{
@@ -118,9 +122,9 @@ div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale
   div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>strong:is(.vitalité,.aura,.vitesse,.dégâts){font-size:18px!important;line-height:26px!important;margin-right:8px}
   div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>.bestiaire-champ:has(+strong:is(.vitalité,.aura,.vitesse,.dégâts)){font-size:11px!important;line-height:18px!important}
   div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>br:has(+.bestiaire-champ+strong:nth-child(3 of strong:is(.vitalité,.aura,.vitesse,.dégâts))){display:inline!important}
-  div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale,
-div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale,
-div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale{font-size:14px!important}
+  div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ul>li.capacité_spéciale:not(.utilisée,.bloquée,.annulée,.volée),
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>ol>li.capacité_spéciale:not(.utilisée,.bloquée,.annulée,.volée),
+div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>li.capacité_spéciale:not(.utilisée,.bloquée,.annulée,.volée){font-size:14px!important}
 }
 @container vahresh-v6 (max-width:245px){
   div.CV:has(>strong.thérianthrope):has(>strong.vitalité)>strong:is(.vitalité,.aura,.vitesse,.dégâts){font-size:16px!important;margin-right:4px}
