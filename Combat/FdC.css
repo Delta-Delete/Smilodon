@@ -107,3 +107,8 @@ div.CV56>strong:first-of-type:not(.vitalité,.vitesse,.dégâts,.aura,.absorptio
     margin-inline-start:clamp(0px,5cqw,24px);
   }
 }
+
+/* Une signature calligraphiée pour Vahresh ; la couleur reste celle du forum. */
+div.CV56.CV56-vahresh>strong.thérianthrope:first-of-type{
+  font:700 clamp(34px,4.9cqw,40px)/.86 Tangerine,"Palatino Linotype",Georgia,serif!important;
+}
