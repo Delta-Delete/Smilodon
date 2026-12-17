@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="https://delta-delete.github.io/Smilodon/Combat/FdC.css">
+<div class="CV56 CV56-vahresh">
+<strong class="thérianthrope">Vahresh</strong> : <strong class="vitalité">1250</strong>
+<span class="bestiaire-champ">Vitesse</span> : <strong class="vitesse">380</strong>
+<span class="bestiaire-champ">Dégâts</span> : <strong class="dégâts">620(+300/t)</strong>
+<span class="bestiaire-champ">Capacités spéciales</span> :
+<li class="capacité_spéciale active"><em>Instinct félin</em> : Augmente la vitesse de 15 %.</li>
+<li class="capacité_spéciale imblocable"><em>Volonté de fer</em> : Cette capacité ne peut pas être bloquée.</li>
+<li class="capacité_spéciale imblocable utilisée"><em>Survivant</em> : Récupère 20 % de sa vitalité.</li>
+<li class="capacité_spéciale inactive"><em>Embuscade</em> : Se déclenche au troisième tour.</li>
+<li class="capacité_spéciale utilisée"><em>Dernier recours</em> : Augmente les dégâts de 25 %.</li>
+<li class="capacité_spéciale bloquée"><em>Crocs acérés</em> : Augmente les dégâts de 10 %.</li>
+<li class="capacité_spéciale volée"><em>Faveur de Fortune</em> : Augmente les dégâts du prochain tour.</li>
+</div>
+
+<div class="CV56">
+<strong class="vampire">Nymeris</strong> : <strong class="vitalité">5340</strong>
+<span class="bestiaire-champ">Vitesse</span> : <strong class="vitesse">601</strong>
+<span class="bestiaire-champ">Dégâts</span> : <strong class="dégâts">1709(32%)</strong>
+<span class="bestiaire-champ">Capacités spéciales</span> :
+<li class="capacité_spéciale imblocable"><em>Corruption sanguine</em> : Utilise le dé corrompu et ses dégâts ne sont pas impactés par les buffs et débuffs.</li>
+<li class="capacité_spéciale active"><em>Vitesse macabre</em> : Les debuffs de vitesse (équipements, pouvoirs, météo, etc.) n'ont aucun effet sur la propriétaire. En contrepartie, les buffs de vitesse n'ont pas non plus d'effet sur elle.</li>
+<li class="capacité_spéciale utilisée"><em>Véhiculé</em> :Les deux joueurs véhiculés gagnent 150 de vitalité, 150 de vitesse et 150 de dégâts</li>
+<li class="capacité_spéciale imblocable"><em>Hotte magique</em> : À chaque début de tour à partir du 2e, un cadeau sort du traîneau volant et donne 500 de vitalité à un allié (hors invocations) aléatoire. Ne peut être deux fois à la suite pour la même personne</li>
+</div>
