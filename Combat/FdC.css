@@ -132,3 +132,6 @@ div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type::afte
 
 /* Bloc de copie de la fiche : seul le libellé interne est masqué. */
 .FdCCode > dl.spoiler > dd > .spoiler_content > dl.codebox:not(.spoiler,.hidecode) > dt > .genmed > b{display:none}
+
+/* Garder la fiche au bord du message si la colonne du forum s’élargit. */
+div:is(.CV56.CV56-vahresh,.FdCVahresh){margin-inline:0}
