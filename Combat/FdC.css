@@ -126,8 +126,8 @@ div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type::afte
 }
 
 /* Aligner le cœur avec la fin du titre « Capacités spéciales » en vue large. */
-@container dr56 (min-width:776px){
-  div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type{width:122px}
+@container dr56 (width > 590px){
+  div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type{display:inline-block;width:122px;margin-bottom:0}
 }
 
 /* Bloc de copie de la fiche : seul le libellé interne est masqué. */
