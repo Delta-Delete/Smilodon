@@ -108,7 +108,13 @@ div.CV56>strong:first-of-type:not(.vitalité,.vitesse,.dégâts,.aura,.absorptio
   }
 }
 
-/* Une signature calligraphiée pour Vahresh ; la couleur reste celle du forum. */
+/* Signature de Vahresh, avec la même plume que les ratures. */
 div.CV56.CV56-vahresh>strong.thérianthrope:first-of-type{
-  font:700 clamp(34px,4.9cqw,40px)/.86 Tangerine,"Palatino Linotype",Georgia,serif!important;
+  font:400 clamp(29px,4.6cqw,35px)/.93 "La Belle Aurore",Georgia,serif!important;
+  position:relative;transform:rotate(-3deg);transform-origin:12% 65%;
+}
+div.CV56.CV56-vahresh>strong.thérianthrope:first-of-type::after{
+  content:"";position:absolute;left:2px;bottom:-5px;width:89px;height:7px;
+  background:currentColor;opacity:.85;pointer-events:none;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 10'%3E%3Cpath fill='black' d='M1 8Q18 4 41 2Q58 0 78 2Q89 3 95 1Q91 5 78 4Q54 3 38 5Q17 6 1 9Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
