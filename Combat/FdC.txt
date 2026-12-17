@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="https://delta-delete.github.io/Smilodon/Combat/FdC.css">
-<div class="CV56 CV56-vahresh">
+<div class="FdCVahresh">
 <strong class="thérianthrope">Vahresh</strong> : <strong class="vitalité">1250</strong>
 <span class="bestiaire-champ">Vitesse</span> : <strong class="vitesse">380</strong>
 <span class="bestiaire-champ">Dégâts</span> : <strong class="dégâts">620(+300/t)</strong>
