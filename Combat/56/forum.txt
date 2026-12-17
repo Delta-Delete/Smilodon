@@ -1,1 +1,20 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Delta-Delete/Smilodon@main/Combat/56/fiche.css"><div class="dr56-wrap"><div class="dr56"><h2>Vahresh</h2><div class="dr56-stats"><div><span>Vitalité</span><strong>1 250</strong></div><div><span>Vitesse</span><strong>380</strong></div><div><span>Dégâts</span><strong>620</strong> <b>(+300/t)</b></div></div><h3>Capacités spéciales</h3><ul><li class="active" title="Active"><em>Instinct félin</em>Augmente la vitesse de 15 %.</li><li class="imblocable" title="Imblocable"><em>Volonté de fer</em>Cette capacité ne peut pas être bloquée.</li><li class="imblocable utilisee" title="Imblocable · utilisée"><em>Survivant</em>Récupère 20 % de sa vitalité.</li><li class="inactive" title="Inactive"><em>Embuscade</em>Se déclenche au troisième tour.</li><li class="utilisee" title="Utilisée"><em>Dernier recours</em>Augmente les dégâts de 25 %.</li><li class="bloquee" title="Bloquée"><em>Crocs acérés</em>Augmente les dégâts de 10 %.</li><li class="volee" title="Volée"><em>Faveur de Fortune</em>Augmente les dégâts du prochain tour.</li></ul></div></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Delta-Delete/Smilodon@main/Combat/56/fiche.css?v=2"><div class="dr56-wrap"><div class="dr56">
+<h2>Vahresh</h2>
+
+<div class="dr56-stats">
+  <div><span>Vitalité</span> <strong>1 250</strong></div>
+  <div><span>Vitesse</span>  <strong>380</strong></div>
+  <div><span>Dégâts</span>   <strong>620</strong> <b>(+300/t)</b></div>
+</div>
+
+<h3>Capacités spéciales</h3>
+<ul>
+  <li class="active"><em>Instinct félin</em> Augmente la vitesse de 15 %.</li>
+  <li class="imblocable"><em>Volonté de fer</em> Cette capacité ne peut pas être bloquée.</li>
+  <li class="imblocable utilisee"><em>Survivant</em> Récupère 20 % de sa vitalité.</li>
+  <li class="inactive"><em>Embuscade</em> Se déclenche au troisième tour.</li>
+  <li class="utilisee"><em>Dernier recours</em> Augmente les dégâts de 25 %.</li>
+  <li class="bloquee"><em>Crocs acérés</em> Augmente les dégâts de 10 %.</li>
+  <li class="volee"><em>Faveur de Fortune</em> Augmente les dégâts du prochain tour.</li>
+</ul>
+</div></div>
