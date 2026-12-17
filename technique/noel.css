@@ -1,4 +1,4 @@
-/* Décembre : le portrait reste intact sous le déguisement amovible. */
+ 
 .smf .smf-noel-disguise,.smf .smf-noel-garland,.smf .smf-noel-quote{
   position:absolute;pointer-events:none;opacity:0;visibility:hidden
 }
@@ -51,7 +51,7 @@
 .smf .smf-noel-holly-left{left:2px;transform:rotate(28deg)}
 .smf .smf-noel-holly-right{right:2px;transform:scaleX(-1) rotate(28deg)}
 
-/* Deux petits tintements visuels à l’arrivée, sans son ni boucle continue. */
+ 
 @media(prefers-reduced-motion:no-preference){
   .smf.smf-noel-ready:not(.smf-noel-on) .smf-noel-bell svg{
     animation:smf-noel-invite 2s .75s 2;

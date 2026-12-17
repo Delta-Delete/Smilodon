@@ -1,4 +1,4 @@
-/* Vahresh V5 — styles limités à .vahresh-hud. Aucun JavaScript requis. */
+ 
 .vahresh-hud{container-type:inline-size;display:block;--portrait-opacity:.25;--marker-size:20px;--stat-font:"Cormorant Garamond",Georgia,serif;--number-font:"Bodoni Moda",Georgia,serif;}
 .vahresh-hud .vahresh-combat{position:relative;isolation:isolate;overflow:hidden;min-height:0;margin:0;padding:0;text-align:left;line-height:18px;}
 .vahresh-hud .vahresh-combat::before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0 0 auto auto;width:min(78%,330px);height:100%;max-height:180px;background:var(--portrait) no-repeat right 12% top 25% / 245px auto;opacity:var(--portrait-opacity);filter:saturate(.10);mask-image:linear-gradient(90deg,transparent 0%,#000 55%),linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-composite:intersect;}
@@ -30,7 +30,7 @@
 .vahresh-hud .vahresh-combat>ul>li.volée{--marker:var(--stolen)}
 .vahresh-hud .vahresh-combat>ul>li:is(.bloquée,.annulée,.volée){color:#a7a7a7;text-decoration:line-through}
 .vahresh-hud .vahresh-combat li em{font-weight:bold}
-/* Two compact columns, intrinsic widths rather than two halves of the post. */
+ 
 @container (max-width:430px){
  .vahresh-hud .vahresh-combat::before{inset:0 0 auto auto;width:48%;max-width:160px;height:144px;max-height:144px;background:var(--portrait) no-repeat right top / auto 155px;mask-image:linear-gradient(90deg,transparent 0%,#000 38%),linear-gradient(180deg,#000 0%,#000 48%,transparent 100%);mask-composite:intersect}
  .vahresh-hud .vahresh-combat>strong:first-of-type{font-size:21px;line-height:23px}

@@ -1,4 +1,4 @@
-// Le clip utilise la même horloge que le lecteur qui joue réellement la chanson.
+
 (() => {
     const isSheet = !!document.querySelector(".smf");
     const isPlayer = !!document.getElementById("play");
@@ -191,7 +191,7 @@
         if (window.frameElement?.id === "embed-frame" && window.parent.location.pathname === wrapperPath) {
             host = window.parent.parent;
         }
-    } catch { /* forum hors origine */ }
+    } catch {   }
 
     let companion;
     if (isSheet) {
@@ -204,8 +204,8 @@
     const events = ["playing", "play", "pause", "ended", "timeupdate", "seeking", "seeked",
         "ratechange", "waiting", "stalled", "emptied", "loadedmetadata"];
 
-    // Une iframe auto-redimensionnée ne défile pas elle-même. La portion visible
-    // du manuscrit nous donne la fenêtre utile même si le forum est d’une autre origine.
+    
+    
     let sideObserver, sideFrame = 0, visibleSlice;
     let largestSlice = 0, sliceWidth = 0;
     const sheet = isSheet ? dock.closest(".smf") : null;
@@ -247,8 +247,8 @@
             x = remote.x - origin.x + group.left + group.width / 2;
             y = remote.y - origin.y + group.bottom + 5;
         } else {
-            // Le lecteur séparé est fixé à mi-hauteur (50vh - 40px), mais reste
-            // borné à son bloc. Replacer l’image dans les mêmes limites.
+            
+            
             const sheetWidth = document.documentElement.clientWidth;
             if (sheetWidth !== sliceWidth) { largestSlice = 0; sliceWidth = sheetWidth; }
             largestSlice = Math.max(largestSlice, view.height);
@@ -258,8 +258,8 @@
             x = sheetWidth - Math.max(0, sheetWidth / 2 - 500) - player.innerWidth / 2;
             y = Math.min(stickyTop, bounds.bottom - playerHeight) + group.bottom + 5;
         }
-        // Sur un petit écran ou à la fin de la fiche, réduire l’image plutôt
-        // que de recouvrir le lecteur ou d’empiéter sur le message suivant.
+        
+        
         const width = Math.min(278, right - left - 12, (bottom - y - 5) * 4 / 3);
         if (y < top || width < 66) {
             stage.style.setProperty("--side-visibility", "hidden");
@@ -274,9 +274,9 @@
 
     function trackCompanion() {
         if (sideObserver || !companion || !("IntersectionObserver" in window)) return;
-        // Rééchantillonner pendant la scène, y compris si elle est en pause.
-        // Un seuil ordinaire ne se déclenche pas quand une tranche de hauteur
-        // constante se déplace au milieu d’une longue fiche.
+        
+        
+        
         sideObserver = new IntersectionObserver(([entry]) => {
             if (!sideObserver) return;
             visibleSlice = entry;
@@ -341,8 +341,8 @@
         if (!audio) return;
         const now = audio.currentTime;
         const running = !audio.paused && !audio.ended && !audio.seeking && !buffering;
-        // A small fixed-height forum player cannot contain the image. Its
-        // paired sheet presents the scene instead, using this same audio.
+        
+        
         const eligible = isSheet || (!paired && innerWidth >= 200 && innerHeight >= 260);
         const active = eligible && !audio.ended && clips.find(clip => !clip.failed
             && now >= clip.start && now < clip.start + clip.length);
@@ -427,7 +427,7 @@
             try {
                 doc = frame.document;
             } catch {
-                // Les autres cadres du forum peuvent appartenir à un autre site.
+                
                 continue;
             }
             if (doc.location.pathname === playerPath && doc.getElementById("play")) {

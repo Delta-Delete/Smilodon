@@ -1,4 +1,4 @@
-/* Dùralas — Les Échos du sable, balisage natif de l'arbitre. */
+ 
 @font-face {
   font-family:DR56Ponctuation;
   src:url("data:font/woff2;base64,d09GMgABAAAAAAFsAAoAAAAAA3QAAAElAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAocNgE2AiQDCAsGAAQgBYJiByYb0wLgnge225QJ3bBDm5x9i4dqr3t7tz+htCZUBtUdCteMRtKFjpJgHBhX6vigo3MDUyIUWjHYH5gEN9zR5C37yv9jnMtTzgDLeejPQ2FPOqZgrQJj6zIfCyRiPS9QSQqyTXeoPoKvWFBXZ19UoxddjRQ8gI4XsWevbvQjJS8A2RALKmaCcANpAykF9vp4sQWAAhKBRANIEOTwaDMyc++eQCB4fdt/bvzgfyDqH/yezHxiNkN0C1QFBJe/iR6u454KpccMaZHChqknhzxSEKYQoGibEqBatChAWtIRoMVZFTko7DhtoBhzBVXHI6RdT0GLjUsko9POfkOSV+wPqGzNEDsl22PT/5MFEoWWzJlwAcFTqE1h+w6g3PpO/QOGmM8YSi0Gqw==") format("woff2");
@@ -66,7 +66,7 @@ div.CV56 li.capacité_spéciale>em:first-child::after{
   content:"";display:inline-block;height:10px;vertical-align:middle;
   margin:0 2px 2px 7px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2019%2010%22%3E%3Cpath%20fill%3D%22%23d4ae71%22%20d%3D%22M0%205L9%204L19%205L9%206Z%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px
 }
-/* Seul le séparateur initial de la description prend le glyphe vide. */
+ 
 div.CV56 li.capacité_spéciale::first-letter{font-family:DR56Ponctuation,Arial,sans-serif}
 div.CV56 li.capacité_spéciale.imblocable{--pic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmFjNjUiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0xNiAyUTEwIDcgMyA2UTQgMjMgMTYgMzBRMjggMjMgMjkgNlEyMiA3IDE2IDJaIiBzdHJva2U9IiNmZmVjY2EiIHN0cm9rZS13aWR0aD0iMi4zIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDYpIHNjYWxlKC42MjUpIj48cGF0aCBkPSJNMTYgNEwyNSAxNUwxNiAyOEw3IDE1WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiNmM2NkODUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNiA0TDE2IDE1TDcgMTVaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0iI2ZmZjdkYiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE2IDE1SDI1TDE2IDI4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiNiYzcyMzkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4=")}
 div.CV56 li.capacité_spéciale.inactive{--pic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmFjNjUiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0xNiA0TDI1IDE1TDE2IDI4TDcgMTVaIiBzdHJva2U9IiNiNWFmYzAiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=")}
@@ -85,7 +85,7 @@ div.CV56 li.capacité_spéciale.volée,div.CV56 li.capacité_spéciale.bloquée.
   div.CV56>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale))){margin-top:11px!important}
 }
 
-/* Les champs hors trio restent lisibles. Un libellé de jauge ne reçoit pas le cœur. */
+ 
 div.CV56>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div.CV56>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale))))::before{content:"";display:block}
 div.CV56:has(div.CV56>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div.CV56>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale))))){font-family:Arial,sans-serif}
 div.CV56>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div.CV56>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)))){color:#ffedc7}

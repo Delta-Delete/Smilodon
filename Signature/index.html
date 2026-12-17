@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>En route · Signature de Vahresh</title><style>
 *{box-sizing:border-box}body{margin:0;background:transparent;color:#382d20;font:15px/1.5 Georgia,serif}
 .frame{padding:3px 3px 9px;width:100%;margin:0 auto}
-.vah-ticket .vah-stop{border-radius:4px;padding-block:2px}.vah-ticket .vah-stop:is(:hover,:focus-visible){background:#fff1ca3f;color:#76382a!important;z-index:2}.vah-ticket .vah-stop:focus-visible{outline:2px solid #795034;outline-offset:1px}.vah-ticket:has(.vah-stop-1:is(:hover,:focus-visible)) [data-vah-pin="1"],.vah-ticket:has(.vah-stop-2:is(:hover,:focus-visible)) [data-vah-pin="2"],.vah-ticket:has(.vah-stop-3:is(:hover,:focus-visible)) [data-vah-pin="3"],.vah-ticket:has(.vah-stop-4:is(:hover,:focus-visible)) [data-vah-pin="4"]{fill:#b36a3c;stroke:#b36a3c}/* Le papier et son talon gardent leurs dimensions quand le talon disparaît. */
+.vah-ticket .vah-stop{border-radius:4px;padding-block:2px}.vah-ticket .vah-stop:is(:hover,:focus-visible){background:#fff1ca3f;color:#76382a!important;z-index:2}.vah-ticket .vah-stop:focus-visible{outline:2px solid #795034;outline-offset:1px}.vah-ticket:has(.vah-stop-1:is(:hover,:focus-visible)) [data-vah-pin="1"],.vah-ticket:has(.vah-stop-2:is(:hover,:focus-visible)) [data-vah-pin="2"],.vah-ticket:has(.vah-stop-3:is(:hover,:focus-visible)) [data-vah-pin="3"],.vah-ticket:has(.vah-stop-4:is(:hover,:focus-visible)) [data-vah-pin="4"]{fill:#b36a3c;stroke:#b36a3c} 
 .vah-ticket{--stub:clamp(80px,23%,104px);--edge:calc(100% - var(--stub));--grain:radial-gradient(ellipse at 38% 30%,#f2e7ca96,transparent 77%),repeating-linear-gradient(3deg,#704b2708 0 1px,transparent 1px 4px),linear-gradient(115deg,#ddceb1,#ebdbbc 43%,#d1bd98);position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);width:100%;max-width:440px;margin:0 auto;text-align:left;color:#382d20;font:14px Georgia,serif}
 .vah-paper,.vah-border{position:absolute;inset:0;pointer-events:none}
 .vah-paper{z-index:-1;background:var(--grain);border:1px solid #8a7057;clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px));mask:radial-gradient(circle at var(--edge) 0,transparent 5px,#000 5.6px),radial-gradient(circle at var(--edge) 100%,transparent 5px,#000 5.6px);mask-composite:intersect}
@@ -53,7 +53,7 @@
 <div aria-label="Itinéraire" style="position:relative;aspect-ratio:285/100;margin:1px 0 -3px">
 <svg aria-hidden="true" viewBox="0 0 285 100" style="display:block;width:100%;height:auto">
 <g stroke-linecap="round" stroke-linejoin="round">
-<!-- Lac Fresha, Tour Blanche, Tour Noire et ruines grises. -->
+
 <path d="M22 30q4-6 14-4l14 3 12-4q11-1 16 6l-7 6-14 3-10-2-9 3-12-4z" fill="#82978e" fill-opacity=".52" stroke="#667e76" stroke-width=".75"/>
 <path d="M39 33q7-2 12 .2m2 3q7-3 13-1m-37-4 4 1" fill="none" stroke="#eeeadb" stroke-width=".75"/>
 <path d="M27 29V11l2-2 2-4 2 4 2 2v18l-3 1z" fill="#fff5da" stroke="#89734f" stroke-width="1"/>
@@ -62,7 +62,7 @@
 <path d="M70 20v12m3-13v13m-4-7h5" stroke="#ac9a7f" stroke-width=".55"/>
 <path d="M49 28v-5l2 1 1-3 2 2h2v5z" fill="#9b9180" stroke="#82765f" stroke-width=".75"/>
 
-<!-- BaldorHeim : remparts pris dans le versant et bannière naine. -->
+
 <g transform="translate(1 1)">
 <path d="M140 40l9-10 4-9 10-13 9 10 5 3 9-11 13 14 4 9 6 6-14 3-11-3-15 4z" fill="#a69b83" stroke="#7b6d5e" stroke-width=".93"/>
 <path d="m140 40 14-13 9-19 2 12 4 1 4 6 8 2-1 6-11 5zM178 30l8-20 1 11 6 4 4 8 10 5-12 2-10-4z" fill="#827b70"/>
@@ -72,7 +72,7 @@
 <path d="M173 16V4h13v9l-6-2-4 3z" fill="#3c5981" stroke="#2e4262" stroke-width=".85"/>
 <path d="m177 7 6 4m-1-5-5 5m-1-4 2-1m3 0 2 2" fill="none" stroke="#eed5a6" stroke-width=".85"/>
 </g>
-<!-- Pyramide de Toramarusama : pierre ocre, ombre brune, soupçon de vert en bas. -->
+
 <g>
 <path d="M101 93l27-23 27 19-17 8z" fill="#c6a363" stroke="#805b38" stroke-width="1"/>
 <path d="M128 70l10 27 17-8z" fill="#996042" stroke="#805b38" stroke-width=".85"/>
@@ -100,12 +100,12 @@
 <button class="vah-crank" type="button" aria-label="Tourner la roue"><span class="vah-wheel" aria-hidden="true"><i></i><b></b></span></button><span style="color:#594130;font:700 10px/1.1 Palatino Linotype,Book Antiqua,Palatino,P052,serif;letter-spacing:.17em">VAHRESH</span>
 <strong style="align-self:center;display:block;margin:10px 0 7px;padding:5px 4px;color:#80372f;border:2px solid #92483b;border-radius:1px;outline:1px solid #92483ba0;outline-offset:2px;box-shadow:inset 0 0 0 1px #944c4240;transform:rotate(-9deg);font:900 clamp(9px,2.8vw,11px)/1.02 Rockwell,DejaVu Serif,Georgia,serif;letter-spacing:.015em">PREMIÈRE<br>CLASSE</strong>
 </div></div></main><script>
-// RPS : remplir les quatre emplacements ci-dessous dans l’ordre du trajet.
+
 const rps = [
-  { titre: "", url: "" }, // 01
-  { titre: "", url: "" }, // 02
-  { titre: "", url: "" }, // 03
-  { titre: "", url: "" }, // 04
+  { titre: "", url: "" }, 
+  { titre: "", url: "" }, 
+  { titre: "", url: "" }, 
+  { titre: "", url: "" }, 
 ];
 
 document.querySelectorAll('.vah-ticket').forEach(ticket => {

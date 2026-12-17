@@ -100,7 +100,7 @@ html{overflow-x:clip}
 .sheet-skin.cover{color:#e3c9a1;color-scheme:dark}
 .sheet-skin.paper.right .folio{left:auto;right:26px}
 .sheet-skin.blank{background:repeating-linear-gradient(5deg,#67503705 0 1px,transparent 1px 5px),linear-gradient(90deg,#d5bc98,#ede0c1 10%,#eee1c6);border:1px solid #c8af8b}
-/* Le livre a ses propres matières ; les commandes restent en retrait. */
+ 
 :root{--velum:#e9d8b8;--gold:#bf965e;--wine:#44202a;--leather-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.19 .34' numOctaves='4' stitchTiles='stitch' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23f8dbbd' surfaceScale='.74'%3E%3CfeDistantLight azimuth='230' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");--paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch' seed='8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");}
 :root{background:#161411;color:#e3d3bb}
 body{background:radial-gradient(ellipse at 48% 19%,#473930 0%,#28221c 55%,#161411 100%);padding-top:27px}
@@ -206,7 +206,7 @@ body{background:radial-gradient(ellipse at 48% 19%,#473930 0%,#28221c 55%,#16141
 }
 .book-body.is-dragging{cursor:grabbing;pointer-events:auto}
 .book-body.is-dragging :is(.volume,.cover){pointer-events:none}
-/* La largeur suit l’iframe. La hauteur ne suit jamais le contenu. */
+ 
 .workspace{--leaf-height:570px;--book-height:calc(var(--leaf-height) + 10px)}
 body{padding-top:45px;padding-bottom:38px;min-height:0}
 .book-body{height:var(--book-height);padding:0}
@@ -242,7 +242,7 @@ body{padding-top:45px;padding-bottom:38px;min-height:0}
   #volume>.book-stack.right{width:calc(100% - 16px);right:8px}
 }
 
-/* The original binding, gutters and stack edges stay fixed beneath the mesh. */
+ 
 .book-body.is-curl>.volume{visibility:visible;pointer-events:none}
 .is-curl .turn-corner,.is-curl .book-base,.is-curl .book-rig>.book-stack{visibility:hidden}
 .is-curl .book-rig{transform-style:flat;isolation:isolate}
@@ -263,7 +263,7 @@ body{padding-top:45px;padding-bottom:38px;min-height:0}
 
 .guard-curl{pointer-events:none;backface-visibility:hidden}
 
-/* Cartonnage et mors. Les cotes extérieures restent celles de la V3. */
+ 
 .book-body>.cover{touch-action:pan-y;cursor:grab;user-select:none}
 .book-body>.cover:active{cursor:grabbing}
 .cover .cover-title,.cover .cover-author{
@@ -336,7 +336,7 @@ body{padding-top:45px;padding-bottom:38px;min-height:0}
 @media(forced-colors:active){.cover .cover-title,.cover .cover-author{color:ButtonText;background:none;filter:none}}
 
 
-/* Filets à l'or fin, autour du blason de l'ouvrage. */
+ 
 .cover-inner::before,.sheet-skin.blank::after{
   content:"";position:absolute;pointer-events:none;left:50%;top:56px;
   width:252px;height:146px;transform:translate(-50%,-50%);
@@ -376,7 +376,7 @@ body{padding-top:45px;padding-bottom:38px;min-height:0}
 }
 
 
-/* Zoom dans la fenêtre. Le cadre du forum reste à sa place. */
+ 
 .workspace{position:relative}
 #reader{position:relative}
 html,body{background:transparent}
@@ -537,7 +537,7 @@ function settle(i,s,mode){
   prepareCurl();
   num.textContent=small.matches&&i>0? String(i*2+s+1)+' / 8':String(i*2+1)+'–'+String(i*2+2)+' / 8';
   back.disabled=prevCorner.disabled=i===0;next.disabled=nextCorner.disabled=i===spreads.length-1&&(!small.matches||side===1);
-  // Keyboard activation must not leave the reader inside a now-hidden chapter list.
+  
   if(mode!=='riffle'&&(mode==='focus'||mode==='corner'||document.activeElement?.disabled||!document.activeElement?.closest('.toolbar, .spread:not([hidden]), .turn-corner'))){
     const active=spreads[i], heading=active.querySelector(small.matches&&i>0&&s===1?'figure':'h2');
     if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
@@ -574,8 +574,8 @@ function skin(node,parent,width,height,left,position=''){
 }
 const unit=x=>Math.min(1,Math.max(0,x));
 function smooth(a,b,t){const v=unit((t-a)/(b-a));return v*v*(3-2*v)}
-// The projection of a rounded fold is an arc with straight tangents.
-// The bottom corner leads. The pinned axis remains exactly at x=z=0.
+
+
 function curlShape(t,w,h,lift=0){
   const tilt=Math.max(.055,.535-.272*smooth(.06,.59,t)-.085*smooth(.59,1,t)+lift*(1-smooth(.25,.63,t)))*Math.min(1,w/h*1.38);
   const nx=Math.cos(tilt),ny=Math.sin(tilt);
@@ -598,8 +598,8 @@ function samplePoint(p,x,y){
 }
 function cornerAt(t,w,h,lift){return samplePoint(curlShape(t,w,h,lift),w,h)}
 
-// Keep one WebGL context per layout. The original nodes identify the two
-// sides of each turn and remain the only readable content when at rest.
+
+
 let curlCache=null;
 const flyleaf=box('sheet-skin blank');
 flyleaf.append(cover.querySelector('.coat').cloneNode(true));
@@ -619,8 +619,8 @@ function prepareCurl(){
     try{
       const draw=cache.draw=makeRenderer(w,h);
       if(!draw)return;
-      // Upload the endpaper before the chapter textures. Each SVG raster
-      // is released after upload and no new context is created per turn.
+      
+      
       for(const node of nodes){
         if(cache!==curlCache)return;
         const face=await printFace(node,w,h,0);
@@ -664,7 +664,7 @@ async function printFace(node,w,h,scroll){
     inner.append(...copy.childNodes);copy.append(inner);
     inner.style.transform='translateY(-'+scroll+'px)';
   }
-  // Resolve viewport units in the host iframe before rendering the SVG image.
+  
   const css=document.querySelector('style').textContent
     .replace(/([\d.]+)vw/g,(_,n)=>Number(n)*innerWidth/100+'px')
     .replace(/@media\(max-width:680px\)/g,small.matches?'@media all':'@media not all')
@@ -673,7 +673,7 @@ async function printFace(node,w,h,scroll){
   style.textContent=css+'\n:root{background:none}.print{position:relative;color:#372821;font-family:Georgia,"Liberation Serif",serif;color-scheme:light}.print>.paper{width:100%;height:100%;min-height:0}.print .story-copy{scrollbar-width:none}.print>.intro{height:100%;width:100%;min-height:0;grid-template-columns:minmax(0,1fr)}';
   style.textContent+='.print figure.art .folio{left:auto;right:19px}';
   wrap.className='print';wrap.style.cssText='width:'+w+'px;height:'+h+'px';
-  // Preserve the original :first-child and :nth-child(2) paper styles.
+  
   if(right)wrap.append(style,clone);
   else wrap.append(clone,style);
   const xml=new XMLSerializer().serializeToString(wrap);
@@ -705,13 +705,13 @@ function makeRenderer(w,h){
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     return program;
   }
-  // One indexed grid in material space. Only the curve parameters change
-  // per frame. The print coordinates are shared by adjacent triangles.
+  
+  
   const paper=programFor(`#version 300 es
     layout(location=0) in vec2 material;
-    uniform vec4 axis;   // fold normal and rotation around the spine
-    uniform vec4 curve;  // reach, arc length, angle and radius
-    uniform vec4 page;   // width, height, direction, gutter x
+    uniform vec4 axis;   
+    uniform vec4 curve;  
+    uniform vec4 page;   
     uniform vec3 view;
     out vec2 uv;out vec3 n;out float altitude;out float occ;
     void main(){
@@ -728,13 +728,13 @@ function makeRenderer(w,h){
       float x=p.x*co-v*si,z=max(0.,p.x*si+v*co);
       float parallax=z/(5400.-z);
       float X=page.w+page.z*x*(1.+parallax*(1.-x*x/(page.x*page.x)));
-      // A high viewing axis leaves the journal heading and controls clear.
+      
       float Y=p.y+(p.y-page.y*.045)*parallax;
       altitude=z/page.x;
       gl_Position=vec4(2.*X/view.x-1.,1.-2.*(Y+view.z)/view.y,-.95*altitude,1.);
       uv=material;
       n=vec3(page.z*(-mn.x*sa*co-ca*si),-mn.y*sa,ca*co-mn.x*sa*si);
-      // The overhanging tip also casts a shadow on its own recto.
+      
       occ=0.;
       if(bend>1.57&&a<1.57){
         float b=dot(pos-page.xy,vec2(-mn.y,mn.x));
@@ -798,8 +798,8 @@ const textures=new Map();
   function bind(front,reverse,source){
     if(gl.isContextLost()||!textures.has(front)||!textures.has(reverse))return false;
     const offset=source?.querySelector('.story-copy')?.scrollTop||0;
-    // A just-scrolled page may still be rasterizing. The DOM fallback can
-    // hold that exact offset without flashing the beginning of a paragraph.
+    
+    
     if(offset&&!(scrolled?.node===source&&scrolled.offset===offset))return false;
     [front,reverse].forEach((node,i)=>{
       gl.activeTexture(gl.TEXTURE0+i);
@@ -825,8 +825,8 @@ const textures=new Map();
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 
-  // The shadow uses just the outline and the tangent of the rolled
-  // paper. Interpolate a soft, height-dependent shadow right on the stack.
+  
+  
   const penumbra=programFor(`#version 300 es
     layout(location=0) in vec4 edges;
     uniform vec4 view;
@@ -880,8 +880,8 @@ const textures=new Map();
           const end=Math.min(rows,Math.floor(Math.max(ay,by)));
           for(let r=Math.max(0,Math.ceil(Math.min(ay,by)));r<=end;r++){
             const k=(r-ay)/(by-ay),px=ax+(bx-ax)*k,pen=2.3+.315*(az+(z-az)*k),m=r*4;
-            // The free edge can cross the gutter within a single row.
-            // Carry its penumbra smoothly across both sides of the spine.
+            
+            
             const delta=(px-spine)/pen;
             bounds[m]=Math.min(bounds[m],px);
             bounds[m+1]=Math.max(bounds[m+1],px);
@@ -923,8 +923,8 @@ const textures=new Map();
   }};
 }
 
-// The board is a solid object. Only its narrow leather joint flexes.
-// A separate layer carries the flyleaf so it can peel away after the hinge turns.
+
+
 function turnBoard(opening,mode,w,h,mobile,renderer){
   const width=mobile?w:2*w,spine=mobile?0:w;
   const stage=box('moving-book binding-stage'+(mobile?' compact-binding':''),body);
@@ -955,14 +955,14 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
   for(const el of [board,foot,pages,cast,block])el.style.width=px(w);
   for(const el of [board,pages,cast])el.style.left=px(spine);
   skin(mobile?intro:right,pages,w,h,0,mobile?'':'right');
-  // The resting wings and the moving block meet at the very same gutter.
+  
   const rest=box('volume resting-wing',lining);
   const leftStack=box('book-stack left',rest);
   const backupPage=mobile?null:skin(left,lining,w,h,0,'left');
   leftStack.style.transform='scaleY('+stackWeights(0)[0]+')';
   let guard=null;
-  // On a single-page screen the full contents already sit underneath.
-  // The back of the guard stays unprinted instead of duplicating the text.
+  
+  
   const page=mobile?flyleaf:left;
   const standby=box('guard-standby',carriage);
   skin(flyleaf,standby,w,h,spine);
@@ -997,7 +997,7 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
     const leaf=t+.030*Math.sin(Math.PI*2*t);
     const settled=smooth(.855,.997,phase);
     carriage.style.transform='translate3d('+px(offset)+',0,0)';
-    // The radius of the rolled leather provides clearance for the board.
+    
     const roll=sn*(mobile?4.5:6.5);
     board.style.transform='translate3d('+px(roll)+',0,'+px(thickness*.5+sn*2)+') rotateY('+(-angle)+'rad)';
     const bright=Math.exp(-Math.pow((angle/Math.PI-.225)/.145,2));
@@ -1017,7 +1017,7 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
     const openTrim=smooth(.03,.34,phase);
     set(block,{left:px(spine-(mobile?10*openTrim:1)),width:px(w+11+(mobile?9*openTrim:0)),top:px(3-6*openTrim),bottom:px(-9+2*openTrim)});
     stack.style.transform='scaleY('+(1-.04*sn)+')';
-    // As the lid lifts its contact shadow spreads across the cream guard.
+    
     const edge=w*(co+.19*sn);
     const blur=3+.24*rise;
     cast.style.background='linear-gradient(90deg,rgba(36,14,13,.60) '+px(edge-blur)+',rgba(46,21,16,.33) '+px(edge)+',transparent '+px(edge+blur)+')';
@@ -1038,7 +1038,7 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
       standby.style.opacity=1-smooth(.15,.77,t);
       standby.style.transform='scaleX('+(1-smooth(.04,.81,t))+')';
     }
-    // Let the real toolbar appear in place, without a layout change.
+    
     const toolbarOpacity=smooth(.56,.98,q);
     tools.style.opacity=toolbarOpacity;
     if(opening&&toolbarOpacity>0&&tools.hidden){
@@ -1074,7 +1074,7 @@ function turnBoard(opening,mode,w,h,mobile,renderer){
   }
   let prev=0,stamp=performance.now(),speed=0;
   const job=running={end,duration,frame:0,w,board:true,seek:paint,pull(dx){
-    // Invert the projected outer edge, including the gradual recentering.
+    
     let a=0,b=peak;
     for(let k=0;k<14;k++){
       const m=(a+b)*.5,ph=m/peak,angle=Math.PI*stop*ease(ph);
@@ -1203,7 +1203,7 @@ function animate(old,oldSide,i,s,mode){
     stackR.style.transform='scaleY('+(stackBefore[1]+(stackAfter[1]-stackBefore[1])*time)+')';
     if(l)l.style.boxShadow='inset -'+(20+35*shadow)+'px 0 '+(32+18*shadow)+'px -33px rgba(58,34,27,'+shadow+')';
     if(mobile){
-      // A leaf that has passed the gutter is outside the visible single-page book.
+      
       pieces.forEach(([q])=>q.style.visibility=f>.64?'hidden':'');
     }
   }
@@ -1221,7 +1221,7 @@ function animate(old,oldSide,i,s,mode){
     }
   }
   const pace=q=>{
-    // Pickup, sweep, then a short soft landing rather than a hard stop.
+    
     const soft=ease(q);
     return soft + .24*q*q*(1-q)*(1-q);
   };
@@ -1234,7 +1234,7 @@ function animate(old,oldSide,i,s,mode){
       let f=pace(t);
       if(curl){
         if(mode==='drag'){
-          // Carry the hand's velocity into the release, with no overshoot.
+          
           f=t*t*(2-t)+startSlope*t*(1-t)*(1-t);
         }else{
           f=mobile?.625*(t+.115*Math.sin(Math.PI*t)):t+.030*Math.sin(2*Math.PI*t);
@@ -1249,8 +1249,8 @@ function animate(old,oldSide,i,s,mode){
   paint(0);
   running={end,duration,frame:0,seek:paint,w,release:(progress,commit)=>glide(progress,commit?1:0,Math.max(180,(commit?1-progress:progress)*590+100))};
   if(curl){
-    // Invert the projected path so the grabbed lower corner tracks dx.
-    // A vertical pull changes the diagonal, without unpinning the spine.
+    
+    
     let lastQ=0,lastAt=performance.now(),speed=0;
     running.pull=(dx,dy)=>{
       const dist=Math.max(0,Math.min(w*1.998,dx));
@@ -1286,8 +1286,8 @@ function animate(old,oldSide,i,s,mode){
   else glide(0,1,duration);
   return true;
 }
-// Zoom dans la fenêtre. Le cadre du message et le document GitHub ont
-// des origines distinctes. Seul le redimensionnement existant les relie.
+
+
 const reader=document.getElementById('reader'),slot=reader.parentElement;
 const desk=reader.querySelector('.workspace'),sizeControl=document.getElementById('read-size');
 const standalone=window===window.top;
@@ -1390,9 +1390,9 @@ function expandBook(open=false){
     launchReader(open);
     return;
   }
-  // embed.html adds two pixels to the measured bottom. The CSS included
-  // in this one post recognises 734 px (lift) and 738 px (return).
-  // The reserved space in the discussion never changes.
+  
+  
+  
   priorStyles={min:framed.style.minHeight,max:framed.style.maxHeight};
   framed.style.minHeight='100dvh';framed.style.maxHeight='100dvh';
   const startWidth=innerWidth,startHeight=innerHeight;
@@ -1405,7 +1405,7 @@ function expandBook(open=false){
       launchReader(open);return;
     }
     if(now-start>450){
-      // If the forum filtered the post styles, keep normal inline reading.
+      
       restoreSlot();
       document.documentElement.classList.remove('vh-preview');
       if(open)beginOpening();

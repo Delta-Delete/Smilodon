@@ -111,12 +111,12 @@
         const win = iframe.contentWindow;
         if (!win) return 0;
 
-        /*
-          Important :
-          On évite body.scrollHeight / html.scrollHeight comme mesure principale.
-          Dans un spoiler, ces valeurs peuvent inclure la hauteur déjà donnée à l'iframe,
-          ce qui provoque une boucle de croissance infinie.
-        */
+        
+
+
+
+
+
 
         const preferredRoots = [
           doc.querySelector("[data-embed-root]"),
@@ -183,10 +183,10 @@
         const doc = getInnerDoc();
         if (!doc) return;
 
-        /*
-          Si l'iframe est dans un spoiler fermé, sa largeur peut être nulle.
-          On évite de calculer une fausse hauteur à ce moment-là.
-        */
+        
+
+
+
         if (window.innerWidth < 20) return;
 
         const height = getContentHeight();
@@ -358,10 +358,10 @@
         if (event.origin !== location.origin || event.source !== iframe.contentWindow ||
             event.data?.type !== "vahresh-journal:ready") return;
         relayGeometry();
-        // Queue the alignment data before dispatching an early-cover click.
+        
         ready();
       });
-      // Same-origin fallback if a restored iframe does not replay its ready message.
+      
       iframe.addEventListener("load", ready);
       iframe.src = page;
     })();

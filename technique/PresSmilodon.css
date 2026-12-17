@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap');
 
-/* Fiche Smilodon : styles propres à la fiche. */
+ 
 .smf, .smf * {box-sizing:border-box}
 .smf {--gold:#c5a36b;--ivory:#eee7da;--red:#a83b50;--ink:#151216;--line:#6b533b;position:relative; isolation:isolate;width:760px;max-width:100%;margin:12px auto;color:var(--ivory);font:16px/1.76 Georgia,'Times New Roman',serif;background:#141115;border:1px solid #806342;box-shadow:0 12px 50px #0008;overflow:visible;text-align:left;}
 .smf div,.smf span,.smf p,.smf a {max-width:none;float:none;line-height:inherit;}
@@ -49,7 +49,7 @@
 .smf .smf-foot .smf-fields{text-align:left;margin-bottom:20px;}
 .smf .smf-foot .smf-label{color:#caa56e;}
 .smf .smf-foot .smf-value{color:#d5c6b7;}
-/* Infobulles CSS, cliquables au focus et accessibles au survol. */
+ 
 .smf .smf-hint{position:relative;display:inline;color:inherit;cursor:help;outline:0;}
 .smf .smf-word{color:#e4c185;border-bottom:1px dotted #b68b53;}
 .smf .smf-hint:hover>.smf-word,.smf .smf-hint:focus-within>.smf-word{color:#fff3d4;border-bottom-style:solid;}
@@ -78,7 +78,7 @@
 @media(max-width:600px){.smf .smf-hero{padding:78px 24px 46px;min-height:365px}.smf .smf-hero:before{background-position:right 30%;background-size:auto 100%}.smf .smf-body,.smf .smf-foot{padding:25px 22px}.smf .smf-register{padding:19px 17px}.smf .smf-fields{gap:0 12px}.smf .smf-heading{font-size:28px}.smf .smf-annotation{max-width:93%}.smf .smf-tip{width:230px;max-width:72vw}.smf .smf-tip .smf-tip{left:-40px;right:auto}.smf .smf-tip .smf-tip-right>.smf-tip{left:auto;right:-30px}.smf .smf-music{gap:13px;padding:10px 20px 17px}.smf .smf-wheel{width:85px;height:85px;flex-basis:85px}.smf .smf-wheel-button{inset:27px}.smf .smf-music-name{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.smf .smf-wheel.is-playing .smf-wheel-ring{animation:none}}
 
-/* V3 — Marginalia, portrait distinct et apparition de Fortune */
+ 
 .smf .smf-marginalia{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:22px;align-items:center;margin:0 0 17px;}
 .smf .smf-marginalia>p{margin:0;}
 .smf .smf-annotation{display:block;position:relative;margin:0;padding:4px 0 4px 13px;color:#d6a0a5;font:italic 14px/1.42 'La Belle Aurore','Segoe Script','Apple Chancery','EB Garamond',Georgia,serif;font-weight:400;transform:rotate(-3deg);border:0;max-width:none;letter-spacing:.03em;}
@@ -91,7 +91,7 @@
 .smf .smf-story:before{content:'';position:absolute;right:-43px;bottom:5px;width:min(410px,78%);height:530px;z-index:-1;pointer-events:none;background:url('dame-fortune.webp') center 32%/cover no-repeat;filter:grayscale(.85) contrast(1.18);opacity:.30;mask-image:radial-gradient(ellipse at 68% 53%,#000 2%,#000b 28%,transparent 72%);}
 .smf .smf-story .smf-pullquote{position:relative;text-shadow:0 1px 9px #0e0b0c;}
 @media(max-width:600px){.smf .smf-marginalia{display:block;margin-bottom:17px}.smf .smf-annotation{margin:8px 0 2px auto;max-width:70%;font-size:13px}.smf .smf-hero-placeholder{right:25px;width:40%;}.smf .smf-story:before{right:-22px;opacity:.23;}}
-/* V4 — two independent Arcane assets; CSS-only, no script for the banner. */
+ 
 .smf .smf-hero{position:relative;display:block;min-height:0;padding:0;overflow:hidden;background:#141115;isolation:isolate;text-align:center;}
 .smf .smf-hero-stage{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;isolation:isolate;background:#141115;}
 .smf .smf-hero-decor{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;display:block!important;object-fit:fill;z-index:0;margin:0!important;padding:0!important;}
@@ -105,7 +105,7 @@
 .smf .smf-hero-quote{display:block;margin:11px 0 0;font:italic 16px/1.5 Georgia,serif;color:#e3d8c5;}
 @media(max-width:600px){.smf .smf-hero{padding:0;min-height:0;}.smf .smf-hero-character{width:88%;left:47%;top:2%;}.smf .smf-hero-copy{margin-top:-20px;padding:0 13px 22px;}.smf .smf-hero-title{font-size:clamp(25px,6vw,37px);letter-spacing:-.7px;}.smf .smf-hero-copy .smf-eyebrow{font-size:9px;letter-spacing:1.6px;}}
 
-/* V5 — lecteur hébergé */
+ 
 .smf .smf-music-host{position:relative;margin:0;padding:0;border-bottom:1px solid #806342;background:#141115;}
 .smf .smf-music-host iframe{display:block;width:100%!important;height:144px!important;border:0!important;margin:0!important;padding:0!important;}
 .smf .smf-wheel .smf-wheel-ring{animation:smf-turn 18s linear infinite;animation-play-state:paused;}
