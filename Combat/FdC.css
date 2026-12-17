@@ -129,3 +129,6 @@ div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type::afte
 @container dr56 (min-width:776px){
   div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type{width:122px}
 }
+
+/* Bloc de copie de la fiche : seul le libellé interne est masqué. */
+.FdCCode > dl.spoiler > dd > .spoiler_content > dl.codebox:not(.spoiler,.hidecode) > dt > .genmed > b{display:none}
