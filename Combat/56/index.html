@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>56 · Les Échos du sable · Dùralas</title><style>body{background:#000;color:#d9cebb;margin:0;padding:0 3%;font:13px Arial}main{max-width:900px;margin:0 auto}
+header{margin:28px auto 34px;border-bottom:1px solid #55422a;padding:0 0 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header span{font:14px Georgia;letter-spacing:2px;color:#eabe79}label{cursor:pointer;margin-right:10px}input{accent-color:#eabe79;vertical-align:middle}
+body:not(:has(#long:checked)) .dr56 li i,body:not(:has(#long:checked)) footer{display:none}
+body:has(#mobile:checked) .dr56-wrap{max-width:360px}
+footer{color:#a39786;font:12px/1.5 Arial;margin-top:30px}
+@media(max-width:500px){label:has(#mobile){display:none}}
+</style><link rel="stylesheet" href="fiche.css"><style>main{timeline-scope:--intensite}
+.reglage{display:grid;grid-template-columns:auto 1fr 54px;gap:14px;align-items:center;margin:-13px 0 32px;color:#edce9f;font:15px Georgia}
+.piste{position:relative;min-width:0}
+.rail{height:20px;overflow-x:scroll;overflow-y:hidden;scrollbar-color:auto;scroll-timeline:--intensite x;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;display:flex;align-items:start;position:relative;z-index:1;cursor:pointer}
+.rail:focus-visible{outline:1px solid #eabe79;outline-offset:3px}
+.rail a{flex:none;width:80px;height:1px;scroll-snap-align:start}
+.rail a:last-child{width:100%}
+.rail a:nth-child(26){scroll-initial-target:nearest}
+.rail::-webkit-scrollbar{height:19px}
+.rail::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb{background:#ffcf80;border-block:2px solid transparent;background-clip:padding-box;border-radius:20px;cursor:grab}
+.piste:before,.piste:after{content:'';position:absolute;top:10px;height:2px;left:0;right:0;background:#55422a}
+.piste:after{background:#d5a35b;transform-origin:left;transform:scaleX(.25);animation:remplir auto linear both;animation-timeline:--intensite}
+@keyframes remplir{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes photo{from{opacity:0}to{opacity:1}}
+@keyframes nombre{from{--niveau:0}to{--niveau:100}}
+@property --niveau{syntax:"<integer>";inherits:true;initial-value:25}
+.reglage output{text-align:right;font:bold 17px Georgia;color:#ffe1ab;animation:nombre auto linear both;animation-timeline:--intensite}
+.reglage output:after{counter-reset:val var(--niveau);content:counter(val) ' %'}
+.dr56-wrap .dr56:after{animation:photo auto linear both;animation-timeline:--intensite}
+.reperes{display:flex;justify-content:space-between;margin:1px -5px 0}.reperes a{flex:1;text-align:center}.reperes a:first-child{text-align:left}.reperes a:last-child{text-align:right}.reperes a:first-child,.reperes a:last-child{flex:.5}
+.reperes a{color:#c4ac88;text-decoration:none;padding:3px 5px;font:12px Arial}
+.reperes a:hover{color:white}
+@media(max-width:600px){.reglage{grid-template-columns:1fr auto;gap:6px;margin-bottom:20px}.piste{grid-row:2;grid-column:1/-1}}
+
+.reglage{margin-bottom:15px}
+</style><body><main><header><span>56　/　LES ÉCHOS DU SABLE</span><div><label><input id="long" type="checkbox"> Effets longs</label><label><input id="mobile" type="checkbox"> Vue mobile</label></div></header><div class="reglage"><span>Opacité du portrait</span><div class="piste"><div class="rail" tabindex="0" aria-label="Opacité du portrait, utiliser les flèches gauche et droite"><a id="p0" aria-hidden="true"></a><a id="p1" aria-hidden="true"></a><a id="p2" aria-hidden="true"></a><a id="p3" aria-hidden="true"></a><a id="p4" aria-hidden="true"></a><a id="p5" aria-hidden="true"></a><a id="p6" aria-hidden="true"></a><a id="p7" aria-hidden="true"></a><a id="p8" aria-hidden="true"></a><a id="p9" aria-hidden="true"></a><a id="p10" aria-hidden="true"></a><a id="p11" aria-hidden="true"></a><a id="p12" aria-hidden="true"></a><a id="p13" aria-hidden="true"></a><a id="p14" aria-hidden="true"></a><a id="p15" aria-hidden="true"></a><a id="p16" aria-hidden="true"></a><a id="p17" aria-hidden="true"></a><a id="p18" aria-hidden="true"></a><a id="p19" aria-hidden="true"></a><a id="p20" aria-hidden="true"></a><a id="p21" aria-hidden="true"></a><a id="p22" aria-hidden="true"></a><a id="p23" aria-hidden="true"></a><a id="p24" aria-hidden="true"></a><a id="p25" aria-hidden="true"></a><a id="p26" aria-hidden="true"></a><a id="p27" aria-hidden="true"></a><a id="p28" aria-hidden="true"></a><a id="p29" aria-hidden="true"></a><a id="p30" aria-hidden="true"></a><a id="p31" aria-hidden="true"></a><a id="p32" aria-hidden="true"></a><a id="p33" aria-hidden="true"></a><a id="p34" aria-hidden="true"></a><a id="p35" aria-hidden="true"></a><a id="p36" aria-hidden="true"></a><a id="p37" aria-hidden="true"></a><a id="p38" aria-hidden="true"></a><a id="p39" aria-hidden="true"></a><a id="p40" aria-hidden="true"></a><a id="p41" aria-hidden="true"></a><a id="p42" aria-hidden="true"></a><a id="p43" aria-hidden="true"></a><a id="p44" aria-hidden="true"></a><a id="p45" aria-hidden="true"></a><a id="p46" aria-hidden="true"></a><a id="p47" aria-hidden="true"></a><a id="p48" aria-hidden="true"></a><a id="p49" aria-hidden="true"></a><a id="p50" aria-hidden="true"></a><a id="p51" aria-hidden="true"></a><a id="p52" aria-hidden="true"></a><a id="p53" aria-hidden="true"></a><a id="p54" aria-hidden="true"></a><a id="p55" aria-hidden="true"></a><a id="p56" aria-hidden="true"></a><a id="p57" aria-hidden="true"></a><a id="p58" aria-hidden="true"></a><a id="p59" aria-hidden="true"></a><a id="p60" aria-hidden="true"></a><a id="p61" aria-hidden="true"></a><a id="p62" aria-hidden="true"></a><a id="p63" aria-hidden="true"></a><a id="p64" aria-hidden="true"></a><a id="p65" aria-hidden="true"></a><a id="p66" aria-hidden="true"></a><a id="p67" aria-hidden="true"></a><a id="p68" aria-hidden="true"></a><a id="p69" aria-hidden="true"></a><a id="p70" aria-hidden="true"></a><a id="p71" aria-hidden="true"></a><a id="p72" aria-hidden="true"></a><a id="p73" aria-hidden="true"></a><a id="p74" aria-hidden="true"></a><a id="p75" aria-hidden="true"></a><a id="p76" aria-hidden="true"></a><a id="p77" aria-hidden="true"></a><a id="p78" aria-hidden="true"></a><a id="p79" aria-hidden="true"></a><a id="p80" aria-hidden="true"></a><a id="p81" aria-hidden="true"></a><a id="p82" aria-hidden="true"></a><a id="p83" aria-hidden="true"></a><a id="p84" aria-hidden="true"></a><a id="p85" aria-hidden="true"></a><a id="p86" aria-hidden="true"></a><a id="p87" aria-hidden="true"></a><a id="p88" aria-hidden="true"></a><a id="p89" aria-hidden="true"></a><a id="p90" aria-hidden="true"></a><a id="p91" aria-hidden="true"></a><a id="p92" aria-hidden="true"></a><a id="p93" aria-hidden="true"></a><a id="p94" aria-hidden="true"></a><a id="p95" aria-hidden="true"></a><a id="p96" aria-hidden="true"></a><a id="p97" aria-hidden="true"></a><a id="p98" aria-hidden="true"></a><a id="p99" aria-hidden="true"></a><a id="p100" aria-hidden="true"></a></div><div class="reperes"><a href="#p0">0 %</a><a href="#p25">25 %</a><a href="#p50">50 %</a><a href="#p75">75 %</a><a href="#p100">100 %</a></div></div><output></output></div><div class="dr56-wrap"><div class="dr56">
+  <h2>Vahresh</h2>
+  <div class="dr56-stats">
+    <div><span>Vitalité</span><strong>1 250</strong></div>
+    <div><span>Vitesse</span><strong>380</strong></div>
+    <div><span>Dégâts</span><strong>620</strong> <b>(+300/t)</b></div>
+  </div>
+  <h3>Capacités spéciales</h3>
+  <ul>
+    <li class="active"><em>Instinct félin</em><small>Active</small><span>Augmente la vitesse de 15 %.<i> Si Vahresh est plus rapide que sa cible au début du tour, il conserve ce bonus jusqu’à la fin de sa prochaine action.</i></span></li>
+    <li class="imblocable"><em>Volonté de fer</em><small>Imblocable</small><span>Cette capacité ne peut pas être bloquée.<i> Les effets qui empêchent l’utilisation des autres capacités restent en vigueur.</i></span></li>
+    <li class="imblocable utilisee"><em>Survivant</em><small>Imblocable · utilisée</small><span>Récupère 20 % de sa vitalité.<i> Cet effet se déclenche une seule fois par combat, lorsque sa vitalité passe sous le seuil de 30 %.</i></span></li>
+    <li class="inactive"><em>Embuscade</em><small>Inactive</small><span>Se déclenche au troisième tour.<i> Si la cible désignée est déjà hors combat, Vahresh peut choisir un autre adversaire avant la résolution des dégâts.</i></span></li>
+    <li class="utilisee"><em>Dernier recours</em><small>Utilisée</small><span>Augmente les dégâts de 25 %.<i> Le bonus disparaît après la première attaque réussie.</i></span></li>
+    <li class="bloquee"><em>Crocs acérés</em><small>Bloquée</small><span>Augmente les dégâts de 10 %.</span></li>
+    <li class="volee"><em>Faveur de Fortune</em><small>Volée</small><span>Augmente les dégâts du prochain tour.<i> Le bénéficiaire doit être désigné avant le lancer de dé. En cas d’échec, le bonus ne se reporte pas au tour suivant.</i></span></li>
+  </ul>
+</div></div><footer>Les effets longs sont des exemples de lecture. Décoche la case pour retrouver les textes courts de la fiche.</footer></main></body></html>
