@@ -49,18 +49,17 @@ div.CV56>:is(ul,ol){padding:0!important;margin:0!important;list-style:none}
 div.CV56 li.capacité_spéciale{
   --pic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmFjNjUiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0xNiA0TDI1IDE1TDE2IDI4TDcgMTVaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0iI2YzY2Q4NSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE2IDRMMTYgMTVMNyAxNVoiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSIjZmZmN2RiIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTYgMTVIMjVMMTYgMjhaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0iI2JjNzIzOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+");
   position:relative;display:flow-root!important;list-style:none!important;
-  margin:0!important;padding:4px 0 4px 23px!important;opacity:1!important;
-  font:14.5px/1.43 Arial,sans-serif!important;
-  text-align:left;text-decoration:none!important;white-space:normal
+  margin:0!important;padding:4px 0 4px 23px!important;
+  line-height:1.43;text-align:left;white-space:normal
 }
-div.CV56 li.capacité_spéciale::before{
-  content:""!important;position:absolute;left:0;top:6px;width:17px;height:17px;
+div.CV56 li.capacité_spéciale:not(.blocage,.exorcisme,.dérobade)::before{
+  content:""!important;position:absolute;left:0;top:max(4px,calc(4px + (1lh - 17px)/2));width:17px;height:17px;
   margin:0!important;background:var(--pic) center/contain no-repeat!important
 }
 div.CV56 li.capacité_spéciale>em:first-child{
   max-width:100%; overflow-wrap:anywhere;
   float:left;margin:0 4px 0 0;padding:0;
-  font:bold 15px/1.38 Georgia,serif!important;text-decoration:none!important
+  font-family:Georgia,serif;font-weight:bold;font-size:inherit;text-decoration:inherit
 }
 div.CV56 li.capacité_spéciale>em:first-child::after{
   content:"";display:inline-block;height:10px;vertical-align:middle;
@@ -91,3 +90,6 @@ div.CV56:has(div.CV56>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégât
 div.CV56>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div.CV56>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)))){color:#ffedc7}
 div.CV56>strong:is(.aura,.absorption){color:#fff4db}
 
+
+/* Les pictogrammes remplacent les mentions simples, pas les textes contextuels du forum. */
+div.CV56 li.capacité_spéciale:is(.active,.inactive,.imblocable):not(.blocage,.exorcisme,.dérobade,.non_applicable,.non_réalisable)::after{content:none!important}
