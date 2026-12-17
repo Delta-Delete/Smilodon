@@ -1,4 +1,3 @@
-/* Dùralas — Les Échos du sable, balisage natif de l'arbitre. */
 @font-face {
   font-family:DR56Ponctuation;
   src:url("data:font/woff2;base64,d09GMgABAAAAAAFsAAoAAAAAA3QAAAElAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAocNgE2AiQDCAsGAAQgBYJiByYb0wLgnge225QJ3bBDm5x9i4dqr3t7tz+htCZUBtUdCteMRtKFjpJgHBhX6vigo3MDUyIUWjHYH5gEN9zR5C37yv9jnMtTzgDLeejPQ2FPOqZgrQJj6zIfCyRiPS9QSQqyTXeoPoKvWFBXZ19UoxddjRQ8gI4XsWevbvQjJS8A2RALKmaCcANpAykF9vp4sQWAAhKBRANIEOTwaDMyc++eQCB4fdt/bvzgfyDqH/yezHxiNkN0C1QFBJe/iR6u454KpccMaZHChqknhzxSEKYQoGibEqBatChAWtIRoMVZFTko7DhtoBhzBVXHI6RdT0GLjUsko9POfkOSV+wPqGzNEDsl22PT/5MFEoWWzJlwAcFTqE1h+w6g3PpO/QOGmM8YSi0Gqw==") format("woff2");
@@ -71,7 +70,6 @@ div:is(.CV56,.FdCVahresh) li.capacité_spéciale>em:first-child::after{
   content:"";display:inline-block;height:10px;vertical-align:middle;
   margin:0 2px 2px 7px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2019%2010%22%3E%3Cpath%20fill%3D%22%23d4ae71%22%20d%3D%22M0%205L9%204L19%205L9%206Z%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px
 }
-/* Seul le séparateur initial de la description prend le glyphe vide. */
 div:is(.CV56,.FdCVahresh) li.capacité_spéciale::first-letter{font-family:DR56Ponctuation,Arial,sans-serif}
 div:is(.CV56,.FdCVahresh) li.capacité_spéciale.imblocable,.FdCLegende>.fdc-shield{--pic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmFjNjUiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0xNiAyUTEwIDcgMyA2UTQgMjMgMTYgMzBRMjggMjMgMjkgNlEyMiA3IDE2IDJaIiBzdHJva2U9IiNmZmVjY2EiIHN0cm9rZS13aWR0aD0iMi4zIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDYpIHNjYWxlKC42MjUpIj48cGF0aCBkPSJNMTYgNEwyNSAxNUwxNiAyOEw3IDE1WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiNmM2NkODUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNiA0TDE2IDE1TDcgMTVaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0iI2ZmZjdkYiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE2IDE1SDI1TDE2IDI4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiNiYzcyMzkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L3N2Zz4=")}
 div:is(.CV56,.FdCVahresh) li.capacité_spéciale.inactive,.FdCLegende>.fdc-inactive{--pic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmFjNjUiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0xNiA0TDI1IDE1TDE2IDI4TDcgMTVaIiBzdHJva2U9IiNiNWFmYzAiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=")}
@@ -90,17 +88,14 @@ div:is(.CV56,.FdCVahresh) li.capacité_spéciale.volée,div:is(.CV56,.FdCVahresh
   div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale))){margin-top:11px!important}
 }
 
-/* Les champs hors trio restent lisibles. Un libellé de jauge ne reçoit pas le cœur. */
 div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale))))::before{content:"";display:block}
 div:is(.CV56,.FdCVahresh):has(div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale))))){font-family:Arial,sans-serif}
 div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:not(:has(+strong:is(.vitesse,.dégâts))):not(div:is(.CV56,.FdCVahresh)>span.bestiaire-champ:has(+ :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)), + br + :is(li.capacité_spéciale,ul:has(>li.capacité_spéciale),ol:has(>li.capacité_spéciale)))){color:#ffedc7}
 div:is(.CV56,.FdCVahresh)>strong:is(.aura,.absorption){color:#fff4db}
 
 
-/* Les pictogrammes remplacent les mentions simples, pas les textes contextuels du forum. */
 div:is(.CV56,.FdCVahresh) li.capacité_spéciale:is(.active,.inactive,.imblocable):not(.blocage,.exorcisme,.dérobade,.non_applicable,.non_réalisable)::after{content:none!important}
 
-/* Garder les trois valeurs groupées, sans imposer de colonnes vides. */
 div:is(.CV56,.FdCVahresh)>strong.vitesse,
 div:is(.CV56,.FdCVahresh)>strong:first-of-type:not(.vitalité,.vitesse,.dégâts,.aura,.absorption) + strong.vitalité{
   margin-inline-end:clamp(12px,3cqw,26px);
@@ -115,7 +110,6 @@ div:is(.CV56,.FdCVahresh)>strong:first-of-type:not(.vitalité,.vitesse,.dégâts
   }
 }
 
-/* Signature de Vahresh, avec la même plume que les ratures. */
 div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type{
   font:400 clamp(29px,4.6cqw,35px)/.93 "La Belle Aurore",Georgia,serif!important;
   position:relative;transform:rotate(-3deg);transform-origin:12% 65%;
@@ -126,18 +120,14 @@ div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type::afte
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 10'%3E%3Cpath fill='black' d='M1 8Q18 4 41 2Q58 0 78 2Q89 3 95 1Q91 5 78 4Q54 3 38 5Q17 6 1 9Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
-/* Aligner le cœur avec la fin du titre « Capacités spéciales » en vue large. */
 @container dr56 (width > 590px){
   div:is(.CV56.CV56-vahresh,.FdCVahresh)>strong.thérianthrope:first-of-type{display:inline-block;width:122px;margin-bottom:0}
 }
 
-/* Bloc de copie de la fiche : seul le libellé interne est masqué. */
 .FdCCode > dl.spoiler > dd > .spoiler_content > dl.codebox:not(.spoiler,.hidecode) > dt > .genmed > b{display:none}
 
-/* Garder la fiche au bord du message si la colonne du forum s’élargit. */
 div:is(.CV56.CV56-vahresh,.FdCVahresh){margin-inline:0}
 
-/* Légende opt-in : mêmes pictos, une seule ligne, défilement limité au bandeau. */
 .FdCLegende{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;max-width:100%;contain:inline-size;overflow-x:auto;box-sizing:border-box;padding:6px 0;white-space:nowrap;font:12px/1.3 Georgia,serif;text-align:left}
 .FdCLegende>span{display:inline-flex;flex:none;align-items:center;gap:3px}
 .FdCLegende>span::before{content:"";flex:none;width:15px;height:15px;background:var(--stat,var(--pic,none)) center/contain no-repeat}
