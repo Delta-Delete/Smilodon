@@ -17,7 +17,6 @@
    document.addEventListener('DOMContentLoaded',()=>erreur('Cette édition se consulte sur un site web. Pour une ouverture directe sur ton ordinateur, choisis « HTML autonome » dans l’Atelier.'),{once:true});
    return;
   }
-  // Le téléchargement démarre en même temps que les autres ressources.
   const demande=fetch('./donnees.json',{cache:'no-cache',credentials:'omit'})
     .then(r=>r.ok?r.json():null).catch(()=>null);
   window.chargerFiche=async function(ouvrir){
@@ -37,13 +36,10 @@
    }catch(e){console.error(e);erreur('La fiche n’a pas pu être ouverte. Vérifie que donnees.json est présent à côté de Vahresh-Forum.html et provient de cet éditeur.')}
   };
   window.erreurFiche=()=>erreur('Le dossier assets est introuvable. Décompresse tous les fichiers du site ensemble.');
- })();</script><link rel="stylesheet" href="assets/stellarae-dce95aa1.css">
+ })();</script><link rel="stylesheet" href="assets/stellarae-8b1ef735.css">
 <style>html.en-cours #chambre{opacity:0}#attente-site{display:grid;place-items:center;position:fixed;inset:0;text-align:center;padding:10%;color:#e6c28a;background:#090909;font:18px Georgia,serif}html.en-cours #attente-site{animation:attendre .45s .2s backwards}@keyframes attendre{from{opacity:0}}</style></head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
-  <!-- Empreinte du collier, reprise du cachet de la lettre de Vahresh
-       dans technique/fiche-smilodon-v19.html. Le cachet et les deux
-       filigranes partagent exactement le même dessin. -->
   <defs>
  <radialGradient id="smf-wax-tone" cx=".35" cy=".29" r=".72"><stop stop-color="#a54152"/><stop offset=".54" stop-color="#7c2538"/><stop offset="1" stop-color="#401421"/></radialGradient>
  <radialGradient id="smf-wax-bed" cx=".39" cy=".32" r=".79"><stop stop-color="#742437"/><stop offset="1" stop-color="#481722"/></radialGradient>
@@ -924,6 +920,6 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script type="application/json" id="f-public">null</script>
-<script src="assets/inventaire-3749c5b3.js" onerror="window.erreurFiche?.()"></script>
+<script src="assets/inventaire-f155c3e9.js" onerror="window.erreurFiche?.()"></script>
 </body>
 </html>

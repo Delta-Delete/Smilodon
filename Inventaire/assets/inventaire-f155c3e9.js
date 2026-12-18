@@ -139,7 +139,6 @@ const modele=(function creerModele(){
    if(!Number.isSafeInteger(borne+10000000))refuser('Les bonus cumulés dépassent la précision du calcul.');
   }
   if(armes>capaciteArmes)refuser('Ces armes occupent '+armes+' places sur '+capaciteArmes+'. Range une arme ou adapte la capacité du personnage.');
-  // Les anciennes sauvegardes n’ont pas encore de journal d’expérience.
   const experience=p.experience===undefined
     ? {format:formatXP,personnage:nom,initial:0,ecritures:[]}
     : verifierLivre(p.experience,formatXP);
@@ -283,7 +282,6 @@ const objets=types.flatMap(t=>(t==='armes'?window.ARMEMENT.armes:d[t]||[]))
 .map(o=>({nom:o.nom,valeurs:valeurs(o.bonus).map(n=>n*Math.max(1,Math.trunc(Number(o.quantite))||1))}));
 const equipement=somme(objets);
 function calcul(niveau=d.niveau,classe=d.classe){
-// Un niveau en attente conserve sa valeur nulle. Seuls les bonus connus entrent dans le calcul.
 const n=bornes(niveau);
 const guetteur=n>=5&&String(classe).trim().toLowerCase()==='guetteur';
 const lignes=[];
@@ -316,8 +314,6 @@ d.caracteristiques=fiche.total.slice();
 const libelleNiveau=d.niveau==null?'Niveau à confirmer':'Niveau '+d.niveau;
 return {calcul,fiche,noms,libelleNiveau};
 })();
-/* Le niveau est une donnée du profil. Le journal décrit uniquement les
-   écritures validées dans l’Atelier et n’applique aucun seuil de niveau. */
 window.PROGRESSION.interface=({ico,ton,escape:esc})=>{
  const d=window.INVENTAIRE,p=document.getElementById('p-niveaux'),q=sel=>p.querySelector(sel);
  const livre=d.experience||{initial:0,ecritures:[]};
@@ -1108,9 +1104,6 @@ os(376,444,93,-.016*s,0,.033*sin(t*2.1)*s-.066*attention,1.7*(r-s),7.2*(r-s),6*s
 }
 const lin=[[692,1006],[756,1008],[829,987],[899,974],[970,997],
 [1032,1040],[1090,1064],[1133,1049],[1175,1014]];
-// Les articulations sont mesurées dans le repère du portrait, profondeur comprise.
-// os() représente une transformation rigide moins l'identité, pour le mélange
-// des os. Composer le cou avec le buste permet au crâne de rester d'un bloc.
 const diff=(a,b)=>a.map((x,i)=>x-b[i]);
 const plus=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]);
 const produit=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -1125,7 +1118,6 @@ function enchaine(a,b){
  c.push(a[i+j]+b[i+j]+a[i]*b[j]+a[i+1]*b[4+j]+a[i+2]*b[8+j]);
  return c;
 }
-// Rotation minimale entre deux segments en 3D, autour de leurs extrémités.
 function aligne(a,b,A,B){
  const u=unitaire(diff(b,a)),v=unitaire(diff(B,A));
  const x=u[1]*v[2]-u[2]*v[1],y=u[2]*v[0]-u[0]*v[2],z=u[0]*v[1]-u[1]*v[0];
@@ -1165,7 +1157,6 @@ function vigie(x,y){
  const pli=pas(907,981,y)*pas(1158,1040,y)*pas(785,692,x)*pas(223,369,x);
  const noeud=bombe(x,y,550,876,128,98);
  const penche=pas(940,524,y)*pas(882,692,x)*pas(0,231,x);
- // La ceinture et les paumes ne suivent pas la cage thoracique.
  const jonctionG=ligne(y,498,359,669,357,746,366,820,374,900,330);
  const jonctionD=ligne(y,513,651,664,643,744,614,806,623,891,665);
  const g=pas(466,572,y)*pas(jonctionG+47,jonctionG-34,x);
@@ -1186,8 +1177,6 @@ function vigie(x,y){
  }
  return poids;
 }
-// Un regard sur la rue, une hésitation, puis la lune. Les changements
-// d'appui ont leur propre rythme, le buste suit le regard avec un retard.
 const regards=[
  [.80,2.25,3.54,5.46,-.95,.58],[2.65,3.21,3.55,4.35,-.14,.20],
  [5.26,7.23,9.12,11.69,.85,-.35],[8.29,8.94,9.47,10.43,.12,-.20],
@@ -1227,7 +1216,6 @@ function poseVigie(t,regard){
  const tete=enchaine(buste,os(462,379,42,.064*vise-.025*tour,
   -.102*tour+.012*sin(.62*t),.148*vise+lent+.012*tour,
   -4*tour+2.3*vise,-4.1*vise+5.5*(inspire-r),-5*tour));
- // La mèche et le bord des manches rattrapent le geste après la nuque.
  const inertie=suite-vise;
  const pose=[
   buste,tete,...gauche(buste),...droite(buste),
@@ -2628,7 +2616,6 @@ dialog.dataset.stat=i;
 }
 let retourRangement=null;
 function ouvrir(retour,clavier,compagnon,selectionExplicite=false){
-// Ne pas ramener un emplacement libre ou un trajet simulé depuis une visite précédente.
 if(!selectionExplicite&&objets[sel]?.vide)sel=premierePiece;
 vehicule=false;
 const lien=compagnon&&typeof compagnon==='object'?compagnon:null;
@@ -2854,8 +2841,6 @@ if(forcer){v.type=forcer.type;selection()[v.type]=forcer.id}
 if(!armes()&&!forcer&&!disponibles(v.type).length)v.type=slots.find(t=>disponibles(t).length)||v.type;
 }
 function ouvrir(qui){
-// Seuls les objets de la cabine sont modifiables. Changer de rubrique
-// reprend toujours les valeurs et la sélection de la fiche consultée.
 if(consultation)restaurer();
 if(!items.length)initialiser();
 zone=qui;rendre();
@@ -3299,8 +3284,6 @@ function voirObjet(){
 const o=resultats[position()],lecture=$('.d-lecture');
 tous('[data-objet]').forEach(b=>b.setAttribute('aria-pressed',String(o?.id===+b.dataset.objet)));
 const vide=!o,archive=collection.length;
-// Le panneau du registre répertorie les objets portés. Pour un lot rangé
-// au coffre, le bouton doit pouvoir ouvrir sa propre page du carnet.
 const entree=$('.d-bas .d-registre');
 if(entree){
 if(o?.acquisition&&!o.porte){
@@ -4523,8 +4506,6 @@ const titreNiveau=window.PROGRESSION.libelleNiveau+' · Voir le journal d’exp�
 $('niveau').parentElement.setAttribute('aria-label',titreNiveau);
 $('niveau').parentElement.title=titreNiveau;
 const largeur=1672, hauteur=941;
-// Quelques notes pincées, synthétisées à la demande. Les harmoniques
-// s'éteignent plus tôt que la note principale. Pas de piste à télécharger.
 let bus=null,accord=null,dernierSon=-1,miseEnVeille=null;
 const voix=new Set();
 function eteindre(){
@@ -4677,7 +4658,6 @@ outils();
 $('pause').onclick=()=>{mouvement=!mouvement;animer()};
 doux.addEventListener?.('change',()=>{mouvement=!doux.matches;animer()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)eteindre();animer()});
-// Les peintures sous le grand livre ou le carnet peuvent garder leur dernière image.
 const couverture=new MutationObserver(lumiere);
 for(const id of ['r-carnet','g-livre'])couverture.observe($(id),{attributes:true,attributeFilter:['open']});
 if('IntersectionObserver' in window)new IntersectionObserver(items=>{visible=items[0].isIntersecting;animer()}).observe(app);
@@ -4848,7 +4828,6 @@ const index=active?cartes.indexOf(active):cartes.findIndex(c=>c.bouton===e.targe
 const v=cartes[(index+fleche+cartes.length)%cartes.length];
 if(active)ouvrir(v,v.bouton,true);else v.bouton.focus();
 }else if(!e.repeat&&/^[1-7]$/.test(chiffre)){
-// Le même événement ne doit pas activer le premier insigne à l’ouverture.
 e.preventDefault();
 const v=cartes[+chiffre-1];if(active===v)fermer();else ouvrir(v,v.bouton,true);
 }
