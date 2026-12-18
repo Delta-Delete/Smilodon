@@ -96,15 +96,16 @@ article .filet{margin-bottom:3px;color:#ffe5a4;filter:drop-shadow(0 0 4px #1a0b0
 .recit{margin:16px auto 18px;font:400 clamp(16px,2.15cqw,18px)/1.45 var(--texte);text-align:left;color:#e3d6c6;max-width:718px;text-wrap:pretty}
 .recit:before{content:"";display:block;height:1px;width:64%;margin:0 auto 15px;background:linear-gradient(90deg,transparent,#b78849a1,transparent)}
 .recit p+p{margin-top:10px}
-.issue{display:flex;align-items:last baseline;justify-content:space-between;gap:12px}
+.issue{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px}
 .issue strong{white-space:nowrap}
-.hrp{display:block;flex:none;color:#d0bfae;font:italic 500 17px/1.12 Cormorant,Georgia,serif;text-align:right}
-@container(min-width:680px){
-  .issue{align-items:baseline}
-}
-@container(max-width:540px){
+.hrp{display:block;margin-inline-start:auto;color:#d0bfae;font:italic 500 clamp(15px,5cqw - 21px,17px)/1.12 Cormorant,Georgia,serif;text-align:right}
+@container(max-width:716px){
   .issue{display:inline}
-  .hrp{margin-top:8px;font-size:clamp(15px,4.2cqw,17px)}
+  .hrp{margin-top:6px;font-size:clamp(15px,4.2cqw,17px)}
+}
+@container(min-width:481px) and (max-width:716px){
+  .issue>span:first-child{display:inline-block}
+  .recit{margin-bottom:13px}
 }
 strong{font-weight:500;color:#ffd78c}
 .relecture{margin:4px auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4cqw,40px)}
