@@ -93,9 +93,17 @@ article .filet{margin-bottom:3px;color:#ffe5a4;filter:drop-shadow(0 0 4px #1a0b0
 #revele{font-size:clamp(29px,5.13cqw,44px);line-height:1.14;letter-spacing:0;filter:drop-shadow(0 2px 3px #0f0501) drop-shadow(0 0 10px #120603);animation:souffle 1.5s .13s both}
 .mise{font-size:clamp(20px,3cqw,24px);line-height:1.16;margin:9px auto 0;color:#f4e3c9;max-width:615px}
 .mise em{color:#f8cf87;font-weight:650}
-.recit{margin:16px auto 18px;font:400 clamp(16px,2.15cqw,18px)/1.48 var(--texte);text-align:left;color:#e3d6c6;max-width:670px;text-wrap:pretty}
+.recit{margin:16px auto 18px;font:400 clamp(16px,2.15cqw,18px)/1.45 var(--texte);text-align:left;color:#e3d6c6;max-width:718px;text-wrap:pretty}
 .recit:before{content:"";display:block;height:1px;width:64%;margin:0 auto 15px;background:linear-gradient(90deg,transparent,#b78849a1,transparent)}
 .recit p+p{margin-top:10px}
+.issue{display:flex;align-items:last baseline;justify-content:space-between;gap:12px}
+.issue strong{white-space:nowrap}
+.hrp{display:flex;flex:none;align-items:baseline;justify-content:flex-end;gap:9px;color:#d0bfae;font:italic 500 17px/1.2 Cormorant,Georgia,serif;text-align:right}
+.sigle{color:#dab17a;font:600 11px/1.1 var(--titre);letter-spacing:.13em;border-inline-end:1px solid #c791546e;padding-inline-end:8px}
+@container(max-width:540px){
+  .issue{display:inline}
+  .hrp{margin-top:8px;font-size:clamp(15px,4.2cqw,17px)}
+}
 strong{font-weight:500;color:#ffd78c}
 .relecture{margin:4px auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4cqw,40px)}
 .relecture button{font-size:14px}
@@ -135,26 +143,32 @@ strong{font-weight:500;color:#ffd78c}
   .offre{padding:70px 0 36px}
   .recit{font-size:15px}
 }
-@container(min-width:810px){
-  article{padding-top:214px;padding-bottom:15px}
-  .recit{margin-block:14px 15px}
+@container(min-width:766px){
+  article{padding-top:clamp(195px,25cqw,207px);padding-bottom:15px}
+  .recit{margin-block:12px 14px}
 }
 @container(max-width:430px){
   article{padding-bottom:14px}
 }
-@container(max-width:385px){
+@container(max-width:460px){
   article{padding:130px 6.5% 13px}
   .mise{font-size:19.5px;margin-top:8px}
   .recit{font-size:15.5px;margin-block:12px 14px}
   .recit:before{margin-bottom:11px}
 }
-@container(max-width:360px){
+@container(max-width:370px){
   .recit{font-size:15px;line-height:1.35}
   .relecture{display:flex;gap:3px;margin-top:0}
   .relecture button{padding-inline:3px}
   .relecture svg{display:none}
   article{padding-top:120px}
   .fresque{height:184px}
+}
+@container(max-width:350px){
+  article{padding-top:112px}
+  .recit{margin-block:9px 10px}
+  .recit p+p{margin-top:6px}
+  .recit:before{margin-bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
