@@ -4481,7 +4481,7 @@ afficher(){contenu.innerHTML='<div class="compact">'+montrer(Object.keys(categor
 trait:'M1320 585L1335 301Q1337 244 1370 230L1390 218L1411 236Q1426 223 1424 212Q1472 217 1480 249L1465 308Q1474 455 1484 552L1440 576L1396 565Z',
 hit:'M1250 161L1493 102L1490 587L1332 594L1317 421L1250 391Z',
 afficher:rangements.tenues},
-{id:'armes',label:'Armes',repere:'La rapière',titre:'Armes',kicker:'Le râtelier',point:[1554,340],focus:[.96,.96,1.13],
+{id:'armes',label:'Armes',repere:'Arsenal',titre:'Armes',kicker:'Le râtelier',point:[1554,340],focus:[.96,.96,1.13],
 trait:'M1544 220Q1555 204 1561 224L1564 245L1589 257L1577 279L1583 310L1563 313L1563 490L1555 516L1548 490L1549 312L1531 308L1521 273L1546 272Z',
 hit:'M1494 152L1596 160L1621 520L1494 553Z',
 afficher:rangements.armes},
