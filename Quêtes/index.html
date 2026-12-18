@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c090a">
+<title>La pièce de Fortune · Dùralas</title>
+<link rel="stylesheet" href="quete.css">
+
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+<defs>
+  <symbol id="filet" viewBox="0 0 310 24">
+    <g fill="currentColor">
+      <path d="M1 12 118 11 133 12 117 13Z M309 12 192 11 177 12 193 13Z"/>
+      <path d="M155 2 Q155 12 164 12 Q155 13 155 22 Q155 12 146 12 Q155 11 155 2 M134 12l5-2 5 2-5 2Z M176 12l-5-2-5 2 5 2Z"/>
+    </g>
+    <path d="M116 9q20 2 26 0l6-3 7-5 7 5 6 3q6 2 26 0M125 15q13-2 18 0l6 3 6 5 6-5 6-3q5-2 18 0" fill="none" stroke="currentColor" stroke-width=".65"/>
+  </symbol>
+  <symbol id="angle" viewBox="0 0 106 64">
+    <path d="M9 61V9h93M6 48V6h61M0 29h5l4-4 4 4-4 4-4-4m23-29v5l-4 4 4 4 4-4-4-4M13 24V13h11M16 20l5-5M9 52l2-8M58 9l-10 2" stroke="currentColor" stroke-width=".8" fill="none"/>
+    <path d="M13 13l9 2-6 1-1 6ZM6 6 2 2l6 2Z M9 18l2 3-2 3-2-3ZM18 9l3 2 3-2-3-2Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="lire" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor"/></symbol>
+  <symbol id="suite" viewBox="0 0 24 24"><path d="m6 5 7 7-7 7m7-14 7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+  <symbol id="hautparleur" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM15.5 8.5a5 5 0 0 1 0 7m2.8-10a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></symbol>
+  <symbol id="muet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></symbol>
+  <symbol id="reprendre" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><path d="M12 2c-4.1 0-7 3.2-7 7.1C5 14.2 12 22 12 22s7-7.8 7-12.9C19 5.2 16.1 2 12 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="m12 5 2.8 4L12 13 9.2 9Z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<main id="ecrin" data-step="entree" aria-label="La pièce de Fortune">
+  <div class="bordure" aria-hidden="true">
+    <svg><use href="#angle"/></svg><svg><use href="#angle"/></svg>
+    <svg><use href="#angle"/></svg><svg><use href="#angle"/></svg>
+  </div>
+  <button id="son" type="button" class="round" title="Couper le son" aria-label="Couper le son"><svg aria-hidden="true"><use href="#hautparleur"/></svg></button>
+  <section id="entree" class="scene" aria-labelledby="titre">
+    <div class="table" aria-hidden="true"></div>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="face">
+      <svg class="filet" aria-hidden="true"><use href="#filet"/></svg>
+      <h1 id="titre" tabindex="-1">La pièce de Fortune</h1>
+      <p class="litteraire">De table en table, une pièce d’or traverse Dùralas.<br>Chaque fois, une main se tend. Toujours trop tard.</p>
+      <button id="debut" type="button" class="or"><span><svg aria-hidden="true"><use href="#lire"/></svg>Suivre la pièce</span></button>
+      <button id="saut" type="button" class="textuel">Passer la cinématique<svg aria-hidden="true"><use href="#suite"/></svg></button>
+    </div>
+  </section>
+  <section id="film" class="scene" aria-label="La pièce de Fortune, cinématique de seize secondes" hidden>
+    <video id="video" playsinline preload="none" aria-describedby="description" src="assets/fortune.mp4"></video>
+    <p class="sr" id="description">La même pièce d’or disparaît et reparaît sur une table de taverne, un pont de navire, une carte, dans un campement, dans la neige puis sur une table déserte. Une ombre approche. La pièce s’illumine.</p>
+    <div class="commandes">
+      <button id="lecture" class="textuel" type="button" aria-label="Mettre en pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      <progress id="avance" value="0" max="16" aria-label="Progression de la cinématique"></progress>
+      <button id="passer" type="button" class="textuel">Passer<svg aria-hidden="true"><use href="#suite"/></svg></button>
+    </div>
+  </section>
+  <section id="invitation" class="scene" aria-labelledby="appel" hidden>
+    <div class="veille" aria-hidden="true"></div>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="offre">
+      <h2 tabindex="-1" id="appel" class="litteraire">Cette fois, c’est devant vous<br>qu’elle s’arrête.</h2>
+      <button type="button" id="prendre" aria-label="Saisir la pièce" aria-describedby="disparition">
+        <span class="relique" aria-hidden="true"><img src="assets/piece.webp" width="640" height="640" alt="" draggable="false"></span>
+        <span class="efface" id="disparition">Déjà, les veines du bois transparaissent à travers l’or…</span>
+        <span class="or"><span>Saisir la pièce</span></span>
+      </button>
+    </div>
+  </section>
+  <section id="souvenir" class="scene" aria-label="La voix de Vahresh" hidden>
+    <audio preload="none" src="assets/vahresh.mp3" id="voix"></audio>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="voile" aria-hidden="true"></div>
+    <div class="paroles">
+      <svg class="filet" aria-hidden="true"><use href="#filet"/></svg>
+      <h2 tabindex="-1" id="nom">Vahresh</h2>
+      <blockquote class="litteraire">«&nbsp;Après tout, ma chère a toujours eu quelque talent pour les heureuses rencontres.&nbsp;»</blockquote>
+      <p class="litteraire repetition" aria-hidden="true">… les heureuses rencontres…</p>
+    </div>
+    <button class="textuel" id="continuer" type="button">Poursuivre<svg aria-hidden="true"><use href="#suite"/></svg></button>
+  </section>
+  <section id="quete" class="scene" aria-labelledby="revele" hidden>
+    <div class="fresque" role="img" aria-label="Deux voyageurs aux portes de Kothemba dans la savane de Tzengah, au couchant."></div>
+    <article>
+      <svg class="filet" aria-hidden="true"><use href="#filet"/></svg>
+      <h2 tabindex="-1" id="revele">Une heureuse rencontre</h2>
+      <p class="litteraire mise">Dans la savane de Tzengah, un captif vient de miser sa dernière pièce d’or sur sa liberté.<br><em>Fortune, elle, a misé sur vous.</em></p>
+      <div class="recit">
+        <p>Au revers de la pièce, huit lettres se détachent dans un or plus pâle. <strong>Kothemba</strong>.</p>
+        <p>C’est de ce village que venait l’homme qui s’est évadé du Dépotoir avec <strong>Vahresh</strong>. Les Swen’Jah les ont séparés il y a huit ans. Ils retiennent toujours Vahresh, qu’ils appellent <strong>Kalsak</strong>.</p>
+        <p>Gagnez <strong>Kothemba</strong>. Dans la grande case au centre du village, demandez à <strong>Neïwa</strong>, la cheffe, si cet homme est rentré. Interrogez les habitants sur les déplacements des Swen’Jah pour retrouver leur camp et <strong>libérer Vahresh</strong>.</p>
+      </div>
+      <a class="or" href="https://www.lemondededuralas.org/f238-village-de-kothemba-zone-communautaire" target="_blank" rel="noopener noreferrer"><span><svg aria-hidden="true"><use href="#route"/></svg>Rejoindre Kothemba</span></a>
+      <div class="relecture">
+        <button id="reecouter" type="button" class="textuel"><svg aria-hidden="true"><use href="#hautparleur"/></svg>Réécouter Vahresh</button>
+        <button id="rejouer" type="button" class="textuel"><svg aria-hidden="true"><use href="#reprendre"/></svg>Revoir la scène</button>
+      </div>
+    </article>
+  </section>
+  <div class="sr" role="status" id="annonce" aria-live="polite"></div>
+  <noscript>Activez JavaScript pour suivre la pièce de Fortune ou consultez la version texte de la quête.</noscript>
+</main>
+<script src="quete.js"></script>
+</body>
+</html>
