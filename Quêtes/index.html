@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c090a">
 <title>La pièce de Fortune · Dùralas</title>
-<link rel="stylesheet" href="quete.css?v=5">
+<link rel="stylesheet" href="quete.css?v=8">
+<link rel="stylesheet" href="atlas.css?v=8">
 
 </head>
 <body>
@@ -58,12 +59,12 @@
     </div>
   </section>
   <section id="invitation" class="scene" aria-labelledby="appel" hidden>
-    <div class="veille" aria-hidden="true"></div>
+    <div class="veille" aria-hidden="true"><i></i><i></i></div>
     <div class="dust" aria-hidden="true"></div>
     <div class="offre">
-      <h2 tabindex="-1" id="appel" class="litteraire">Cette fois, c’est devant vous<br>qu’elle s’arrête.</h2>
+      <h2 tabindex="-1" id="appel" class="litteraire" aria-live="polite" aria-atomic="true">Cette fois, c’est devant vous<br>qu’elle s’arrête.</h2>
       <button type="button" id="prendre" aria-label="Saisir la pièce" aria-describedby="disparition">
-        <span class="relique" aria-hidden="true"><img src="assets/piece.webp" width="640" height="640" alt="" draggable="false"></span>
+        <span class="relique" aria-hidden="true"><img id="pile" src="assets/piece.webp" width="640" height="640" alt="" draggable="false"><span class="cendres"></span></span>
         <span class="efface" id="disparition">Déjà, les veines du bois transparaissent à travers l’or…</span>
         <span class="or"><span>Saisir la pièce</span></span>
       </button>
@@ -73,6 +74,13 @@
     <audio preload="none" src="assets/vahresh.mp3?v=2" id="voix"></audio>
     <div class="dust" aria-hidden="true"></div>
     <div class="voile" aria-hidden="true"></div>
+    <div class="medaille" aria-hidden="true">
+      <div class="monnaie">
+        <img src="assets/piece.webp" width="640" height="640" alt="">
+        <span><img id="face" src="assets/revers.webp" width="640" height="640" alt=""><b>Kothemba</b></span>
+      </div>
+      <canvas id="or" width="640" height="640"></canvas>
+    </div>
     <div class="paroles">
       <svg class="filet" aria-hidden="true"><use href="#filet"/></svg>
       <h2 tabindex="-1" id="nom">Vahresh</h2>
@@ -82,15 +90,15 @@
     <button class="textuel" id="continuer" type="button">Poursuivre<svg aria-hidden="true"><use href="#suite"/></svg></button>
   </section>
   <section id="quete" class="scene" aria-labelledby="revele" hidden>
-    <div class="fresque" role="img" aria-label="Deux voyageurs aux portes de Kothemba dans la savane de Tzengah, au couchant."></div>
+    <div class="fresque" role="img" aria-label="Deux voyageurs aux portes de Kothemba dans la savane de Tzengah, au couchant."><video id="couchant" playsinline muted loop preload="none" aria-hidden="true" tabindex="-1" data-src="assets/couchant.mp4"></video></div>
     <article>
       <svg class="filet" aria-hidden="true"><use href="#filet"/></svg>
       <h2 tabindex="-1" id="revele">Une heureuse rencontre</h2>
       <p class="litteraire mise">Dans la savane de Tzengah, un captif vient de miser sa dernière pièce d’or sur sa liberté.<br><em>Fortune, providence, ou destin&nbsp;?</em></p>
       <div class="recit">
-        <p>Au revers de la pièce, huit lettres se détachent dans un or plus pâle. <strong>Kothemba</strong>.</p>
+        <p>Au revers de la pièce, huit lettres se détachent dans un or plus pâle. <button class="lieu" type="button" aria-haspopup="dialog" aria-label="Voir Kothemba sur la carte" title="Voir la carte">Kothemba</button>.</p>
         <p>C’est de ce village que venait l’homme qui s’est évadé du Dépotoir avec <strong>Vahresh</strong>. Les Swen’Jah les ont séparés il y a huit ans. Ils retiennent toujours Vahresh, qu’ils appellent <strong>Kalsak</strong>.</p>
-        <p>Gagnez <strong>Kothemba</strong>. Dans la grande case au centre du village, demandez à <strong>Neïwa</strong>, la cheffe, si cet homme est rentré. Interrogez les habitants sur les déplacements des <span class="issue"><span>Swen’Jah pour retrouver leur camp et <strong>libérer Vahresh</strong>.</span> <span class="hrp" role="note">Répondez ici ou n’hésitez pas à me MP.<br>Vous pouvez partir en solo ou en groupe.</span></span></p>
+        <p>Gagnez <button class="lieu" type="button" aria-haspopup="dialog" aria-label="Voir Kothemba sur la carte" title="Voir la carte">Kothemba</button>. Dans la grande case au centre du village, demandez à <strong>Neïwa</strong>, la cheffe, si cet homme est rentré. Interrogez les habitants sur les déplacements des <span class="issue"><span>Swen’Jah pour retrouver leur camp et <strong>libérer Vahresh</strong>.</span> <span class="hrp" role="note">Répondez ici ou n’hésitez pas à me MP.<br>Vous pouvez partir en solo ou en groupe.</span></span></p>
       </div>
       <a class="or" href="https://www.lemondededuralas.org/f238-village-de-kothemba-zone-communautaire" target="_blank" rel="noopener noreferrer"><span><svg aria-hidden="true"><use href="#route"/></svg>Rejoindre Kothemba</span></a>
       <div class="relecture">
@@ -102,6 +110,8 @@
   <div class="sr" role="status" id="annonce" aria-live="polite"></div>
   <noscript>Activez JavaScript pour suivre la pièce de Fortune ou consultez la version texte de la quête.</noscript>
 </main>
-<script src="quete.js"></script>
+<script src="piece.js?v=8"></script>
+<script src="quete.js?v=8"></script>
+<script src="atlas.js?v=8"></script>
 </body>
 </html>
