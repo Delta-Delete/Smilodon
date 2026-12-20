@@ -36,7 +36,7 @@
    }catch(e){console.error(e);erreur('La fiche n’a pas pu être ouverte. Vérifie que donnees.json est présent à côté de Vahresh-Forum.html et provient de cet éditeur.')}
   };
   window.erreurFiche=()=>erreur('Le dossier assets est introuvable. Décompresse tous les fichiers du site ensemble.');
- })();</script><link rel="stylesheet" href="assets/stellarae-6163656b.css">
+ })();</script><link rel="stylesheet" href="assets/stellarae-2cdecebf.css">
 <style>html.en-cours #chambre{opacity:0}#attente-site{display:grid;place-items:center;position:fixed;inset:0;text-align:center;padding:10%;color:#e6c28a;background:#090909;font:18px Georgia,serif}html.en-cours #attente-site{animation:attendre .45s .2s backwards}@keyframes attendre{from{opacity:0}}</style></head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
@@ -692,6 +692,7 @@
  <path d="M8 67L25 55L39 61L49 69L39 74L25 66L32 75L19 92L4 80ZM12 72L10 83L20 69ZM27 91L41 79L58 72L47 92L34 96ZM61 61L75 54L90 65L97 85L76 78L87 93L53 94L62 74L56 69ZM74 62L66 69L74 70L86 81ZM68 79L66 90L77 90ZM61 66L65 63L69 67L65 71Z"/>
  <path d="M11 45L18 25L12 32ZM78 20L88 42L86 31ZM4 63L21 54L11 57ZM4 85L20 97L13 88ZM88 61L99 75L96 66ZM50 99L74 96L64 99Z" opacity=".58"/>
 </g>
+<g id="medaille-honneurs" fill="currentColor"><path d="M5 2h13l5 8-7 5zm32 0H25l-3 5 5 7zM20 11l-4 4 4 1 4-2z"/><path fill-rule="evenodd" d="M21 13l5 4 7 1 1 7 3 6-5 5-2 6-7-1-6 3-5-5-7-2 1-7-2-6 6-4 3-6zm0 5a10.7 10.7 0 1 0 .1 0zm0 2 2.4 5.7 6.3.8-4.8 4 1.5 6-5.4-3.2-5.5 3.2 1.6-6-4.8-4 6.3-.8z"/></g>
 <g id="art-joyau" fill="currentColor" fill-rule="evenodd" stroke="none">
  <path d="M4 10L11 6L20 21L13 24ZM11 21L10 12L8 14ZM15 29L21 23L33 32L29 39ZM21 28L30 35L25 29ZM30 42L35 35L45 39L42 47ZM96 10L89 5L80 20L87 24ZM85 19L91 11L89 18ZM85 27L78 22L67 31L71 38ZM70 40L64 34L54 39L59 47Z"/>
  <path d="M44 47L50 33L57 47L50 55ZM49 46L52 41L53 46ZM45 55L37 46L32 52L20 55L24 70L50 97L75 71L80 55L68 50L64 45L54 55L50 59ZM27 60L37 54L30 67L43 81L38 70L43 58L50 63L58 58L61 70L57 81L70 66L62 54L74 59L71 69L50 90L28 69ZM50 67L54 72L50 83L46 72Z"/>
@@ -829,6 +830,7 @@
             <div id="baie"></div>
           </div>
           <canvas id="lumieres" aria-hidden="true"></canvas>
+          <div id="ombre" aria-hidden="true"></div>
           <div id="veilleuse">
             <img id="servante" src="assets/servante-6ce1d2c7.webp" width="1254" height="1254" draggable="false" alt="La servante de Vahresh, assise de dos sur le rebord de la fenêtre, regarde la ville. Sa main droite repose sur la traverse oblique.">
           </div>
@@ -839,7 +841,6 @@
         <div id="gloire" aria-hidden="true"></div>
         <div id="acteur">
          <div id="avant-plan">
-          <div id="ombre"></div>
           <div id="effigie"><img id="personnage" src="assets/vahresh-e66da3e4.webp" alt="Vahresh dans son fauteuil, une coupe d’or à la main." draggable="false"></div>
           <canvas id="reflets" aria-hidden="true"></canvas>
          </div>
@@ -858,6 +859,7 @@
           <div class="ville"><h1><i>S</i>tellaraë</h1><p>Inventaire</p></div>
         </div>
         <div class="outils" role="group" aria-label="Options de la scène">
+          <button type="button" id="honneurs" aria-label="Distinctions" aria-haspopup="dialog"><svg viewBox="0 0 42 46" class="icone" aria-hidden="true"><use href="#medaille-honneurs"/></svg></button>
           <button type="button" id="vue"></button>
           <button type="button" id="gestes" aria-keyshortcuts="V"></button>
           <button type="button" id="son"></button>
@@ -974,6 +976,6 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script type="application/json" id="f-public">null</script>
-<script src="assets/inventaire-fc8a13b5.js" onerror="window.erreurFiche?.()"></script>
+<script src="assets/inventaire-7befe589.js" onerror="window.erreurFiche?.()"></script>
 </body>
 </html>
