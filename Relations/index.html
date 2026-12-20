@@ -12,6 +12,7 @@
 --grain:url("../Ishtarienne/assets/grain.webp");
 --back:url("../Ishtarienne/assets/astrolabe.webp");
 --frame:url("../Ishtarienne/assets/cadre.webp");}
+/* FIN RESSOURCES */
 *{box-sizing:border-box}
 :root{color-scheme:dark;--text:#f2eada;--gold:#e5c185;--pale:#f9e2b9;--fade:#bdb2a4;--rule:#d8b27b50}
 html{background:#080607;color:var(--text);font:16px/1.35 Jost,system-ui,sans-serif}
@@ -527,6 +528,14 @@ body.editing .tarot .at-slot,body.editing .tarot .at-shine{animation:none}
 .tarot .at-slot[data-metal="cuivre"]{--at-metal:hue-rotate(-22deg) saturate(1.27) brightness(1.09);--at-rim:#f59165}
 .tarot .at-slot[data-metal="jade"]{--at-metal:grayscale(.14) hue-rotate(115deg) saturate(.87) brightness(1.16);--at-rim:#79e0bd}
 .tarot .at-slot[data-metal="amethyste"]{--at-metal:grayscale(.12) hue-rotate(236deg) saturate(.96) brightness(1.33);--at-rim:#d1a7ec}
+.tarot .at-slot[data-metal="grenat"]{--at-metal:brightness(.65) hue-rotate(-43deg) saturate(2.1) brightness(1.02) contrast(1.09);--at-rim:#cb414c}
+.tarot .at-slot[data-metal="rose"]{--at-metal:brightness(.82) hue-rotate(-61deg) saturate(1.03) brightness(1.21);--at-rim:#f498b6}
+.tarot .at-slot[data-metal="saphir"]{--at-metal:brightness(.68) hue-rotate(-174deg) saturate(1.62) brightness(1.32);--at-rim:#648dee}
+.tarot .at-slot[data-metal="lagon"]{--at-metal:brightness(.76) hue-rotate(139deg) saturate(1.48) brightness(1.37);--at-rim:#47d3e2}
+.tarot .at-slot[data-metal="peridot"]{--at-metal:hue-rotate(41deg) saturate(1.14) brightness(1.09);--at-rim:#b2d86c}
+.tarot .at-slot[data-metal="ambre"]{--at-metal:brightness(.73) hue-rotate(-9deg) saturate(2.06) brightness(1.29);--at-rim:#ff9827}
+.tarot .at-slot[data-metal="obsidienne"]{--at-metal:brightness(.72) hue-rotate(-149deg) saturate(.3) contrast(1.58);--at-rim:#817e91}
+.tarot .at-slot[data-metal="nacre"]{--at-metal:hue-rotate(6deg) saturate(.37) brightness(1.29);--at-rim:#fff0cb}
 .tarot .at-slot:not([data-metal="or"]) :is(.at-gild,.at-rehaut,.at-divider){filter:var(--at-metal,none)}
 .tarot:not([data-patron]) .at-slot[data-metal]:not([data-metal="or"]) :is(.at-front,.at-back){
   border-color:color-mix(in srgb,var(--at-rim) 76%,#230f0f);
@@ -946,6 +955,7 @@ body:has(#editor) .tarot .at-table{left:clamp(6px,1.7cqw,20px);top:calc(clamp(6p
   .tarot .at-donne{display:none}
   .tarot .at-mirror.at-turned .at-ink{animation:none}
 }
+/* STYLE TABLE */
 /* Monnaie de Vahresh, extraite de la fiche du personnage. */
 :root{
   --po-avers:url("../Ishtarienne/assets/vahresh-or-avers.png");
@@ -971,7 +981,7 @@ body:has(#editor) .tarot .at-table{left:clamp(6px,1.7cqw,20px);top:calc(clamp(6p
     animation:po-vahresh-tour var(--po-duree,700ms) steps(10,end) var(--po-retard,0ms) var(--po-tours,1) both;
   }
 }
-.ig-room{--ig-table:url("../Ishtarienne/assets/table.webp");
+.ig-room,.ae-theatre,.ae-faces{--ig-table:url("../Ishtarienne/assets/table.webp");
 --ig-sourire:url("../Ishtarienne/assets/vahresh-sourire.webp");
 --ig-calcul:url("../Ishtarienne/assets/vahresh-calcul.webp");
 --ig-crocs:url("../Ishtarienne/assets/vahresh-crocs.webp");
@@ -1054,6 +1064,9 @@ body.ig-launched #app,body.ig-launched #editor,body.ig-launched #reopen{visibili
 .ig-byline i:last-child{transform:rotate(180deg)}
 .ig-byline i:after{position:absolute;content:"";width:.23em;aspect-ratio:1;background:#ffd18e;right:0;top:0;transform:translateY(-50%) rotate(45deg)}
 .ig-speech p{font:italic 400 clamp(17px,min(2.18cqw,3.2cqh),40px)/1.1 var(--text);margin-top:.65em;text-wrap:balance;color:#fff4e1}
+.ig-speech p{min-height:0;max-width:100%;overflow:auto;overflow-wrap:anywhere;white-space:pre-line;scrollbar-width:thin;scrollbar-color:#d6a86a82 transparent;overscroll-behavior:contain}
+.ig-speech p[tabindex]{pointer-events:auto;user-select:text;padding-inline:.35em}
+.ig-speech p:focus-visible{outline:1px solid #dcb468;outline-offset:3px}
 .ig-tools,.ig-corner{position:absolute;display:flex;align-items:center;gap:clamp(6px,1cqw,18px);z-index:10;top:3.3%;font-size:clamp(13px,1.93cqh,24px)}
 .ig-tools{right:3%}
 .ig-corner{left:2.65%}
@@ -1400,6 +1413,132 @@ body.ig-launched #app,body.ig-launched #editor,body.ig-launched #reopen{visibili
 <script class="reader">
 ;(()=>{
 "use strict";
+// Les détails fins des lames cèdent la place à des incrustations franches dans les coins.
+function insigne(signe,mini=false){
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  icon.setAttribute('viewBox','0 0 120 120');
+  icon.setAttribute('class','ish-suit');
+  icon.setAttribute('aria-hidden','true');
+  icon.setAttribute('focusable','false');
+  icon.setAttribute('stroke-linejoin','round');
+  icon.setAttribute('stroke-linecap','round');
+  // Chaque enseigne emporte ses propres dégradés, même lors d'une nouvelle donne.
+  const uid='ish-lame-'+(insigne.numero=(insigne.numero||0)+1)+'-';
+  const defs=[];
+  function pigment(name,tones,radial=false){
+    const type=radial?'radialGradient':'linearGradient';
+    const axis=radial?'cx=".32" cy=".24" r=".78"':'x1=".2" y1="0" x2=".8" y2="1"';
+    defs.push('<'+type+' id="'+uid+name+'" '+axis+'>'+tones.split(' ').map((color,j,stops)=>
+      '<stop offset="'+(j/(stops.length-1))+'" stop-color="#'+color+'"/>').join('')+'</'+type+'>');
+    return 'url(#'+uid+name+')'
+  }
+  const path=(d,fill,stroke,width=1,opacity=1)=>'<path d="'+d+'" fill="'+fill+'"'+
+    (opacity!==1?' opacity="'+opacity+'"':'')+(stroke?' stroke="'+stroke+'" stroke-width="'+width+'"':'')+'/>';
+  const wire=(d,paint,width=1.35)=>path(d,'none',paint,width);
+  const turn=(coords,body)=>'<g transform="'+coords+'">'+body+'</g>';
+  const pair=body=>body+turn('translate(120 0) scale(-1 1)',body);
+  const pearl=(x,y,r,fill,edge='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+  const red=signe==='carreau'||signe==='coeur',royal=signe==='royal';
+  const metal=mini?(red?'#ffdda0':'#ffefd4'):pigment('metal',red?
+    'f3be7c fffbe1 d78f47 ffd794 935322 ffe9a6 fff5db cb894a':
+    'c8c0ab fffff3 9a9daf f4f1de 979baf dddeda fffff9 b6a787');
+  const gem=red||royal?pigment('grenat',mini?'ff9b7a e94d4a b01423 700a19':
+    'f3725f c22931 950e23 610619 340710',true):null;
+  const ink=!red?pigment('jais',mini?'64748c 191c26 0e1018':
+    '73798d 313242 171a26 090912 252234',true):null;
+  const opal=(!mini||royal)?pigment('nacre','ffffff ffeecd 9dd9da b9abd4 664d6c',true):null;
+  const pique='M60 4C51 24 10 39 10 65C10 88 38 94 54 74Q53 100 36 113Q60 107 84 113Q67 100 66 74C82 94 110 88 110 65C110 39 69 24 60 4Z';
+  const trefle='M60 5C33 5 24 33 42 49C18 40 4 54 5 72C6 96 37 102 54 80Q53 101 36 114Q60 108 84 114Q67 101 66 80C83 102 114 96 115 72C116 54 102 40 78 49C96 33 87 5 60 5Z';
+  const coeur='M60 34C47 -2 6 6 6 38C6 66 42 80 60 112C78 80 114 66 114 38C114 6 73 -2 60 34Z';
+  const carreau='M60 5L105 60L60 115L15 60Z';
+  const shape=red?(signe==='coeur'?coeur:carreau):signe==='trefle'?trefle:pique;
+  let art='';
+  if(royal){
+    // Les quatre enseignes se nouent sous une perle sertie d'or.
+    const ribbon=pigment('moire','ffdd9c fff4ca 95e5f0 fffbe0 d3a4da ffd288');
+    if(!mini){
+      for(let a=0;a<360;a+=90){
+        art+=turn('rotate('+a+' 60 60)',
+          path('M60 60Q86 59 100 20Q61 34 60 60Z','#392634',ribbon,1.8)+
+          path('M66 54Q72 41 93 27Q79 48 66 54Z',ribbon)+
+          pearl(102,18,2,opal));
+      }
+    }
+    const tile=(d,x,y,a,scale,fill,paint,deco)=>
+      turn('translate('+x+' '+y+') rotate('+a+') scale('+scale+') translate(-60 -60)',
+        path(d,fill,paint,mini?12:5.4)+(mini?'':deco));
+    art+=tile(pique,60,30,0,.49,ink,metal,
+      pair(wire('M60 21C48 45 14 50 23 71C29 85 60 63 40 59Q34 59 34 65',metal,3.8))+
+      path('M60 29L69 53L60 76L51 53Z',opal));
+    art+=tile(trefle,60,90,180,.46,ink,metal,
+      pearl(60,30,10,opal)+pearl(30,71,10,opal)+pearl(90,71,10,opal));
+    art+=tile(coeur,29,60,-90,.47,gem,'#ffe5ab',
+      pair(wire('M60 90C55 63 14 57 20 33C27 7 61 38 40 43Q34 43 34 37','#ffe5ab',4)));
+    art+=tile(carreau,91,60,90,.5,gem,'#ffe5ab',
+      path('M60 20L88 60L60 100L32 60Z','#9a0b27','#ffc989',3.8)+
+      path('M60 20L60 100L32 60Z','#ed6460',null,1,.65));
+    if(!mini){
+      for(let a=0;a<360;a+=90){
+        art+=turn('rotate('+a+' 60 60)',
+          wire('M43 48C56 55 65 38 73 43C84 49 67 60 72 77','#271620',4.4)+
+          wire('M43 48C56 55 65 38 73 43C84 49 67 60 72 77',ribbon,2.2));
+      }
+    }
+    art+=path('M60 38Q63 57 82 60Q63 63 60 82Q57 63 38 60Q57 57 60 38Z',ribbon,'#402225',mini?2:1.2)+
+      pearl(60,60,mini?10:7.5,opal,'#4d3033',mini?2:1.5);
+  }else{
+    art=path(shape,red?gem:ink,'#150d12',mini?11:5.4)+wire(shape,metal,mini?7:2.9);
+    if(signe==='coeur'){
+      art+=pair(mini?path('M60 90C52 66 12 55 21 32Q29 15 43 34Q13 24 51 65Z','#ffe4b2'):
+        wire('M60 104C47 79 11 63 11 38C11 9 46 8 56 39',metal,1.2)+
+        path('M60 95C57 72 30 63 23 47C12 23 44 14 46 35C47 46 33 45 35 37C27 47 50 54 51 36C52 15 14 13 18 42C21 65 50 65 60 95Z',metal)+
+        wire('M59 86C46 68 64 58 41 49M52 59Q50 68 40 56C45 56 47 52 51 56M59 80Q55 67 47 64M51 47Q60 45 57 59',metal,1.8)+
+        pearl(34,36,2.5,opal));
+      art+=path('M60 41Q62 55 70 59Q62 62 60 76Q58 62 50 59Q58 55 60 41Z',metal);
+      if(!mini)art+=pearl(60,59,3.2,opal,'#6a1114');
+    }else if(signe==='carreau'){
+      art+=path('M60 12L27 60L49 48Z','#f58a66',null,1,.6)+
+        path('M60 12L93 60L71 48Z','#7e0821')+
+        path('M60 108L27 60L49 72Z','#6a071b')+
+        path('M60 108L93 60L71 72Z','#f15b45',null,1,.7)+
+        path('M60 19L77 60L60 101L43 60Z',gem,metal,mini?4:1.7)+
+        path('M60 19L60 101L43 60Z','#ffab83',null,1,.45);
+      if(!mini){
+        art+=pair(wire('M60 13L22 60L60 107M56 19C55 40 24 45 30 64C33 74 43 58 35 58M31 49Q20 62 39 72Q48 76 50 92M41 49Q44 41 50 38',metal,1.65)+
+          pearl(35,58,2,opal)+pearl(40,76,1.65,metal))+
+          path('M60 33L70 60L60 87L50 60Z','#980921',metal)+
+          path('M60 33L60 87L50 60Z','#d73330')+
+          path('M60 42L63 57L68 60L63 62L60 78L57 62L52 60L57 57Z',metal);
+      }
+    }else if(signe==='trefle'){
+      const spiral=mini?
+        path('M62 50C41 46 40 16 60 15C80 13 79 42 63 39Q54 37 58 27Q64 36 68 26C62 14 40 31 62 50Z',metal):
+        wire('M59 57C27 45 33 10 60 10C83 10 85 46 62 45C47 44 48 24 60 25',metal,1.55)+
+        path('M60 59C57 44 77 48 77 29C77 10 43 7 43 31C43 44 55 45 56 54C56 43 47 42 47 30C47 15 73 13 73 30C73 44 55 44 60 59Z',metal)+
+        pearl(60,30,6.8,opal,metal,1.3)+pearl(58,28,2,'#fff');
+      art+=spiral+turn('translate(30 71) rotate(-118) translate(-60 -30)',spiral)+
+        turn('translate(90 71) rotate(118) translate(-60 -30)',spiral);
+      art+=path('M60 53L65 64Q60 84 69 105L60 101L51 105Q60 84 55 64Z',metal);
+      if(!mini)art+=pearl(60,64,5,opal,'#312839',1.8)+
+        pair(path('M53 59Q42 55 36 39Q47 49 53 59Z',metal)+wire('M58 67Q47 67 40 82',metal,2));
+    }else{
+      art+=pair(mini?path('M60 20C54 44 16 52 27 70Q42 80 42 59C58 72 23 92 20 67Q16 52 60 20Z',metal):
+        wire('M60 15C51 34 15 42 15 65C15 84 38 88 53 70Q57 92 46 106',metal,1.2)+
+        path('M60 19C58 37 21 44 21 65C21 82 47 81 47 65C47 54 35 52 33 62C37 56 44 60 43 66C41 77 25 76 25 64C25 48 60 41 60 19Z',metal)+
+        wire('M60 20Q56 42 40 47C28 49 32 42 36 42Q37 42 38 43M57 69C53 48 26 48 32 65M53 45Q45 50 56 57M53 68Q47 63 52 59',metal,1.7)+
+        pearl(32,64,2.6,opal));
+      art+=path('M60 29Q62 48 71 55Q60 62 66 95L60 103L54 95Q60 62 49 55Q58 48 60 29Z',metal);
+      if(!mini)art+=path('M60 42L66 55L60 69L54 55Z','#191522')+
+        pearl(60,55,3.8,opal)+pair(wire('M60 74L60 90L54 103Q58 101 60 101',ink,1.3));
+    }
+  }
+  if(!mini){
+    const [x,y]=royal?[44,26]:signe==='carreau'?[39,31]:signe==='coeur'?[13,20]:signe==='trefle'?[41,13]:[35,31];
+    art+=turn('translate('+x+' '+y+')',path('M0 -9Q.8 -.8 7 0Q.8 .8 0 9Q-.8 .8 -7 0Q-.8 -.8 0 -9Z','#fffbe1'));
+  }
+  icon.innerHTML='<defs>'+defs.join('')+'</defs>'+art;
+  return icon
+}
 // La tresse et la rose sont gravées une fois par jeu. Les références du dessin
 // restent locales à chaque SVG, même quand plusieurs cartes sont retournées.
 const dorureIshtar = (() => {
@@ -2131,7 +2270,18 @@ const lines={
   ruine:['Le verre, en revanche, est déjà payé.'],
   tiers:['Et voilà. Nous avons tous les deux payé le spectacle.']
 };
-const pick=key=>lines[key][Math.floor(Math.random()*lines[key].length)];
+const poses=['sourire','calcul','crocs','piece','rire'];
+// Les projets antérieurs ne contiennent que les cinq traits du joueur.
+function dialogueIshtar(source){
+  return Object.fromEntries(Object.entries(lines).map(([key,texts])=>{
+    const saved=Array.isArray(source?.[key])?source[key]:[];
+    const choices=saved.map(row=>typeof row==='string'?{texte:row}:row)
+      .filter(row=>typeof row?.texte==='string')
+      .map(row=>({texte:row.texte,pose:poses.includes(row.pose)?row.pose:'auto'}));
+    return [key,choices.length?choices:texts.map(texte=>({texte,pose:'auto'}))];
+  }));
+}
+window.dialogueIshtar=dialogueIshtar;
 function endLine(s){
   const win=s.winners.includes(0),v=s.winners.includes(1);
   if(s.seats[0].bank<50)return ['sourire','vide'];
@@ -2155,7 +2305,7 @@ function rules(){
     '<a href="https://www.lemondededuralas.org/t6962-jeux-et-sports-duralassiens-principaux#Ishtarienne" target="_blank" rel="noopener noreferrer">Lire les règles de Dùralas ↗</a>'
 }
 let runMemory=null;
-window.lancerIshtar=function(profil={},direct=false){
+window.lancerIshtar=function(profil={},direct=false,repliques={}){
   if(document.querySelector('.ig-room[open]'))return;
   const previous=document.activeElement;
   const oldMusic=document.querySelector('.at-audio[aria-pressed=true]');
@@ -2205,12 +2355,38 @@ window.lancerIshtar=function(profil={},direct=false){
     dot.style.cssText='left:'+dust()*100+'%;top:'+(16+dust()*86)+'%;--drift:'+(dust()*5-2)+'cqw;--tempo:'+(6+6*dust())+'s;--ago:-'+dust()*12+'s;--dust:'+(1+1.6*dust())+'px';
     $('.ig-atmos').append(dot)
   }
-  const poses=['sourire','calcul','crocs','piece','rire'];
+  const dialogue=dialogueIshtar(repliques);
+  const originals=dialogueIshtar();
+  const lastSpoken=new Map();
+  function pick(key){
+    let rows=dialogue[key].filter(row=>row.texte.trim());
+    if(!rows.length)rows=originals[key];
+    if(rows.length>1)rows=rows.filter(row=>row!==lastSpoken.get(key));
+    const row=rows.length===1?rows[0]:rows[Math.floor(Math.random()*rows.length)];
+    lastSpoken.set(key,row);
+    return row
+  }
   for(const name of poses){const card=el('div','pose ig-'+name);actor.append(card)}
-  function say(name,line){
-    actor.dataset.pose=name;
+  const speech=$('.ig-speech'), words=$('.ig-speech p');
+  function fitLine(){
+    if(!speech.clientHeight||!speech.isConnected)return;
+    words.style.fontSize='';
+    const base=parseFloat(getComputedStyle(words).fontSize);
+    let size=base;
+    while(size>14 && words.scrollHeight>words.clientHeight+1){
+      size=Math.max(14,size-1);words.style.fontSize=size+'px';
+    }
+    words.scrollTop=0;
+    if(words.scrollHeight>words.clientHeight+1)words.tabIndex=0;
+    else words.removeAttribute('tabindex');
+  }
+  const fitSpeech=new ResizeObserver(fitLine);
+  fitSpeech.observe(speech);document.fonts.ready.then(fitLine);
+  function say(name,row){
+    actor.dataset.pose=row.pose==='auto'?name:row.pose;
     const comment=$('.ig-speech p');
-    comment.textContent='«\u00a0'+line+'\u00a0»';
+    comment.textContent='«\u00a0'+row.texte.trim()+'\u00a0»';
+    fitLine();
     if(!motion.matches&&comment.animate)comment.animate([{opacity:.15,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:270})
   }
   function audioLabel(){
@@ -2221,7 +2397,7 @@ window.lancerIshtar=function(profil={},direct=false){
   }
   function close(){
     if(stopped)return;
-    stopped=true;cancel();sound.destroy();session.abort();
+    stopped=true;fitSpeech.disconnect();cancel();sound.destroy();session.abort();
     if(panel.open)panel.close();
     if(dialog.open)dialog.close();
     dialog.remove();document.body.classList.remove('ig-launched');
@@ -2241,7 +2417,7 @@ window.lancerIshtar=function(profil={},direct=false){
     cancel();mainMenu=true;thinking=false;fast=false;express=false;
     stage.dataset.view='menu';
     stage.classList.remove('ig-revealing','ig-fast-mode');
-    say('piece',s?pick('revanche'):'Asseyez-vous. La chaise est offerte. Pour le reste, on verra.');
+    say('piece',pick(s?'revanche':'bonjour'));
     main.innerHTML='<div class="ig-welcome"><div class="ig-logo"><div class="ig-place">Port d’Ishtar</div><h1>L’Ishtarienne</h1>'+rule+'</div>'+
       '<div class="ig-fan" aria-label="Les cinq enseignes"></div><div class="ig-lobby"></div></div>';
     const fan=$('.ig-fan');
@@ -2528,6 +2704,7 @@ window.lancerIshtar=function(profil={},direct=false){
 };
 })();
 
+/* FIN TABLE */
 // Les détails fins des lames cèdent la place à des incrustations franches dans les coins.
 function insigne(signe,mini=false){
   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -3752,7 +3929,117 @@ const patines = (() => {
     sprig+=stroke('M12 374Q24 377 36 383M12 378Q24 383 35 387','#332010',4.5)+stroke('M12 374Q24 377 36 383M12 378Q24 383 35 387',foil,2.9);
     return image(sprig+group('translate(52 290) rotate(13)',bloom),defs)
   }
-  const sources={dorure:volutes,fil:suture,sang:stain,brulure:singe,fleur:blossom,griffes:()=>claw(false),shift:()=>claw(true)};
+  // Les nouveaux ornements laissent le regard et le cartouche du portrait dégagés.
+  const starCut='M0 -13Q1 -2 9 0Q1 2 0 13Q-1 2 -9 0Q-1 -2 0 -13Z';
+  const pearlLight='<radialGradient id="perle" cx=".35" cy=".29" r=".72"><stop stop-color="#fff"/><stop offset=".24" stop-color="#ffefd7"/><stop offset=".5" stop-color="#d7bdd7"/><stop offset=".78" stop-color="#7c708b"/><stop offset=".93" stop-color="#49344d"/><stop offset="1" stop-color="#f8d3ad"/></radialGradient>';
+  function pearls(){
+    const silk='M58 -3Q136 81 229 -6';
+    let jewelry=group('translate(0 2)',stroke(silk,'#130809',4,.75))+stroke(silk,foil,2.4);
+    for(let i=1;i<=19;i++){
+      const t=i/20,u=1-t,x=58*u*u+272*t*u+229*t*t,y=-3*u*u+162*t*u-6*t*t;
+      const z=4.2+1.5*Math.sin(t*Math.PI);
+      jewelry+=circle(x+.5,y+2,z+.8,'#230f12',.8)+circle(x,y,z,'url(#perle)');
+    }
+    const drop='M0 5C-3 10 -11 17 -8 23C-6 31 6 31 8 23C11 17 3 10 0 5Z';
+    const clasp=path('M0 -8L7 0 0 9 -7 0Z',foil)+path('M0 -5L4 0 0 5 -4 0Z','#7e2712')+circle(-1,-1,1.3,'#fff8cb');
+    jewelry+=group('translate(140 38)',stroke(drop,'#2a0a13',4)+stroke(drop,foil,2.5)+path(drop,'url(#perle)')+clasp);
+    return image(jewelry,metal+pearlLight)
+  }
+  function stars(){
+    const nodes=[[11,121,.7],[39,157,1.2],[15,188,.52],[47,213,.92],[84,179,.67],[66,226,.49],[29,251,.82]];
+    const sky='M11 121L39 157L15 188L47 213L84 179L66 226L29 251M39 157L84 179M47 213L29 251';
+    let art=stroke(sky,'#19152c',3,.76)+stroke(sky,'#eddeaf',1.25,.93);
+    const rand=seed(628);
+    for(let i=0;i<56;i++){
+      const x=rand()*97;
+      art+=circle(x,107+rand()*138+x*.4,rand()*1.25+.3,i%4?'#b9d1ff':'#ffe5ac',.45+rand()*.5)
+    }
+    for(const [x,y,size] of nodes){
+      const aura=circle(0,0,20,'url(#aura)')+circle(0,0,4.7,'#19243a')+circle(0,0,3.8,'#e1ac68');
+      art+=group('translate('+x+' '+y+') scale('+size+')',aura+group('rotate(45) scale(.64)',path(starCut,'#fdc773'))+path(starCut,'#fffde7'));
+    }
+    return image(art,'<radialGradient id="aura"><stop stop-color="#ffecba"/><stop offset=".33" stop-color="#76baf2" stop-opacity=".6"/><stop offset="1" stop-color="#5168b6" stop-opacity="0"/></radialGradient>')
+  }
+  function crescent(){
+    const silver='<linearGradient id="lune" x2=".7" y2=".8"><stop stop-color="#827393"/><stop offset=".27" stop-color="#eee9dc"/><stop offset=".54" stop-color="#fff9d8"/><stop offset=".7" stop-color="#98b9da"/><stop offset="1" stop-color="#40517e"/></linearGradient>';
+    const chain='M260 -4Q269 19 268 53L270 98Q304 102 322 75';
+    let art=stroke(chain,'#1d0d0a',5,.9)+stroke(chain,foil,3.3);
+    for(let i=0;i<13;i++)art+=circle(266.5+i*.27,22+i*6,2.5,foil);
+    const moon='M9 -29A31 31 0 1 0 26 18C-7 32 -24 -15 9 -29Z';
+    const gem=path(moon,'url(#lune)')+stroke('M7 -29A31 31 0 0 0 -30 -4','#fff4bd',1.9)+
+      stroke('M-16 -7Q-19 18 10 24','#45577d',1.8,.7)+stroke('M-23 -4Q-23 23 0 26','#fefdff',1.2,.7)+
+      group('translate(10 -4)',stroke(starCut,'#382311',3)+path(starCut,foil)+circle(0,0,2,'#fffed4'));
+    art+=group('translate(271 133)',stroke(moon,'#100d14',6)+stroke(moon,foil,3.6)+gem);
+    for(const y of [100,166])art+=circle(270,y,5.3,'#352136')+circle(270,y,4.5,foil)+circle(270,y,2,'#672e27');
+    art+=stroke('M270 170V184',foil,1.5)+circle(270,185,5,'url(#perle)');
+    return image(art,metal+silver+pearlLight)
+  }
+  function seal(){
+    const defs='<linearGradient id="cire" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#e76143"/><stop offset=".21" stop-color="#b22225"/><stop offset=".45" stop-color="#8f131a"/><stop offset=".83" stop-color="#4a0c12"/><stop offset="1" stop-color="#a33128"/></linearGradient>';
+    const wax='M-29 6Q-35 3 -30 -7Q-31 -18 -18 -22Q-12 -32 0 -27C9 -32 13 -25 19 -24Q29 -22 27 -12Q35 -6 28 3C32 9 26 19 22 17Q18 31 9 27Q2 33 -6 28C-15 32 -16 24 -22 24Q-33 20 -29 6Z';
+    let art=path('M-4 487L75 524H49L-4 503ZM4 483L37 444L54 458L28 490Z','#321922')+
+      stroke('M0 489L66 522M0 500L42 520','#bc733c',1.7);
+    const rim='M-22 5A23 23 0 0 1 14 -18M-14 19Q3 30 18 15M-16 -24Q-9 -30 -1 -26M-28 11L-28 15M20 -23L24 -20';
+    const stamp=group('translate(0 3)',path(wax,'#110406',.9))+path(wax,'url(#cire)')+stroke(wax,'#300609',1.6)+
+      stroke(rim,'#fa9b67',1.55,.84)+circle(0,0,21,'#40090e')+circle(0,.9,19.5,'url(#cire)')+
+      stroke('M-13 9A16 16 0 1 1 12 11M-11 12Q0 21 10 13','#e59a56',1.3,.9)+
+      group('rotate(-12)',group('translate(.5 2)',path(starCut,'#230507'))+group('rotate(45) scale(.72)',path(starCut,'#d28445'))+path(starCut,'#f3c171'));
+    return image(art+group('translate(31 486)',stamp))
+  }
+  function feather(lift){
+    const defs=metal+'<linearGradient id="plume" x1="0" x2="1" y1=".5" y2=".2"><stop stop-color="#151a22"/><stop offset=".18" stop-color="#29607b"/><stop offset=".48" stop-color="#53aeaa"/><stop offset=".65" stop-color="#203755"/><stop offset=".85" stop-color="#1b2537"/><stop offset="1" stop-color="#96b9bf"/></linearGradient>';
+    const vane='M252 351C243 338 245 329 248 320L251 326L249 314Q252 303 259 294L265 303L264 287Q272 269 284 259L285 265L290 251Q308 231 307 219C319 248 304 287 296 298L285 302L293 303Q286 315 274 320L286 319L272 332L265 335L273 335Z';
+    const shaft='M232 376Q284 312 305 232';
+    let art=group('translate(1 3)',stroke(vane,'#0c0b10',4,.8))+path(vane,'url(#plume)')+stroke(vane,'#182232',1.2);
+    for(let i=0;i<14;i++){
+      const t=.22+i*.049,u=1-t,x=232*u*u+568*t*u+305*t*t,y=376*u*u+624*t*u+232*t*t;
+      const span=Math.sin((i+1)*Math.PI/15);
+      const barb='M'+r(x-16*span)+' '+r(y-26*span)+'Q'+r(x-13*span)+' '+r(y-6*span)+' '+r(x)+' '+r(y)+'L'+r(x+19*span)+' '+r(y-6*span);
+      art+=stroke(barb,i%2?'#8be2e2':'#10224b',i%2?1.5:2.9,.76)
+    }
+    art+=stroke(shaft,'#11161e',3.3,.8)+stroke(shaft,foil,1.9)+
+      stroke('M249 344Q256 344 259 353M247 347Q254 347 257 356',foil,3);
+    return image(lift?group('translate(13 64) scale(.965 .89)',art):art,defs)
+  }
+  function frost(){
+    const rand=seed(117);
+    let art='';
+    for(let i=0;i<37;i++){
+      const x=52+rand()*214, y=512-rand()**2*17;
+      const shard='M-7 27L-8 9L0 0L3 15L10 22Z';
+      art+=group('translate('+r(x)+' '+r(y)+') rotate('+r(50*rand()-25)+')',path(shard,i%3?'#97c6d6':'#ccedfa',.69)+
+        path('M-7 27L0 0L3 15Z','#233e70',.63)+stroke('M-7 10L0 0L2 15','#d8f6ff',1.2))
+    }
+    const crystal='M0 0V-24M-6 -19L0 -14L6 -19M-4 -24L0 -20L4 -24M-7 -4L0 -9L7 -4';
+    let flake='';
+    for(let i=0;i<6;i++)flake+=group('rotate('+i*60+')',stroke(crystal,'#183658',4)+stroke(crystal,'#addef4',2.4)+stroke('M0 0V-22','#fff',1.2));
+    for(const [x,y,k] of [[109,503,.54],[202,493,.6],[160,499,.92]])art+=group('translate('+x+' '+y+') scale('+k+')',flake+circle(0,0,3.6,'#fff'));
+    return image(art)
+  }
+  function thorns(){
+    const vines='M313 520C292 442 331 430 301 395C264 349 318 323 304 281C288 232 329 218 301 169Q286 148 320 107M308 471Q264 419 311 372Q323 358 300 328C262 277 317 264 313 213';
+    const hooks='M301 462Q307 440 280 435Q297 434 306 445M305 410Q304 398 284 401L299 392M292 383Q278 370 267 385Q270 366 290 371M309 344Q306 332 322 327Q312 327 307 332M303 312Q304 298 281 302Q300 290 309 299M300 268Q304 246 283 243Q295 240 302 251M302 229Q307 207 286 208Q297 202 310 211M306 186Q300 172 284 183Q287 171 301 170M297 141Q290 125 282 130Q286 120 301 131';
+    const veins='M284 436L299 440M284 401L299 395M270 381Q276 370 290 374M287 299Q299 294 307 300M286 244L296 248M290 207L304 210M286 180L296 173';
+    const art=stroke(vines,'#170d09',7)+stroke(vines,'#6f5630',4.4)+group('translate(-1 -.8)',stroke(vines,'#d6a959',1.15,.85))+
+      stroke(hooks,'#160d0a',2.6,.94)+path(hooks,'#70321c')+stroke(veins,'#eeaa69',1.5);
+    return image(art)
+  }
+  function inkSpill(){
+    const rand=seed(432);
+    const wash='M-3 154Q18 179 41 168L33 185L56 190L47 196Q59 211 81 199Q68 215 36 228L39 239Q28 225 30 248L15 237L-5 256Z';
+    const blot='M-5 182Q12 190 27 177Q17 192 44 204Q56 213 77 218Q61 226 44 217C16 218 27 245 17 267Q19 279 12 278Q6 275 12 263Q18 244 -3 238Z';
+    let art=stroke(wash,'#7786ad',2.4,.51)+path(wash,'#20224c',.85)+path(blot,'#0a0a1a')+
+      stroke('M0 211Q32 218 64 163M0 223Q34 228 68 191M6 235L22 244','#171529',4.6)+
+      stroke('M21 211L33 201M52 208L60 211M13 272L15 268M2 223Q17 226 29 221','#95a7df',1.9,.76);
+    for(let i=0;i<57;i++){
+      const x=rand()**1.5*94,y=223+rand()*100-58-x*.32,z=.66+rand()**3*4.7;
+      art+=circle(x,y,z+.9,'#9298c8',.52)+circle(x,y,z,i%3?'#101029':'#302858');
+      if(z>2.8)art+=circle(x-z*.3,y-z*.45,z*.25,'#c7cdef',.75)
+    }
+    return image(art)
+  }
+  const sources={dorure:volutes,fil:suture,sang:stain,brulure:singe,fleur:blossom,griffes:()=>claw(false),shift:()=>claw(true),
+    perles:pearls,astres:stars,lune:crescent,sceau:seal,plume:()=>feather(false),plumeBasse:()=>feather(true),givre:frost,ronces:thorns,encre:inkSpill};
   function ink(m){
     if(!motifs.has(m))motifs.set(m,sources[m]());
     return motifs.get(m)
@@ -3760,7 +4047,13 @@ const patines = (() => {
   function apply(card,p){
     const chosen=new Set(p.marques||[]);
     card.slot.dataset.metal=p.teinte||'or';
-    const inks=['fleur','brulure','fil','griffes','sang'].filter(m=>chosen.has(m)).map(m=>ink(m==='griffes'&&chosen.has('fleur')?'shift':m));
+    // Ordre de superposition stable, quelle que soit la séquence des clics.
+    const layers=['sceau','perles','lune','astres','plume','givre','fleur','brulure','fil','griffes','sang','ronces','encre'];
+    const inks=layers.filter(m=>chosen.has(m)).map(m=>{
+      if(m==='griffes'&&chosen.has('fleur'))return ink('shift');
+      if(m==='plume'&&chosen.has('sang'))return ink('plumeBasse');
+      return ink(m)
+    });
     for(const face of [card.front,card.back]){
       const back=face===card.back;
       const anchor=face.querySelector('.at-mark,.at-caption,.at-inner,.at-shine');
@@ -5081,7 +5374,7 @@ const stage=byId('app'),scene=byId('scene');
 const state={};
 const ishtarDefaults=Object.freeze({agressivite:85,bluff:70,prudence:25,orgueil:95,adaptation:80});
 const hostsIshtar=p=>!!p?.miroir&&(p.id==='miroir'||/\bvahresh\b/i.test(p.nom));
-const playIshtar=()=>window.lancerIshtar({...A.data.ishtar});
+const playIshtar=()=>window.lancerIshtar({...A.data.ishtar},false,A.data.repliques);
 const A={art,selected:null,side:'face',data:null,load,render,ishtarDefaults,hostsIshtar,playIshtar,defaultData:()=>validate(read('project'))};
 function link(s){
   if(typeof s!=='string'||!/^https:\/\//i.test(s))return '';
@@ -5110,15 +5403,15 @@ function validate(obj){
       enseigne:['pique','coeur','trefle','carreau','royal'].includes(p.enseigne)?p.enseigne:'royal',
       portrait:byValue.get(p.portrait)||p.portrait||'',x:num(p.x,50,0,100),y:num(p.y,50,0,100),zoom:num(p.zoom,1,1,2.5),
       face:str(p.face??''),pile:str(p.pile??''),rps:p.rps.map(r=>({nom:str(r.nom??''),texte:str(r.texte??''),url:url(r.url)})),
-      marques:[...new Set((Array.isArray(p.marques)?p.marques:[]).filter(m=>['fil','sang','griffes','brulure','dorure','fleur'].includes(m)))],
-      teinte:['or','argent','cuivre','amethyste','jade'].includes(p.teinte)?p.teinte:'or',
+      marques:[...new Set((Array.isArray(p.marques)?p.marques:[]).filter(m=>['fil','sang','griffes','brulure','dorure','fleur','perles','astres','lune','sceau','plume','givre','ronces','encre'].includes(m)))],
+      teinte:['or','argent','cuivre','amethyste','jade','grenat','rose','saphir','lagon','peridot','ambre','obsidienne','nacre'].includes(p.teinte)?p.teinte:'or',
       miroir:p.miroir===true,annotation:str(p.annotation??''),
       souvenirs:(p.souvenirs||[]).map(r=>({titre:str(r.titre??''),texte:str(r.texte??''),url:url(r.url)})),
       };
   });
   const ishtar={...ishtarDefaults};
   for(const key of Object.keys(ishtar))ishtar[key]=Math.round(num(obj.ishtar?.[key],ishtar[key],0,100));
-  return {format:'fortune-v2',titre:obj.titre,personnages,ishtar};
+  return {format:'fortune-v2',titre:obj.titre,personnages,ishtar,repliques:window.dialogueIshtar(obj.repliques)};
 }
 function publicData(obj){
   const data=validate(obj);
