@@ -1,27 +1,19 @@
-Signature de Vahresh
+# Vahresh et sa servante · Quatre pièces
 
-[Aperçu du billet](https://delta-delete.github.io/Smilodon/Signature/)
+[Voir la signature animée](https://delta-delete.github.io/Smilodon/Signature/)
 
-Le billet a quatre arrêts (add plus avec SER/LERS). Un arrêt actif contient **un titre et l’URL complète du sujet RP**. Les autres restent inactifs.
+Les quatre pièces correspondent aux RP en cours, de gauche à droite. Une pièce libre réagit au clic. Une pièce associée à un RP ouvre le sujet dans un nouvel onglet. Les noms sont accessibles aux lecteurs d’écran et restent invisibles dans la scène.
 
-## Ajout- modif un RP
+## Changer les liens
 
-1. Sur GitHub, [index.html](index.html) dans le dossier `Signature/`, puis sur lee crayon pour modifier le fichier.
-2. `const rps`. Les lignes **01 à 04** correspondent aux quatre points
-3. Remplir `titre` et `url` à l’emplacement voulu. style :
-   ```js
-   { titre: "Piste des Swen’jah", url: "https://www.lemondededuralas.org/t1234-exemple" }, // 01
-   ```
+Dans l’Atelier compatible avec les quatre pièces, ouvrir **Signature**, choisir une pièce, renseigner l’adresse HTTPS du sujet puis publier la signature. Le nom du RP est facultatif. Pour libérer une pièce, effacer son nom et son adresse.
 
-   
-4. Enregistrer la modification sur `main` et attendre le déploiement GitHub Pages avant de recharger le forum.
+Pour une modification directe, éditer uniquement les valeurs de `titre` et de `url` dans la ligne `const rps =` de [index.html](index.html). Garder les quatre objets sur cette même ligne, dans le même ordre de clés. Une pièce libre s’écrit `{"titre":"","url":""}`.
 
-Pour retirer un RP, - simplement ses deux valeurs : `{ titre: "", url: "" }`. Pour réordonner les RP, -> leurs titres **avec** leurs URLs en gardant les quatre emplacements.
+## Intégration dans Dùralas
 
-## Sur Dùralas
-
-L’iframe pointe toujours vers la même page.
+L’adresse de la signature reste la même. Une iframe déjà installée continue de fonctionner.
 
 ```html
-<iframe src="https://delta-delete.github.io/Smilodon/Signature/" title="En route · Signature de Vahresh" loading="lazy" scrolling="no" style="display:block;width:100%;max-width:440px;height:228px;border:0;margin:0 auto"></iframe>
+<iframe src="https://delta-delete.github.io/Smilodon/Signature/" title="Vahresh · Quatre pièces" loading="lazy" scrolling="no" style="display:block;width:100%;max-width:440px;height:228px;border:0;margin:0 auto"></iframe>
 ```
