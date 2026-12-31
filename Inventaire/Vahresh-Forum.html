@@ -23,7 +23,7 @@
    try{
     const donnees=await demande;
     if(!donnees)throw Error('Données indisponibles');
-    const images=['ville','personnage','chat','servante'].map(id=>document.getElementById(id));
+    const images=['ville','personnage','chat','servante','tapis-volant'].map(id=>document.getElementById(id));
     await Promise.all(images.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
     if(images.some(i=>i.complete&&!i.naturalWidth)){
      erreur('Une illustration est introuvable. Vérifie que le dossier assets est installé à côté de la page.');
@@ -36,7 +36,7 @@
    }catch(e){console.error(e);erreur('La fiche n’a pas pu être ouverte. Vérifie que donnees.json est présent à côté de Vahresh-Forum.html et provient de cet éditeur.')}
   };
   window.erreurFiche=()=>erreur('Le dossier assets est introuvable. Décompresse tous les fichiers du site ensemble.');
- })();</script><link rel="stylesheet" href="assets/stellarae-2cdecebf.css">
+ })();</script><link rel="stylesheet" href="assets/stellarae-f0b43ffb.css">
 <style>html.en-cours #chambre{opacity:0}#attente-site{display:grid;place-items:center;position:fixed;inset:0;text-align:center;padding:10%;color:#e6c28a;background:#090909;font:18px Georgia,serif}html.en-cours #attente-site{animation:attendre .45s .2s backwards}@keyframes attendre{from{opacity:0}}</style></head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
@@ -738,6 +738,25 @@
  <path d="M39 45L43 40L58 40L62 45L58 58L50 63L41 56ZM48 51L46 57L54 57L52 51C59 43 41 43 48 51ZM10 85L26 79L52 84L78 80L90 86L74 90L72 86L32 88L20 87L18 91Z"/>
  <path d="M26 11L66 8L61 10ZM2 45L4 76L1 67ZM18 32L25 13L18 21ZM38 70L49 68L32 68ZM79 18L82 40L78 42ZM93 25L99 47L98 35ZM42 90L66 89L56 92Z" opacity=".6"/>
 </g>
+<g id="art-tapis" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M10 41Q28 51 49 34T89 21L78 62Q60 57 40 71Q26 81 6 79ZM10 42L4 49M8 55L2 62M6 79L1 88M90 21L99 32M79 62L91 70M83 47L95 55"/>
+ <path d="M50 32Q53 47 67 43Q53 48 46 66Q45 50 30 55Q44 48 50 32" stroke-width="2" fill="currentColor"/>
+ <path d="M20 46L16 73M77 26L70 58" stroke-width="4"/>
+ <path d="M23 3L26 14L37 18L26 21L23 34L19 21L8 18L19 14Z M70 69L73 77L83 81L73 84L70 96L67 84L55 81L67 78Z" fill="currentColor" stroke="none"/>
+</g>
+<g id="art-voilier" fill="currentColor">
+ <path d="M9 55C30 43 40 22 47 12L45 53Q22 50 9 55ZM57 16Q80 30 88 58Q76 51 57 54Q71 36 57 16ZM50 5H54V65H50ZM56 5L76 9L56 14ZM3 58Q45 72 97 56L80 78Q70 72 59 78T37 78T17 78Z"/>
+ <path d="M7 86Q18 79 29 86T50 86T71 86T93 86" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<g id="art-roue-caravane" stroke="currentColor" fill="none">
+ <circle r="41" cx="50" cy="50" stroke-width="7"/><circle r="34" cx="50" cy="50" stroke-width="2"/>
+ <path d="M50 10V90M10 50H90M21 21L79 79M21 79L79 21" stroke-width="5"/>
+ <circle r="11" cx="50" cy="50" fill="currentColor"/>
+</g>
+<g id="art-rose-vents" fill="currentColor">
+ <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="3" fill="none"/>
+ <path fill-rule="evenodd" d="M50 0L58 35L81 19L65 42L100 50L65 58L81 81L58 65L50 100L42 65L19 81L35 58L0 50L35 42L19 19L42 35ZM50 39L61 50L50 61L39 50Z"/>
+</g>
 <g id="art-registre" fill="currentColor" fill-rule="evenodd" stroke="none">
  <path d="M13 16Q35 8 49 25L47 74Q35 62 12 66L15 58L11 62L13 41L10 47ZM17 23Q28 20 41 26Q31 16 17 23ZM19 34L38 36L43 40L31 39L33 40L16 38ZM18 45Q32 42 40 48L28 47L17 48ZM17 55Q33 53 42 61Q33 51 17 55Z"/>
  <path d="M52 26Q65 10 88 16L87 39L90 34L88 60L85 54L89 66L81 64L79 33L77 26Q67 27 67 34L66 66L53 74ZM58 28Q66 18 83 22Q66 14 58 28ZM57 41L65 35L63 41ZM57 53L64 46L60 52Z"/>
@@ -830,6 +849,7 @@
             <div id="baie"></div>
           </div>
           <canvas id="lumieres" aria-hidden="true"></canvas>
+          <div id="tapis-fenetre" aria-hidden="true"><img id="tapis-volant" src="assets/tapis-6ad539ff.webp" width="800" height="320" alt="" draggable="false"></div>
           <div id="ombre" aria-hidden="true"></div>
           <div id="veilleuse">
             <img id="servante" src="assets/servante-6ce1d2c7.webp" width="1254" height="1254" draggable="false" alt="La servante de Vahresh, assise de dos sur le rebord de la fenêtre, regarde la ville. Sa main droite repose sur la traverse oblique.">
@@ -976,6 +996,6 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 <script type="application/json" id="f-public">null</script>
-<script src="assets/inventaire-35b1cce3.js" onerror="window.erreurFiche?.()"></script>
+<script src="assets/inventaire-305ed119.js" onerror="window.erreurFiche?.()"></script>
 </body>
 </html>
